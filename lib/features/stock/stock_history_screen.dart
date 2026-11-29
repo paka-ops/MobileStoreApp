@@ -159,7 +159,7 @@ class _RestockHistoryScreenState extends State<RestockHistoryScreen> {
             padding: const EdgeInsets.only(bottom: 12),
             child: RestockCard(
               stock: stock,
-              productName: _controller.productNameFor(stock.productId),
+              productName: _controller.productNameFor(stock.productId!),
               addedQty: _controller.addedQuantityFor(stock),
               showBuyingPrice: !_controller.isEmployee,
             ),

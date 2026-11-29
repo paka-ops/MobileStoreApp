@@ -7,6 +7,8 @@
 ///   • `features/dashboard/widgets/global_kpi_card.dart` (`GlobalKpiCard`)
 ///   • `features/dashboard/widgets/store_card.dart` (`StoreCard`)
 /// ============================================================================
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';

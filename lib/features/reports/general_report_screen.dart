@@ -58,7 +58,7 @@ class GeneralReportScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const ReportSectionTitle("Vue d'ensemble"),
+              const ReportSectionTitle(title: "Vue d'ensemble"),
               const SizedBox(height: 16),
               Row(
                 children: [
@@ -105,7 +105,7 @@ class GeneralReportScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 24),
-              const ReportSectionTitle("Performance Hebdomadaire"),
+              const ReportSectionTitle(title: "Performance Hebdomadaire"),
               const SizedBox(height: 16),
               const ReportChartPlaceholder(),
             ],
