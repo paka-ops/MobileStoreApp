@@ -4,6 +4,7 @@
 /// Reprise à l'identique de la classe privée `_StoreCategoryActionButton`.
 /// ============================================================================
 import 'package:flutter/material.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
@@ -33,7 +34,7 @@ class StoreCategoryActionButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.sm),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadius.sm),
-        onTap: onTap,
+        onTap: SoundService.press(onTap),
         child: Container(
           padding: const EdgeInsets.symmetric(
               vertical: 11, horizontal: 8),

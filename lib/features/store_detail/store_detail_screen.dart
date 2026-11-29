@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_dimensions.dart';
 import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
 import 'package:mobile_store_app/core/widgets/cards/app_card.dart';
@@ -339,6 +340,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                 trailing: Icon(Icons.chevron_right_rounded,
                     color: colors.textSecondary),
                 onTap: () {
+                  SoundService.playPress();
                   final nextOthers =
                   List<Store>.from(widget.otherStores)
                     ..removeWhere((s) => s.id == newStore.id)
@@ -713,7 +715,10 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                 showChevron: false,
                 trailing: Switch(
                   value: appDarkMode.value,
-                  onChanged: (value) => appDarkMode.value = value,
+                  onChanged: (value) {
+                    SoundService.playPress();
+                    appDarkMode.value = value;
+                  },
                 ),
                 onTap: () => appDarkMode.value = !appDarkMode.value,
               ),
@@ -885,7 +890,8 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                       (emp) => _buildClickableAvatar(context, emp, colors)),
             if (widget.userType == "employer")
               GestureDetector(
-                onTap: () => _showAddEmployeeForm(context, colors),
+                onTap: SoundService
+                    .press(() => _showAddEmployeeForm(context, colors)),
                 child: Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: Column(
@@ -974,7 +980,8 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
         return Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: GestureDetector(
-            onTap: () => _showAddCategoryForm(context, null, colors),
+            onTap: SoundService
+                .press(() => _showAddCategoryForm(context, null, colors)),
             child: Container(
               height: 44,
               padding: const EdgeInsets.symmetric(
@@ -1057,6 +1064,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                   style: AppTextStyles.cardTitle
                       .copyWith(color: colors.danger)),
               onTap: () {
+                SoundService.playPress();
                 Navigator.pop(ctx);
                 _confirmDeleteEmployee(context, emp, colors);
               },
@@ -1284,6 +1292,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                             final index = entry.key;
                             final line  = entry.value;
                             return Padding(
+                              key: ValueKey(line),
                               padding: const EdgeInsets.symmetric(
                                   vertical: 8),
                               child: Row(
@@ -1293,6 +1302,10 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                                   Expanded(
                                     flex: 3,
                                     child: DropdownSearch<Product>(
+                                      onBeforePopupOpening: (item) async {
+                                        SoundService.playPress();
+                                        return true;
+                                      },
                                       popupProps:
                                       const PopupProps.modalBottomSheet(
                                         showSearchBox: true,
@@ -1370,13 +1383,28 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                                       },
                                     ),
                                   ),
+                                  if (saleLines.length > 1) ...[
+                                    const SizedBox(width: 4),
+                                    IconButton(
+                                      onPressed: SoundService.press(
+                                          () => setPopupState(() =>
+                                              saleLines.removeAt(index))),
+                                      icon: Icon(
+                                        Icons.delete_outline_rounded,
+                                        color: colors.danger,
+                                        size: 20,
+                                      ),
+                                      tooltip: "Supprimer la ligne",
+                                    ),
+                                  ],
                                 ],
                               ),
                             );
                           }),
                           TextButton.icon(
-                            onPressed: () => setPopupState(
-                                    () => saleLines.add(OrderLine())),
+                            onPressed: SoundService.press(() =>
+                                setPopupState(
+                                    () => saleLines.add(OrderLine()))),
                             icon: Icon(Icons.add_circle_outline,
                                 color: colors.primary, size: 18),
                             label: Text(
@@ -1578,6 +1606,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                             }
                             Navigator.pop(dialogContext);
                             if (order != null) {
+                              SoundService.playPayment();
                               showSuccessMessage(
                                   "Vente enregistrée !", context);
                               _loadAllProductsForSale();

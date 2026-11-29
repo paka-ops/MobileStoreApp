@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/features/auth/controllers/signup_controller.dart';
@@ -126,7 +127,7 @@ List<Step> buildSignupSteps({
                       : Icons.visibility,
                   color: colors.textSecondary,
                 ),
-                onPressed: controller.toggleObscured,
+                onPressed: SoundService.press(controller.toggleObscured),
               ),
             ),
             validator: (value) =>
@@ -145,7 +146,7 @@ List<Step> buildSignupSteps({
                       : Icons.visibility,
                   color: colors.textSecondary,
                 ),
-                onPressed: controller.toggleConfirmObscured,
+                onPressed: SoundService.press(controller.toggleConfirmObscured),
               ),
             ),
             validator: (value) => value != controller.passwordController.text

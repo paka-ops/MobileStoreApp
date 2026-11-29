@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_text_styles.dart';
 
 import '../../constants/app_spacing.dart';
+import '../../services/sound_service.dart';
 import '../../theme/app_colors.dart';
 
 /// ============================================================================
@@ -181,11 +182,11 @@ class _AppSearchFieldState extends State<AppSearchField> {
           suffixIcon: _hasText
               ? IconButton(
                   visualDensity: VisualDensity.compact,
-                  onPressed: () {
+                  onPressed: SoundService.press(() {
                     _controller.clear();
                     setState(() => _hasText = false);
                     widget.onChanged('');
-                  },
+                  }),
                   icon: Icon(Icons.close_rounded,
                       size: 17, color: c.textSecondary),
                 )
@@ -225,7 +226,7 @@ class FilterDateChip extends StatelessWidget {
     final bool hasDate = date != null;
 
     return GestureDetector(
-      onTap: onTap,
+      onTap: SoundService.press(onTap),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 13),
@@ -255,7 +256,7 @@ class FilterDateChip extends StatelessWidget {
             ),
             if (hasDate)
               GestureDetector(
-                onTap: onClear,
+                onTap: SoundService.press(onClear),
                 child: Icon(Icons.close_rounded, size: 15, color: c.primary),
               ),
           ],

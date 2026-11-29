@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/shared/widgets/layout/app_brand_header.dart';
 
@@ -128,7 +129,7 @@ class _StoreStatChip extends StatelessWidget {
               child: IconButton(
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
-                onPressed: onPressed,
+                onPressed: SoundService.press(onPressed),
                 icon: Icon(buttonIcon, color: colors.primary, size: 16),
               ),
             )

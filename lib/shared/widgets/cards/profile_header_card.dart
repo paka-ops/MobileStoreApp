@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 
@@ -113,7 +114,7 @@ class ProfileHeaderCard extends StatelessWidget {
 
             // ------------------------------------------------- Avatar 100 px
             GestureDetector(
-              onTap: onTapAvatar,
+              onTap: SoundService.press(onTapAvatar),
               child: _LargeAvatar(
                 size: avatarSize,
                 avatar: avatar,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/utils/formatters.dart';
@@ -120,7 +121,7 @@ class AppGreetingHeader extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: onTapTitle ?? onTapSubtitle,
+                  onTap: SoundService.press(onTapTitle ?? onTapSubtitle),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -162,7 +163,7 @@ class AppGreetingHeader extends StatelessWidget {
                         const SizedBox(height: 3),
                         GestureDetector(
                           behavior: HitTestBehavior.opaque,
-                          onTap: onTapSubtitle ?? onTapTitle,
+                          onTap: SoundService.press(onTapSubtitle ?? onTapTitle),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [

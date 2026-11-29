@@ -4,6 +4,7 @@ import '../../constants/app_spacing.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
 import '../../theme/app_decorations.dart';
+import '../../services/sound_service.dart';
 import '../common/primitives.dart';
 
 /// ============================================================================
@@ -98,7 +99,7 @@ class AppCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(radius),
-          onTap: onTap,
+          onTap: SoundService.press(onTap),
           onLongPress: onLongPress,
           child: Ink(
             decoration: decoration,

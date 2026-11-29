@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/widgets/common/primitives.dart';
@@ -172,7 +173,7 @@ class AppointmentCard extends StatelessWidget {
                   if (showMenu)
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onTap: onMenuTap,
+                      onTap: SoundService.press(onMenuTap),
                       child: Padding(
                         padding: const EdgeInsets.only(left: 6),
                         child: Icon(

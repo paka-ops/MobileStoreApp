@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../constants/app_durations.dart';
 import '../../constants/app_spacing.dart';
+import '../../services/sound_service.dart';
 import '../../theme/app_colors.dart';
 
 /// ============================================================================
@@ -73,7 +74,10 @@ class AppBottomNav extends StatelessWidget {
               return Expanded(
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => onTap(index),
+                  onTap: () {
+                    SoundService.playPress();
+                    onTap(index);
+                  },
                   child: AnimatedContainer(
                     duration: AppDurations.normal,
                     curve: AppCurves.standard,

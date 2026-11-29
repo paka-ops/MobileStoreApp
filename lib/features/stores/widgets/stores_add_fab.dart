@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 
 /// ============================================================================
@@ -22,7 +23,7 @@ class StoresAddFab extends StatelessWidget {
       width: 190,
       height: 54,
       child: FloatingActionButton.extended(
-        onPressed: onPressed,
+        onPressed: SoundService.press(onPressed),
         backgroundColor: colors.buttonPrimary,
         foregroundColor: colors.buttonOnPrimary,
         elevation: 4,

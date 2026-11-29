@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/shared/widgets/loading/boutika_loader.dart';
 
 import '../../constants/app_durations.dart';
@@ -222,6 +223,7 @@ class _AppButtonState extends State<AppButton> {
             borderRadius: BorderRadius.circular(widget.radius),
             onTap: enabled
                 ? () {
+                    SoundService.playPress();
                     HapticFeedback.lightImpact();
                     widget.onPressed!();
                   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 
 /// ============================================================================
@@ -21,7 +22,7 @@ class RestockFab extends StatelessWidget {
 
     return FloatingActionButton.extended(
       heroTag: "restock_history_add_fab",
-      onPressed: () {},
+      onPressed: SoundService.press(() {}),
       label: const Text("Nouvel Arrivage"),
       icon: const Icon(Icons.add_business_outlined),
       backgroundColor: c.primary,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 
@@ -43,7 +44,7 @@ class WithdrawalFilterSection extends StatelessWidget {
             ),
           const Spacer(),
           GestureDetector(
-            onTap: onSelectPeriod,
+            onTap: SoundService.press(onSelectPeriod),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
               decoration: BoxDecoration(
@@ -78,7 +79,7 @@ class WithdrawalFilterSection extends StatelessWidget {
           Tooltip(
             message: "Changer la période",
             child: InkWell(
-              onTap: onSelectPeriod,
+              onTap: SoundService.press(onSelectPeriod),
               borderRadius: BorderRadius.circular(AppRadius.md),
               child: Container(
                 width: 34,
@@ -103,7 +104,7 @@ class WithdrawalFilterSection extends StatelessWidget {
             Tooltip(
               message: "Actualiser",
               child: InkWell(
-                onTap: onRefresh,
+                onTap: SoundService.press(onRefresh),
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 child: Container(
                   width: 34,

@@ -8,6 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_store_app/features/store_detail/widgets/store_category_action_button.dart';
 import 'package:mobile_store_app/shared/models/category.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
@@ -81,7 +82,8 @@ class _StoreCategoryCardState extends State<StoreCategoryCard> {
           // Header
           InkWell(
             borderRadius: BorderRadius.circular(AppRadius.lg),
-            onTap: () => setState(() => _expanded = !_expanded),
+            onTap: SoundService.press(
+                () => setState(() => _expanded = !_expanded)),
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Row(

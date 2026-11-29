@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
@@ -292,6 +293,7 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
                     child: DropdownButton<OrderStatus?>(
                       isExpanded: true,
                       isDense: true,
+                      onTap: SoundService.playPress,
                       value: selectedStatus,
                       dropdownColor: c.card,
                       icon: Icon(
@@ -326,6 +328,7 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
                       items: [
                         DropdownMenuItem<OrderStatus?>(
                           value: null,
+                          onTap: SoundService.playPress,
                           child: Text(
                             "Tous les statuts",
                             style: TextStyle(
@@ -338,6 +341,7 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
                         ...OrderStatus.values.map(
                           (s) => DropdownMenuItem<OrderStatus?>(
                             value: s,
+                            onTap: SoundService.playPress,
                             child: Text(
                               _getStatusLabel(s),
                               style: TextStyle(
@@ -363,7 +367,7 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
               Tooltip(
                 message: "Changer la période",
                 child: InkWell(
-                  onTap: _showDateFilterDialog,
+                  onTap: SoundService.press(_showDateFilterDialog),
                   borderRadius: BorderRadius.circular(AppRadius.md),
                   child: Container(
                     width: 36,
@@ -389,11 +393,11 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
                 Tooltip(
                   message: "Actualiser",
                   child: InkWell(
-                    onTap: () => _getOrders(
-                      storeId: widget.storeId,
-                      startDate: startDate,
-                      endDate: endDate,
-                    ),
+                    onTap: SoundService.press(() => _getOrders(
+                          storeId: widget.storeId,
+                          startDate: startDate,
+                          endDate: endDate,
+                        )),
                     borderRadius: BorderRadius.circular(AppRadius.md),
                     child: Container(
                       width: 36,
@@ -487,12 +491,12 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
                   ),
                 ),
                 TextButton(
-                  onPressed: () {
+                  onPressed: SoundService.press(() {
                     setDialogState(() {
                       tempStart = DateTime.now();
                       tempEnd = DateTime.now().add(const Duration(days: 1));
                     });
-                  },
+                  }),
                   child: Text(
                     "Aujourd'hui",
                     style: TextStyle(
@@ -613,7 +617,7 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
       color: softColor,
       borderRadius: BorderRadius.circular(AppRadius.mlg),
       child: InkWell(
-        onTap: onTap,
+        onTap: SoundService.press(onTap),
         borderRadius: BorderRadius.circular(AppRadius.mlg),
         child: Container(
           padding:
@@ -676,7 +680,7 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
             ),
           const Spacer(),
           GestureDetector(
-            onTap: _showDateFilterDialog,
+            onTap: SoundService.press(_showDateFilterDialog),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
               decoration: BoxDecoration(
@@ -834,7 +838,7 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
       // heroTag unique : évite tout conflit avec le FAB de l'écran parent
       // (store_page) lorsque cet écran est en mode embedded.
       heroTag: "order_story_verification_fab",
-      onPressed: _showVerificationForm,
+      onPressed: SoundService.press(_showVerificationForm),
       backgroundColor: c.primary,
       foregroundColor: c.onPrimary,
       elevation: 2,

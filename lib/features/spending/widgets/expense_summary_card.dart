@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 
-import 'package:mobile_store_app/core/constants/app_spacing.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/widgets/cards/app_card.dart';
 
 /// ============================================================================
-/// EXPENSE SUMMARY CARD — résumé de la période.
+/// EXPENSE SUMMARY CARD — résumé de la période, version compacte.
 ///
-///   • `AppCard` padding 18
-///   • pastille rose (`AppColors.accentPink` à 10 %) + icône portefeuille 20
-///   • deux boîtes : « TOTAL » (rouge fixe) et « NOMBRE » (violet du thème)
+/// Une seule ligne : icône + « TOTAL » (rouge fixe) + montant ·
+/// « NOMBRE » (violet du thème) + compte.
+///
+/// L'ancienne version (en-tête + pastille + deux boîtes) prenait ~140 px ;
+/// celle-ci tient sur une bande d'environ 40 px.
 ///
 /// Le rose et le rouge sont les teintes **fixes** de la palette, comme dans
 /// l'écran d'origine (indépendantes du thème clair / sombre).
@@ -32,92 +33,17 @@ class ExpenseSummaryCard extends StatelessWidget {
     final DashColors colors = DashColors(context);
 
     return AppCard(
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      child: Row(
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: _accent.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
-                ),
-                child: const Icon(
-                  Icons.account_balance_wallet_outlined,
-                  color: _accent,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  "Résumé des dépenses",
-                  style: TextStyle(
-                    color: colors.textPrimary,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 15.5,
-                    letterSpacing: -0.2,
-                  ),
-                ),
-              ),
-            ],
+          const Icon(
+            Icons.account_balance_wallet_outlined,
+            color: _accent,
+            size: 16,
           ),
-          const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(
-                child: _ExpenseStatBox(
-                  label: "TOTAL",
-                  value: "${totalAmount.toStringAsFixed(0)} F",
-                  valueColor: _danger,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _ExpenseStatBox(
-                  label: "NOMBRE",
-                  value: "$expenseCount",
-                  valueColor: colors.primary,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Boîte de statistique du résumé (libellé 10.5 espacé + valeur 17).
-class _ExpenseStatBox extends StatelessWidget {
-  final String label;
-  final String value;
-  final Color valueColor;
-
-  const _ExpenseStatBox({
-    required this.label,
-    required this.value,
-    required this.valueColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final DashColors colors = DashColors(context);
-
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
-      decoration: BoxDecoration(
-        color: colors.background,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: colors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+          const SizedBox(width: 8),
           Text(
-            label,
+            "TOTAL",
             style: TextStyle(
               color: colors.textSecondary,
               fontSize: 10.5,
@@ -125,12 +51,35 @@ class _ExpenseStatBox extends StatelessWidget {
               letterSpacing: 1.1,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              "${totalAmount.toStringAsFixed(0)} F",
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: _danger,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.2,
+              ),
+            ),
+          ),
           Text(
-            value,
+            "NOMBRE",
             style: TextStyle(
-              color: valueColor,
-              fontSize: 17,
+              color: colors.textSecondary,
+              fontSize: 10.5,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.1,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            "$expenseCount",
+            style: TextStyle(
+              color: colors.primary,
+              fontSize: 15,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.2,
             ),

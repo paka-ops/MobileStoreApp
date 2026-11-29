@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/widgets/inputs/app_text_field.dart';
 import 'package:mobile_store_app/features/auth/controllers/login_controller.dart';
@@ -95,7 +96,7 @@ class _LoginFormState extends State<LoginForm> {
                     color: colors.textSecondary,
                     size: 20,
                   ),
-                  onPressed: _controller.toggleObscured,
+                  onPressed: SoundService.press(_controller.toggleObscured),
                 ),
               ),
               const SizedBox(height: 28),

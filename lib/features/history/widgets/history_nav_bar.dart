@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_durations.dart';
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/features/history/history_tabs.dart';
@@ -67,7 +68,10 @@ class HistoryNavBar extends StatelessWidget {
                   return Expanded(
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onTap: () => onSelected(index),
+                      onTap: () {
+                        SoundService.playPress();
+                        onSelected(index);
+                      },
                       child: AnimatedContainer(
                         duration: AppDurations.normal,
                         curve: AppCurves.standard,

@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/utils/message.dart';
 import 'package:flutter/services.dart';
 import 'package:mobile_store_app/features/dashboard/models/store_dash_data.dart';
@@ -223,6 +224,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           // --- TOGGLE DARK MODE ---
           GestureDetector(
             onTap: () {
+              SoundService.playPress();
               appDarkMode.value = !appDarkMode.value;
               setState(() {});
             },
@@ -305,7 +307,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
             final bool sel = _selectedPeriodIndex == i;
             return Expanded(
               child: GestureDetector(
-                onTap: () => setState(() => _selectedPeriodIndex = i),
+                onTap: () {
+                  SoundService.playPress();
+                  setState(() => _selectedPeriodIndex = i);
+                },
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   padding: const EdgeInsets.symmetric(vertical: 10),
