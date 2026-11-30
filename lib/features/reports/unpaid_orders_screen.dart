@@ -93,16 +93,17 @@ class _UnpaidSummary extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: c.dangerSoft,
+        color: c.card,
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        border: Border.all(color: c.danger.withValues(alpha: 0.25)),
+        border: Border.all(color: c.border),
+        boxShadow: c.cardShadow,
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(11),
             decoration: BoxDecoration(
-              color: c.card,
+              color: c.dangerSoft,
               borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
             child: Icon(Icons.money_off_rounded, color: c.danger, size: 22),
@@ -124,17 +125,21 @@ class _UnpaidSummary extends StatelessWidget {
                   "${total.toStringAsFixed(0)} CFA",
                   style: AppTextStyles.heading.copyWith(
                     fontSize: 20,
-                    color: c.danger,
+                    color: c.textPrimary,
                   ),
                 ),
               ],
             ),
           ),
-          Text(
-            count > 1 ? "$count ordres" : "$count ordre",
-            style: AppTextStyles.label.copyWith(
-              color: c.textSecondary,
-              fontWeight: FontWeight.w600,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: c.dangerSoft,
+              borderRadius: BorderRadius.circular(AppRadius.sm),
+            ),
+            child: Text(
+              count > 1 ? "$count ordres" : "$count ordre",
+              style: AppTextStyles.chip.copyWith(color: c.danger),
             ),
           ),
         ],
@@ -175,7 +180,7 @@ class _UnpaidOrderCardState extends State<_UnpaidOrderCard> {
         color: c.card,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(
-          color: _expanded ? c.danger.withValues(alpha: 0.35) : c.border,
+          color: _expanded ? c.danger : c.border,
           width: _expanded ? 1.3 : 1,
         ),
         boxShadow: c.cardShadow,
