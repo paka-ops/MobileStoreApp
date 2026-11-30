@@ -61,14 +61,14 @@ class SoundService {
           await _pressPlayer!.setReleaseMode(ReleaseMode.stop);
         }
         await _pressPlayer!.stop();
-        await _pressPlayer!.play(const AssetSource('sounds/press.mp3'));
+        await _pressPlayer!.play(AssetSource('sounds/press.mp3'));
       } else {
         if (_paymentPlayer == null) {
           _paymentPlayer = AudioPlayer();
           await _paymentPlayer!.setReleaseMode(ReleaseMode.stop);
         }
         await _paymentPlayer!.stop();
-        await _paymentPlayer!.play(const AssetSource('sounds/payement.mp3'));
+        await _paymentPlayer!.play(AssetSource('sounds/payement.mp3'));
       }
     } catch (_) {
       // Jamais de propagation : tests widget sans canaux plate-forme,
