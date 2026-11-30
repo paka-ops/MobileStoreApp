@@ -928,6 +928,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
       BuildContext context, Employee emp, DashColors colors) {
     return GestureDetector(
       onLongPress: () {
+        SoundService.playPress();
         if (widget.userType == "employer")
           _showEmployeeOptions(context, emp, colors);
       },

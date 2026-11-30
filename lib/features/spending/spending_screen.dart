@@ -5,6 +5,7 @@ import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/widgets/lists/empty_state.dart';
+import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
 import 'package:mobile_store_app/features/spending/controllers/expenses_controller.dart';
 import 'package:mobile_store_app/features/spending/widgets/expense_card.dart';
 import 'package:mobile_store_app/features/spending/widgets/expense_delete_dialog.dart';
@@ -156,6 +157,9 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
 
             return Scaffold(
               appBar: AppBar(
+                // Bouton retour du design system : joue le son « press »
+                // (press.mp3), contrairement au BackButton par défaut.
+                leading: const AppBackButton(),
                 title: Text(
                   "Historique des Dépenses",
                   style: AppTextStyles.heading.copyWith(

@@ -57,13 +57,20 @@ class SoundService {
     try {
       if (isPress) {
         if (_pressPlayer == null) {
+          // PlayerMode.lowLatency → SoundPool côté Android : latence quasi
+          // nulle pour un son d'interface très court (press.mp3 ≈ 1,5 Ko).
+          // En mode par défaut (MediaPlayer), le démarrage peut être assez
+          // lent pour donner l'impression que le son ne joue pas.
+          // (audioplayers 6.8.1 : le mode se règle via setPlayerMode.)
           _pressPlayer = AudioPlayer();
+          await _pressPlayer!.setPlayerMode(PlayerMode.lowLatency);
           await _pressPlayer!.setReleaseMode(ReleaseMode.stop);
         }
         await _pressPlayer!.stop();
         await _pressPlayer!.play(AssetSource('sounds/press.mp3'));
       } else {
         if (_paymentPlayer == null) {
+          // Jingle plus long → MediaPlayer (SoundPool n'est pas adapté).
           _paymentPlayer = AudioPlayer();
           await _paymentPlayer!.setReleaseMode(ReleaseMode.stop);
         }

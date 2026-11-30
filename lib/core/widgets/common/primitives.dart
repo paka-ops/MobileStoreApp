@@ -58,7 +58,9 @@ class _PressableScaleState extends State<PressableScale> {
       onTapUp: (_) => setState(() => _pressed = false),
       onTapCancel: () => setState(() => _pressed = false),
       onTap: SoundService.press(widget.onTap),
-      onLongPress: widget.onLongPress,
+      // Le long-press joue aussi le son « press » (menu contextuel, actions
+      // cachées…) — retourne null si le callback est null (désactivé).
+      onLongPress: SoundService.press(widget.onLongPress),
       child: scaled,
     );
   }

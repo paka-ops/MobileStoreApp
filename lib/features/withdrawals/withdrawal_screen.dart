@@ -6,6 +6,7 @@ import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/widgets/lists/empty_state.dart';
+import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
 import 'package:mobile_store_app/features/withdrawals/controllers/withdrawals_controller.dart';
 import 'package:mobile_store_app/features/withdrawals/widgets/withdrawal_card.dart';
 import 'package:mobile_store_app/features/withdrawals/widgets/withdrawal_delete_dialog.dart';
@@ -176,6 +177,9 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
 
             return Scaffold(
               appBar: AppBar(
+                // Bouton retour du design system : joue le son « press »
+                // (press.mp3), contrairement au BackButton par défaut.
+                leading: const AppBackButton(),
                 title: Text(
                   "Historique des retraits",
                   style: AppTextStyles.heading.copyWith(

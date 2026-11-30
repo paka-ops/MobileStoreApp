@@ -6,6 +6,7 @@ import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/widgets/lists/empty_state.dart';
+import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
 import 'package:mobile_store_app/features/reports/controllers/general_report_calculator.dart';
 import 'package:mobile_store_app/shared/models/order.dart';
 
@@ -29,6 +30,9 @@ class UnpaidOrdersScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        // Bouton retour du design system : joue le son « press » (press.mp3),
+        // contrairement au BackButton par défaut de Material.
+        leading: const AppBackButton(),
         title: Text(
           "Impayés",
           style: AppTextStyles.heading.copyWith(
