@@ -37,8 +37,15 @@ class OrderService {
 
   }
 
+  /// Enregistre le contenu d'un ordre.
+  ///
+  /// Si [isCredit] vaut `true` (vente sous prêt), l'ordre est ensuite passé au
+  /// statut `CREDIT` via `PATCH /v1/orders/status/{orderId}`. En cas d'échec de
+  /// ce second appel, la vente reste enregistrée et l'ordre est renvoyé avec
+  /// son statut d'origine : l'appelant peut alors vérifier `order.status`.
   Future<Order?> makeOrder(String orderId,
-      List<Map<String, dynamic>> products,BuildContext context) async {
+      List<Map<String, dynamic>> products,BuildContext context,
+      {bool isCredit = false}) async {
     try{
       var response = await http.post(
           Uri.parse("$basedUrl/v1/orderContents?orderId=$orderId"),
@@ -51,7 +58,18 @@ class OrderService {
       print( "voici response body de vente ${response.body}");
       Map<dynamic, dynamic> res = jsonDecode(response.body) as Map<dynamic, dynamic>;
       if (response.statusCode == 201) {
-        return Order.fromJson(res['Order']);
+        final Order order = Order.fromJson(res['Order']);
+        if (isCredit) {
+          try {
+            final Order? creditOrder = await changeOrderStatus(
+                OrderStatus.CREDIT.name, orderId, context);
+            return creditOrder ?? order;
+          } catch (e) {
+            debugPrint("Impossible de passer l'ordre $orderId en CREDIT : $e");
+            return order;
+          }
+        }
+        return order;
       }else if(response.statusCode == 409){
         String message = res['message'];
         showErrorMessage("produit en rupture de stock", context);

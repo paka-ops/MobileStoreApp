@@ -1,3 +1,4 @@
+import 'package:mobile_store_app/shared/models/enums.dart';
 import 'package:mobile_store_app/shared/models/order.dart';
 
 /// ============================================================================
@@ -20,11 +21,20 @@ class GeneralReportMetrics {
   /// Bénéfice cumulé ((vente − achat) × quantités).
   final double revenue;
 
+  /// Montant total des impayés : Σ des ordres au statut `CREDIT`
+  /// (achats sous prêt).
+  final double unpaidAmount;
+
+  /// Ordres au statut `CREDIT`, du plus récent au plus ancien.
+  final List<Order> unpaidOrders;
+
   const GeneralReportMetrics({
     required this.sales,
     required this.totalOrder,
     required this.panierMoyen,
     required this.revenue,
+    this.unpaidAmount = 0,
+    this.unpaidOrders = const <Order>[],
   });
 }
 
@@ -45,6 +55,8 @@ class GeneralReportCalculator {
   static GeneralReportMetrics compute(List<Order> orders) {
     double totalSales = 0;
     double totalRevenue = 0;
+    double totalUnpaid = 0;
+    final List<Order> unpaidOrders = <Order>[];
 
     for (final Order order in orders) {
       order.products.forEach((product, quantity) {
@@ -53,7 +65,12 @@ class GeneralReportCalculator {
         totalSales += sellingPrice * quantity;
         totalRevenue += (sellingPrice - buyingPrice) * quantity;
       });
+      if (order.status == OrderStatus.CREDIT) {
+        unpaidOrders.add(order);
+        totalUnpaid += orderTotal(order);
+      }
     }
+    unpaidOrders.sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
     final int totalOrders = orders.length;
     final double panierMoyen = totalOrders > 0 ? totalSales / totalOrders : 0.0;
@@ -63,6 +80,18 @@ class GeneralReportCalculator {
       totalOrder: totalOrders,
       panierMoyen: panierMoyen,
       revenue: totalRevenue,
+      unpaidAmount: totalUnpaid,
+      unpaidOrders: unpaidOrders,
     );
+  }
+
+  /// Montant d'un ordre : Σ (sellingPrice × quantité).
+  static double orderTotal(Order order) {
+    double total = 0;
+    order.products.forEach((product, quantity) {
+      total += (product.stock?.sellingPrice ?? 0) *
+          ((quantity as num?)?.toDouble() ?? 0);
+    });
+    return total;
   }
 }

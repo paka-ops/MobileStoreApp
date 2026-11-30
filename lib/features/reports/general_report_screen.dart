@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/features/reports/controllers/general_report_calculator.dart';
+import 'package:mobile_store_app/features/reports/unpaid_orders_screen.dart';
 import 'package:mobile_store_app/features/reports/widgets/report_chart_placeholder.dart';
 import 'package:mobile_store_app/features/reports/widgets/report_kpi_card.dart';
 import 'package:mobile_store_app/features/reports/widgets/report_section_title.dart';
+import 'package:mobile_store_app/features/reports/widgets/report_unpaid_card.dart';
 import 'package:mobile_store_app/shared/models/order.dart';
 
 /// ============================================================================
@@ -13,7 +15,8 @@ import 'package:mobile_store_app/shared/models/order.dart';
 ///
 /// Structure identique à l'écran d'origine :
 ///   AppBar transparente centrée → SafeArea → SingleChildScrollView (padding 20)
-///   → [Vue d'ensemble : 2 × 2 tuiles KPI] → [Performance hebdomadaire]
+///   → [Vue d'ensemble : 2 × 2 tuiles KPI + tuile « Impayés » cliquable]
+///   → [Performance hebdomadaire]
 ///
 /// Les calculs vivent dans [GeneralReportCalculator] : aucune agrégation n'est
 /// effectuée dans `build()`. La tuile « Bénéfices » reste réservée à
@@ -103,6 +106,20 @@ class GeneralReportScreen extends StatelessWidget {
                       ),
                     ),
                 ],
+              ),
+              const SizedBox(height: 12),
+              // Impayés : total des ordres au statut CREDIT (achats sous
+              // prêt). Un tap ouvre la liste détaillée de ces ordres.
+              ReportUnpaidCard(
+                amount: metrics.unpaidAmount,
+                count: metrics.unpaidOrders.length,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        UnpaidOrdersScreen(orders: metrics.unpaidOrders),
+                  ),
+                ),
               ),
               const SizedBox(height: 24),
               const ReportSectionTitle(title: "Performance Hebdomadaire"),

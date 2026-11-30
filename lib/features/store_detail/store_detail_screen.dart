@@ -28,6 +28,7 @@ import 'package:mobile_store_app/features/subscription/subscription_screen.dart'
 import 'package:mobile_store_app/features/withdrawals/widgets/withdrawal_form_dialog.dart';
 import 'package:mobile_store_app/features/auth/login_screen.dart';
 import 'package:mobile_store_app/shared/models/category.dart';
+import 'package:mobile_store_app/shared/models/enums.dart';
 import 'package:mobile_store_app/shared/models/order.dart';
 import 'package:mobile_store_app/shared/models/product.dart';
 import 'package:mobile_store_app/shared/models/Store.dart';
@@ -1224,6 +1225,8 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
       BuildContext context, String orderId, DashColors colors) {
     final formKey = GlobalKey<FormState>();
     final saleLines = [OrderLine()];
+    // Vente sous prêt (à crédit) : l'ordre sera enregistré au statut CREDIT.
+    bool isCredit = false;
 
     showDialog(
       context: context,
@@ -1444,6 +1447,82 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                               ],
                             ),
                           ),
+                          const SizedBox(height: 12),
+                          // --- Bascule « Achat sous prêt » ---
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            curve: Curves.easeOut,
+                            decoration: BoxDecoration(
+                              color: isCredit
+                                  ? colors.accentSoft
+                                  : colors.fill,
+                              borderRadius:
+                              BorderRadius.circular(AppRadius.sm),
+                              border: Border.all(
+                                color: isCredit
+                                    ? colors.accent.withValues(alpha: 0.45)
+                                    : colors.border,
+                              ),
+                            ),
+                            child: InkWell(
+                              borderRadius:
+                              BorderRadius.circular(AppRadius.sm),
+                              onTap: () {
+                                SoundService.playPress();
+                                setPopupState(() => isCredit = !isCredit);
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                    14, 8, 8, 8),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.handshake_outlined,
+                                      size: 20,
+                                      color: isCredit
+                                          ? colors.accent
+                                          : colors.textSecondary,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            "Achat sous prêt",
+                                            style: AppTextStyles.button
+                                                .copyWith(
+                                              color: colors.textPrimary,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            isCredit
+                                                ? "Commande à crédit (impayée)"
+                                                : "Commande payée comptant",
+                                            style: AppTextStyles.caption
+                                                .copyWith(
+                                              color: colors.textSecondary,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Switch(
+                                      value: isCredit,
+                                      activeTrackColor: colors.accent,
+                                      onChanged: (value) {
+                                        SoundService.playPress();
+                                        setPopupState(
+                                                () => isCredit = value);
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
                           const SizedBox(height: 18),
                           Row(
                             children: [
@@ -1492,7 +1571,8 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                                           orderId,
                                           saleLines,
                                           calculateTotal(),
-                                          colors);
+                                          colors,
+                                          isCredit: isCredit);
                                     }
                                   },
                                 ),
@@ -1515,8 +1595,9 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
       String orderId,
       List<OrderLine> saleLines,
       double total,
-      DashColors colors,
-      ) {
+      DashColors colors, {
+      bool isCredit = false,
+      }) {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -1554,7 +1635,9 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    "Valider la vente de ${total.toStringAsFixed(0)} F ?",
+                    isCredit
+                        ? "Valider la vente à crédit (sous prêt) de ${total.toStringAsFixed(0)} F ?\nElle sera comptée dans les impayés."
+                        : "Valider la vente de ${total.toStringAsFixed(0)} F ?",
                     textAlign: TextAlign.center,
                     style: AppTextStyles.bodySecondary.copyWith(color: colors.textSecondary, fontSize: 13.5, height: 1.5),
                   ),
@@ -1599,7 +1682,8 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                           try {
                             final order = await OrderService()
                                 .makeOrder(
-                                orderId, requestData, context);
+                                orderId, requestData, context,
+                                isCredit: isCredit);
                             if (mounted) {
                               setConfirmationStat(() =>
                               isValidatingSale = false);
@@ -1607,8 +1691,18 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                             Navigator.pop(dialogContext);
                             if (order != null) {
                               SoundService.playPayment();
-                              showSuccessMessage(
-                                  "Vente enregistrée !", context);
+                              if (isCredit &&
+                                  order.status != OrderStatus.CREDIT) {
+                                showErrorMessage(
+                                    "Vente enregistrée, mais le statut crédit n'a pas pu être appliqué.",
+                                    context);
+                              } else {
+                                showSuccessMessage(
+                                    isCredit
+                                        ? "Vente à crédit enregistrée !"
+                                        : "Vente enregistrée !",
+                                    context);
+                              }
                               _loadAllProductsForSale();
                             } else {
                               showErrorMessage(
