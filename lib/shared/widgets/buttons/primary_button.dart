@@ -40,6 +40,10 @@ class PrimaryButton extends StatelessWidget {
   final Color? background;
   final Color? foreground;
 
+  /// Son personnalisé joué au tap de CE bouton (à la place de `press.mp3`).
+  /// Chemin relatif au dossier `assets/`, ex. `'sounds/ding.mp3'`.
+  final String? soundAsset;
+
   /// Variante d'affichage.
   final _PrimaryButtonVariant variant;
 
@@ -54,6 +58,7 @@ class PrimaryButton extends StatelessWidget {
     this.radius = AppRadius.button,
     this.background,
     this.foreground,
+    this.soundAsset,
   }) : variant = _PrimaryButtonVariant.navy;
 
   /// Variante dégradé de marque (actions promotionnelles, CTA).
@@ -67,6 +72,7 @@ class PrimaryButton extends StatelessWidget {
     this.height = AppSizes.primaryButtonHeight,
     this.radius = AppRadius.button,
     this.foreground = Colors.white,
+    this.soundAsset,
   })  : variant = _PrimaryButtonVariant.gradient,
         background = null;
 
@@ -82,6 +88,7 @@ class PrimaryButton extends StatelessWidget {
     this.radius = AppRadius.button,
     this.foreground,
     this.background,
+    this.soundAsset,
   }) : variant = _PrimaryButtonVariant.outline;
 
   @override
@@ -100,6 +107,7 @@ class PrimaryButton extends StatelessWidget {
         radius: radius,
         background: background ?? c.buttonPrimary,
         foreground: foreground ?? c.buttonOnPrimary,
+        soundAsset: soundAsset,
       );
     }
 
@@ -114,19 +122,21 @@ class PrimaryButton extends StatelessWidget {
         height: height,
         radius: radius,
         foreground: foreground ?? Colors.white,
+        soundAsset: soundAsset,
       );
     }
 
     // ------------------------------------------------------------- contour
-    return AppButton.secondary(
-      label: label,
-      onPressed: onPressed,
-      icon: icon,
-      isLoading: isLoading,
-      expand: expand,
-      height: height,
-      radius: radius,
-    );
+      return AppButton.secondary(
+        label: label,
+        onPressed: onPressed,
+        icon: icon,
+        isLoading: isLoading,
+        expand: expand,
+        height: height,
+        radius: radius,
+        soundAsset: soundAsset,
+      );
   }
 }
 
@@ -143,6 +153,9 @@ class _GradientButton extends StatefulWidget {
   final double radius;
   final Color foreground;
 
+  /// Son personnalisé (voir [PrimaryButton.soundAsset]).
+  final String? soundAsset;
+
   const _GradientButton({
     required this.label,
     required this.onPressed,
@@ -152,6 +165,7 @@ class _GradientButton extends StatefulWidget {
     required this.height,
     required this.radius,
     required this.foreground,
+    this.soundAsset,
   });
 
   @override
@@ -201,7 +215,9 @@ class _GradientButtonState extends State<_GradientButton> {
       onTapDown: enabled ? (_) => setState(() => _pressed = true) : null,
       onTapUp: enabled ? (_) => setState(() => _pressed = false) : null,
       onTapCancel: enabled ? () => setState(() => _pressed = false) : null,
-      onTap: enabled ? SoundService.press(widget.onPressed) : null,
+      onTap: enabled
+          ? SoundService.press(widget.onPressed, asset: widget.soundAsset)
+          : null,
       child: AnimatedScale(
         scale: _pressed ? 0.98 : 1.0,
         duration: const Duration(milliseconds: 120),

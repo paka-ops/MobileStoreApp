@@ -1,5 +1,56 @@
 # 🎨 Passe 3 — Palette « Calm Premium » + correctifs pixel overflow
 
+## 🎵 Son personnalisé par bouton (novembre 2026)
+
+Nouvelle API pour attribuer un son dédié à **un** bouton particulier, sans
+toucher au `press.mp3` global :
+
+- **`SoundService.playAsset(asset, {lowLatency})`** : joue n'importe quel son
+  de `assets/sounds/`. Chaque asset a son propre `AudioPlayer` mis en cache
+  (créé au premier tap, réutilisé ensuite — aucun rechargement).
+- **`SoundService.press(onTap, asset: …)`** : enveloppe un callback avec un
+  son personnalisé (paramètre optionnel — sans `asset`, comportement
+  inchangé : tous les 58 appels existants restent valides).
+- **`AppButton` / `PrimaryButton`** : nouveau paramètre optionnel
+  `soundAsset` sur toutes les variantes (primary, secondary, soft, danger,
+  ghost, navy, gradient, outline) — le bouton joue son son dédié au lieu du
+  son standard, la logique (haptique, loader, désactivé) est conservée.
+- Ajouter un son = déposer le fichier dans `assets/sounds/` (dossier déjà
+  déclaré dans `pubspec.yaml` → aucun changement de pubspec) puis relancer
+  l'app ; l'utiliser avec le chemin relatif à `assets/`, ex.
+  `'sounds/ding.mp3'`.
+
+---
+
+## 🔊 Son d'interface — couverture complète de `press.mp3` (novembre 2026)
+
+Audit de tous les widgets interactifs (`GestureDetector`, `InkWell`,
+`IconButton`, `TextButton`, `ListTile`, `PressableScale`, `AppButton`,
+`AppCard`, barres de navigation…) : quelques points du code n'étaient pas
+reliés au `SoundService`, et le retour automatique des `AppBar` natifs de
+Material ne jouait aucun son.
+
+- **`PressableScale`** : le `onLongPress` joue désormais le son « press »
+  (`SoundService.press`) au lieu d'appeler le callback brut.
+- **`AppCard`** : même correction sur l'`InkWell` interne (long-press).
+- **Carte boutique** (`store_item`) : le long-press d'affichage des actions
+  joue maintenant le son.
+- **Avatar employé** (`store_detail`) : le long-press (options employé)
+  joue maintenant le son.
+- **5 `AppBar` natives** (rapport général, analyses par catégorie, impayés,
+  historique des dépenses, historique des retraits) : ajout de
+  `leading: AppBackButton()` — le bouton retour du design system, avec son —
+  à la place du `BackButton` par défaut de Material (silencieux).
+- **`SoundService`** : le lecteur « press » passe en `PlayerMode.lowLatency`
+  (SoundPool côté Android) — latence quasi nulle sur `press.mp3` (1,5 Ko) ;
+  en mode MediaPlayer par défaut, le démarrage pouvait être assez lent pour
+  donner l'impression que le son ne jouait pas. Le jingle de paiement reste
+  en MediaPlayer (fichier plus long).
+- Restent sans son (hors de portée) : les sélecteurs du package
+  `dropdown_search` et les boîtes de dialogue natives `showDatePicker`.
+
+---
+
 ## 🏗️ Migration d'architecture (novembre 2026) — `core / shared / features`
 
 - **14 modules** dans `lib/features/` (auth, welcome, stores, store_detail,

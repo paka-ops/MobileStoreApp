@@ -141,7 +141,10 @@ class _StoreItemState extends State<StoreItem> {
               }
               _openStoreDetails();
             },
-            onLongPress: () => setState(() => _showActions = !_showActions),
+            onLongPress: () {
+              SoundService.playPress();
+              setState(() => _showActions = !_showActions);
+            },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOut,

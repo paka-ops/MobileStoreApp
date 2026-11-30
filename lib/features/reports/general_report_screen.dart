@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
+import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
 import 'package:mobile_store_app/features/reports/controllers/general_report_calculator.dart';
 import 'package:mobile_store_app/features/reports/unpaid_orders_screen.dart';
 import 'package:mobile_store_app/features/reports/widgets/report_chart_placeholder.dart';
@@ -42,6 +43,9 @@ class GeneralReportScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        // Bouton retour du design system : joue le son « press » (press.mp3),
+        // contrairement au BackButton par défaut de Material.
+        leading: const AppBackButton(),
         title: Text(
           "Rapport Général",
           style: AppTextStyles.heading.copyWith(

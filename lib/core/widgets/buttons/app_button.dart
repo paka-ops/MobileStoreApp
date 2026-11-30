@@ -21,6 +21,10 @@ import '../../theme/app_text_styles.dart';
 ///   AppButton.soft(label: 'Restocker', icon: Icons.add, onPressed: restock,
 ///                  color: c.success, softColor: c.successSoft)
 ///   AppButton.ghost(label: 'Plus tard', onPressed: later, expand: false)
+///
+///   // Son dédié à un bouton particulier (au lieu de press.mp3) :
+///   AppButton.primary(label: 'Valider', onPressed: save,
+///                     soundAsset: 'sounds/ding.mp3')
 /// ============================================================================
 class AppButton extends StatefulWidget {
   final String label;
@@ -45,6 +49,11 @@ class AppButton extends StatefulWidget {
   final double radius;
   final double? fontSize;
 
+  /// Son personnalisé joué au tap de CE bouton (à la place de `press.mp3`).
+  /// Chemin relatif au dossier `assets/`, ex. `'sounds/ding.mp3'`.
+  /// Laisser `null` pour le son standard.
+  final String? soundAsset;
+
   const AppButton.primary({
     super.key,
     required this.label,
@@ -57,6 +66,7 @@ class AppButton extends StatefulWidget {
     this.height = AppSizes.buttonHeight,
     this.radius = AppRadius.button,
     this.fontSize,
+    this.soundAsset,
   })  : variant = _AppButtonVariant.primary,
         borderColor = null;
 
@@ -74,6 +84,7 @@ class AppButton extends StatefulWidget {
     this.height = AppSizes.buttonHeight,
     this.radius = AppRadius.button,
     this.fontSize,
+    this.soundAsset,
   }) : variant = _AppButtonVariant.secondary;
 
   /// Bouton « doux » : fond teinté + texte coloré (actions contextuelles).
@@ -89,6 +100,7 @@ class AppButton extends StatefulWidget {
     this.height = AppSizes.buttonHeight,
     this.radius = AppRadius.button,
     this.fontSize,
+    this.soundAsset,
   })  : variant = _AppButtonVariant.soft,
         background = softColor,
         foreground = color,
@@ -107,6 +119,7 @@ class AppButton extends StatefulWidget {
     this.height = AppSizes.buttonHeight,
     this.radius = AppRadius.button,
     this.fontSize,
+    this.soundAsset,
   })  : variant = _AppButtonVariant.danger,
         borderColor = null;
 
@@ -122,6 +135,7 @@ class AppButton extends StatefulWidget {
     this.height = 44,
     this.radius = AppRadius.button,
     this.fontSize,
+    this.soundAsset,
   })  : variant = _AppButtonVariant.ghost,
         background = null,
         borderColor = null;
@@ -223,7 +237,11 @@ class _AppButtonState extends State<AppButton> {
             borderRadius: BorderRadius.circular(widget.radius),
             onTap: enabled
                 ? () {
-                    SoundService.playPress();
+                    if (widget.soundAsset != null) {
+                      SoundService.playAsset(widget.soundAsset!);
+                    } else {
+                      SoundService.playPress();
+                    }
                     HapticFeedback.lightImpact();
                     widget.onPressed!();
                   }
