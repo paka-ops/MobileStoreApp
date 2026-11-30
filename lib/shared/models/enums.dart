@@ -17,5 +17,7 @@ enum OrderStatus{
   DELETION_PENDING,
   UPDATED,
   CREATED,
-  SCRAPPED
+  SCRAPPED,
+  /// Commande achetée sous prêt (à crédit) : marchandise sortie, pas encore payée.
+  CREDIT
 }

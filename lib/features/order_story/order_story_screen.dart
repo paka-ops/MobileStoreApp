@@ -153,6 +153,8 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
         return c.info;
       case OrderStatus.SCRAPPED:
         return c.textSecondary;
+      case OrderStatus.CREDIT:
+        return c.accent;
       default:
         return c.textSecondary;
     }
@@ -170,6 +172,8 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
         return c.infoSoft;
       case OrderStatus.SCRAPPED:
         return c.border;
+      case OrderStatus.CREDIT:
+        return c.accentSoft;
       default:
         return c.border;
     }
@@ -187,6 +191,8 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
         return "Modifié";
       case OrderStatus.SCRAPPED:
         return "Annulé";
+      case OrderStatus.CREDIT:
+        return "Impayé";
       default:
         return "Inconnu";
     }

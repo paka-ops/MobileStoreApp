@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/features/reports/controllers/general_report_calculator.dart';
+import 'package:mobile_store_app/features/reports/unpaid_orders_screen.dart';
 import 'package:mobile_store_app/features/reports/widgets/report_chart_placeholder.dart';
 import 'package:mobile_store_app/features/reports/widgets/report_kpi_card.dart';
 import 'package:mobile_store_app/features/reports/widgets/report_section_title.dart';
+import 'package:mobile_store_app/features/reports/widgets/report_wide_kpi_card.dart';
 import 'package:mobile_store_app/shared/models/order.dart';
 
 /// ============================================================================
@@ -13,10 +15,11 @@ import 'package:mobile_store_app/shared/models/order.dart';
 ///
 /// Structure identique à l'écran d'origine :
 ///   AppBar transparente centrée → SafeArea → SingleChildScrollView (padding 20)
-///   → [Vue d'ensemble : 2 × 2 tuiles KPI] → [Performance hebdomadaire]
+///   → [Vue d'ensemble : 2 × 2 tuiles KPI (dont « Impayés », cliquable)
+///      + tuile longue « Bénéfices »] → [Performance hebdomadaire]
 ///
 /// Les calculs vivent dans [GeneralReportCalculator] : aucune agrégation n'est
-/// effectuée dans `build()`. La tuile « Bénéfices » reste réservée à
+/// effectuée dans `build()`. La tuile longue « Bénéfices » reste réservée à
 /// l'employeur (`userType == "employer"`), comme avant.
 /// ============================================================================
 class GeneralReportScreen extends StatelessWidget {
@@ -93,17 +96,38 @@ class GeneralReportScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  if (userType == "employer")
-                    Expanded(
-                      child: ReportKpiCard(
-                        label: "Bénéfices",
-                        value: "${metrics.revenue} CFA",
-                        icon: Icons.account_balance_wallet_rounded,
-                        color: AppColors.accentPurple,
+                  // Impayés : total des ordres au statut CREDIT (achats sous
+                  // prêt). Un tap ouvre la liste détaillée de ces ordres.
+                  Expanded(
+                    child: ReportKpiCard(
+                      label: metrics.unpaidOrders.isEmpty
+                          ? "Impayés"
+                          : "Impayés (${metrics.unpaidOrders.length})",
+                      value: "${metrics.unpaidAmount.toStringAsFixed(0)} CFA",
+                      icon: Icons.money_off_rounded,
+                      color: colors.danger,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => UnpaidOrdersScreen(
+                              orders: metrics.unpaidOrders),
+                        ),
                       ),
                     ),
+                  ),
                 ],
               ),
+              // Bénéfices : tuile longue, réservée à l'employeur.
+              if (userType == "employer") ...[
+                const SizedBox(height: 12),
+                ReportWideKpiCard(
+                  label: "Bénéfices",
+                  value: "${metrics.revenue} CFA",
+                  icon: Icons.account_balance_wallet_rounded,
+                  color: colors.accentPurple,
+                  softColor: colors.accentPurpleSoft,
+                ),
+              ],
               const SizedBox(height: 24),
               const ReportSectionTitle(title: "Performance Hebdomadaire"),
               const SizedBox(height: 16),
