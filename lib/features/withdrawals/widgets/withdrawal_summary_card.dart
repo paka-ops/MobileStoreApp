@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
-import 'package:mobile_store_app/core/constants/app_spacing.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/widgets/cards/app_card.dart';
 
-/// Résumé des retraits : « TOTAL RETIRÉ » (danger du thème) et « NOMBRE ».
+/// Résumé des retraits, version compacte : une seule ligne
+/// (« TOTAL RETIRÉ » + montant · « NOMBRE » + compte).
 ///
-/// Mêmes constantes que l'écran d'origine (AppCard 18, pastille 10, gaps 10/18).
+/// L'ancienne version (en-tête + icône + deux boîtes) prenait ~140 px ;
+/// celle-ci tient sur une bande d'environ 40 px.
 class WithdrawalSummaryCard extends StatelessWidget {
   final double totalAmount;
   final int withdrawalCount;
@@ -22,92 +23,17 @@ class WithdrawalSummaryCard extends StatelessWidget {
     final DashColors colors = DashColors(context);
 
     return AppCard(
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      child: Row(
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: colors.primarySoft,
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
-                ),
-                child: Icon(
-                  Icons.savings_outlined,
-                  color: colors.primary,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  "Résumé des retraits",
-                  style: TextStyle(
-                    color: colors.textPrimary,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 15.5,
-                    letterSpacing: -0.2,
-                  ),
-                ),
-              ),
-            ],
+          Icon(
+            Icons.savings_outlined,
+            color: colors.primary,
+            size: 16,
           ),
-          const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(
-                child: _WithdrawalStatBox(
-                  label: "TOTAL RETIRÉ",
-                  value: "${totalAmount.toStringAsFixed(0)} F",
-                  valueColor: colors.danger,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _WithdrawalStatBox(
-                  label: "NOMBRE",
-                  value: "$withdrawalCount",
-                  valueColor: colors.primary,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Boîte de statistique du résumé.
-class _WithdrawalStatBox extends StatelessWidget {
-  final String label;
-  final String value;
-  final Color valueColor;
-
-  const _WithdrawalStatBox({
-    required this.label,
-    required this.value,
-    required this.valueColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final DashColors colors = DashColors(context);
-
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
-      decoration: BoxDecoration(
-        color: colors.background,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: colors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+          const SizedBox(width: 8),
           Text(
-            label,
+            "TOTAL RETIRÉ",
             style: TextStyle(
               color: colors.textSecondary,
               fontSize: 10.5,
@@ -115,12 +41,35 @@ class _WithdrawalStatBox extends StatelessWidget {
               letterSpacing: 1.1,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              "${totalAmount.toStringAsFixed(0)} F",
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: colors.danger,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.2,
+              ),
+            ),
+          ),
           Text(
-            value,
+            "NOMBRE",
             style: TextStyle(
-              color: valueColor,
-              fontSize: 17,
+              color: colors.textSecondary,
+              fontSize: 10.5,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.1,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            "$withdrawalCount",
+            style: TextStyle(
+              color: colors.primary,
+              fontSize: 15,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.2,
             ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
 
 /// ============================================================================
@@ -200,7 +201,7 @@ class _GradientButtonState extends State<_GradientButton> {
       onTapDown: enabled ? (_) => setState(() => _pressed = true) : null,
       onTapUp: enabled ? (_) => setState(() => _pressed = false) : null,
       onTapCancel: enabled ? () => setState(() => _pressed = false) : null,
-      onTap: enabled ? widget.onPressed : null,
+      onTap: enabled ? SoundService.press(widget.onPressed) : null,
       child: AnimatedScale(
         scale: _pressed ? 0.98 : 1.0,
         duration: const Duration(milliseconds: 120),

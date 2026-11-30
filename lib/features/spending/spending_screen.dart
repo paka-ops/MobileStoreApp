@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/widgets/lists/empty_state.dart';
@@ -170,7 +171,8 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                 actions: [
                   IconButton(
                     tooltip: "Actualiser",
-                    onPressed: () => unawaited(_controller.load(context)),
+                    onPressed: SoundService.press(
+                        () => unawaited(_controller.load(context))),
                     icon: Icon(
                       Icons.refresh_rounded,
                       color: colors.primary,

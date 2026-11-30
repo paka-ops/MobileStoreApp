@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/features/auth/controllers/signup_controller.dart';
 import 'package:mobile_store_app/features/auth/widgets/signup_header.dart';
@@ -59,7 +60,7 @@ class _EmployerFormPageState extends State<EmployerFormPage> {
                 color: colors.textPrimary,
                 size: 20,
               ),
-              onPressed: () => Navigator.pop(context),
+              onPressed: SoundService.press(() => Navigator.pop(context)),
             ),
           ),
           body: SafeArea(

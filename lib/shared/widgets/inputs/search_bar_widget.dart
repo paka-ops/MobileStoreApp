@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 
@@ -129,7 +130,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
     return Padding(
       padding: widget.margin,
       child: GestureDetector(
-        onTap: widget.onTap,
+        onTap: SoundService.press(widget.onTap),
         child: Container(
           height: widget.height,
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -184,7 +185,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
               // Bouton d'effacement instantané
               if (hasText && widget.enabled)
                 GestureDetector(
-                  onTap: _handleClear,
+                  onTap: SoundService.press(_handleClear),
                   behavior: HitTestBehavior.opaque,
                   child: Padding(
                     padding: const EdgeInsets.only(left: 8),
@@ -198,7 +199,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
               if (widget.trailing != null) ...[
                 const SizedBox(width: 10),
                 GestureDetector(
-                  onTap: widget.onTapTrailing,
+                  onTap: SoundService.press(widget.onTapTrailing),
                   behavior: HitTestBehavior.opaque,
                   child: widget.trailing!,
                 ),

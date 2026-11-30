@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_text_styles.dart';
 import '../../../core/constants/app_spacing.dart';
+import '../../services/sound_service.dart';
 
 import '../../constants/app_durations.dart';
 import '../../theme/app_colors.dart';
@@ -56,7 +57,7 @@ class _PressableScaleState extends State<PressableScale> {
       onTapDown: (_) => setState(() => _pressed = true),
       onTapUp: (_) => setState(() => _pressed = false),
       onTapCancel: () => setState(() => _pressed = false),
-      onTap: widget.onTap,
+      onTap: SoundService.press(widget.onTap),
       onLongPress: widget.onLongPress,
       child: scaled,
     );

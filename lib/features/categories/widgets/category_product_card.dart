@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/widgets/common/primitives.dart';
@@ -74,7 +75,8 @@ class _CategoryProductCardState extends State<CategoryProductCard> {
           // --- Header toujours visible ---
           InkWell(
             borderRadius: BorderRadius.circular(AppRadius.xl),
-            onTap: () => setState(() => _expanded = !_expanded),
+            onTap: SoundService.press(
+                () => setState(() => _expanded = !_expanded)),
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Row(
@@ -282,7 +284,7 @@ class _CategoryProductCardState extends State<CategoryProductCard> {
         borderRadius: BorderRadius.circular(AppRadius.md),
         child: InkWell(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          onTap: onTap,
+          onTap: SoundService.press(onTap),
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 10),
             decoration: BoxDecoration(

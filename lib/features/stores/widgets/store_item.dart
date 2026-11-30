@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/utils/color_utils.dart';
@@ -133,6 +134,7 @@ class _StoreItemState extends State<StoreItem> {
           child: InkWell(
             borderRadius: BorderRadius.circular(AppRadius.xl),
             onTap: () {
+              SoundService.playPress();
               if (_showActions) {
                 setState(() => _showActions = false);
                 return;
@@ -410,7 +412,7 @@ class StoreActionButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.sm),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadius.sm),
-        onTap: onTap,
+        onTap: SoundService.press(onTap),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
           child: Column(

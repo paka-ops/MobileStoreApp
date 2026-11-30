@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_durations.dart';
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/utils/formatters.dart';
@@ -93,7 +94,10 @@ class CustomTabBar extends StatelessWidget {
 
       final Widget tabChild = GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => onTap(index),
+        onTap: () {
+          SoundService.playPress();
+          onTap(index);
+        },
         child: AnimatedContainer(
           duration: AppDurations.normal,
           curve: AppCurves.standard,

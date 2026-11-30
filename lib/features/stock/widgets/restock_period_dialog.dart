@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
@@ -116,12 +117,12 @@ class _RestockPeriodDialogState extends State<RestockPeriodDialog> {
             ),
           ),
           TextButton(
-            onPressed: () {
+            onPressed: SoundService.press(() {
               setState(() {
                 _tempStart = DateTime.now().add(const Duration(days: -30));
                 _tempEnd = DateTime.now().add(const Duration(days: 1));
               });
-            },
+            }),
             child: Text(
               "30 jours",
               style: TextStyle(
