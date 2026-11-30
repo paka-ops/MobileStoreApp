@@ -1,5 +1,27 @@
 # 🎨 Passe 3 — Palette « Calm Premium » + correctifs pixel overflow
 
+## 🎵 Son personnalisé par bouton (novembre 2026)
+
+Nouvelle API pour attribuer un son dédié à **un** bouton particulier, sans
+toucher au `press.mp3` global :
+
+- **`SoundService.playAsset(asset, {lowLatency})`** : joue n'importe quel son
+  de `assets/sounds/`. Chaque asset a son propre `AudioPlayer` mis en cache
+  (créé au premier tap, réutilisé ensuite — aucun rechargement).
+- **`SoundService.press(onTap, asset: …)`** : enveloppe un callback avec un
+  son personnalisé (paramètre optionnel — sans `asset`, comportement
+  inchangé : tous les 58 appels existants restent valides).
+- **`AppButton` / `PrimaryButton`** : nouveau paramètre optionnel
+  `soundAsset` sur toutes les variantes (primary, secondary, soft, danger,
+  ghost, navy, gradient, outline) — le bouton joue son son dédié au lieu du
+  son standard, la logique (haptique, loader, désactivé) est conservée.
+- Ajouter un son = déposer le fichier dans `assets/sounds/` (dossier déjà
+  déclaré dans `pubspec.yaml` → aucun changement de pubspec) puis relancer
+  l'app ; l'utiliser avec le chemin relatif à `assets/`, ex.
+  `'sounds/ding.mp3'`.
+
+---
+
 ## 🔊 Son d'interface — couverture complète de `press.mp3` (novembre 2026)
 
 Audit de tous les widgets interactifs (`GestureDetector`, `InkWell`,
