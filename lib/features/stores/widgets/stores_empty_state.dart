@@ -7,13 +7,18 @@ import 'package:mobile_store_app/shared/widgets/buttons/primary_button.dart';
 /// ============================================================================
 /// STORES EMPTY STATE — aucune boutique rattachée.
 ///
-///   • pastille 148 px `primarySoft` + icône storefront 60
-///   • « Aucune boutique trouvée » (18 / w700) à 34 px
-///   • texte contextuel (employeur / employé) à 10 px, interligne 1.55
-///   • CTA « Créer une boutique » (largeur naturelle) pour l'employeur, à 28 px
+/// Même recette que l'`EmptyState` global du design system (utilisé par
+/// les écrans de stock, de catégories et d'historique) :
+///   • cercle `primarySoft` bordé (116 px, 76 px en hauteur compacte) +
+///     icône storefront à 42 % du cercle
+///   • titre 19 / w700 (16.5 en compact), message centré 13.5 / 1.5
+///   • CTA pilule encre « Créer une boutique » pour l'employeur —
+///     l'`EmptyState` partagé forçant une icône « réessayer », le bouton
+///     reste ici un `PrimaryButton` explicite
 ///
-/// Mise en page : `Center` + padding horizontal 24, colonne centrée
-/// verticalement — comme l'original.
+/// Défilement interne (`SingleChildScrollView` + hauteur minimale) pour
+/// ne jamais déborder lorsque l'en-tête occupe une grande partie
+/// de l'écran. Textes et conditions inchangés.
 /// ============================================================================
 class StoresEmptyState extends StatelessWidget {
   /// Type d'utilisateur connecté (`employer` ou autre).
@@ -31,56 +36,82 @@ class StoresEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DashColors colors = DashColors(context);
+    final bool isEmployer = userType == "employer";
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 148,
-              height: 148,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: colors.primarySoft,
-                boxShadow: colors.cardShadow,
-              ),
-              child: Icon(
-                Icons.storefront_rounded,
-                size: 60,
-                color: colors.primary,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final bool compact = constraints.maxHeight < 340;
+        final double circle = compact ? 76 : 116;
+
+        return SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Center(
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: compact ? 12 : 24,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: circle,
+                      height: circle,
+                      decoration: BoxDecoration(
+                        color: colors.primarySoft,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: colors.border),
+                      ),
+                      child: Icon(
+                        Icons.storefront_rounded,
+                        size: circle * 0.42,
+                        color: colors.primary,
+                      ),
+                    ),
+                    SizedBox(height: compact ? 14 : 26),
+                    Text(
+                      "Aucune boutique trouvée",
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.h3.copyWith(
+                        color: colors.textPrimary,
+                        fontSize: compact ? 16.5 : 19,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    SizedBox(height: compact ? 6 : 10),
+                    Text(
+                      isEmployer
+                          ? "Créez votre première boutique pour commencer"
+                              " à piloter votre stock en temps réel."
+                          : "Vous n'êtes rattaché à aucune boutique pour le moment.",
+                      textAlign: TextAlign.center,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.body.copyWith(
+                        color: colors.textSecondary,
+                        fontSize: compact ? 12.5 : 13.5,
+                        height: 1.5,
+                      ),
+                    ),
+                    if (isEmployer) ...[
+                      SizedBox(height: compact ? 14 : 24),
+                      PrimaryButton(
+                        label: "Créer une boutique",
+                        icon: Icons.add_rounded,
+                        expand: false,
+                        height: compact ? 42 : 48,
+                        onPressed: onCreateStore,
+                      ),
+                    ],
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 34),
-            Text(
-              "Aucune boutique trouvée",
-              style: AppTextStyles.h3.copyWith(color: colors.textPrimary),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              userType == "employer"
-                  ? "Créez votre première boutique pour commencer"
-                      " à piloter votre stock en temps réel."
-                  : "Vous n'êtes rattaché à aucune boutique pour le moment.",
-              textAlign: TextAlign.center,
-              style: AppTextStyles.body.copyWith(
-                color: colors.textSecondary,
-                height: 1.55,
-              ),
-            ),
-            if (userType == "employer") ...[
-              const SizedBox(height: 28),
-              PrimaryButton(
-                label: "Créer une boutique",
-                icon: Icons.add_rounded,
-                expand: false,
-                onPressed: onCreateStore,
-              ),
-            ],
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }
