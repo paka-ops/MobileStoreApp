@@ -127,6 +127,8 @@ class _StoreStatChip extends StatelessWidget {
               width: 32,
               height: 32,
               child: IconButton(
+                enableFeedback: false,
+
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 onPressed: SoundService.press(onPressed),

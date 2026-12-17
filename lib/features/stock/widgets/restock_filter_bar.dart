@@ -85,6 +85,8 @@ class RestockFilterBar extends StatelessWidget {
           Tooltip(
             message: "Changer la période",
             child: InkWell(
+                enableFeedback: false,
+
               onTap: SoundService.press(onSelectPeriod),
               borderRadius: BorderRadius.circular(AppRadius.md),
               child: Container(
@@ -110,6 +112,8 @@ class RestockFilterBar extends StatelessWidget {
             Tooltip(
               message: "Actualiser",
               child: InkWell(
+                enableFeedback: false,
+
                 onTap: SoundService.press(onRefresh),
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 child: Container(

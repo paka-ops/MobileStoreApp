@@ -45,7 +45,9 @@ AppIconButton(icon: Icons.refresh_rounded, tooltip: "Actualiser",
 AppTextField(
   controller: ctrl, initialValue: "…", label: "Nom du produit",
   hint: "Ex: Savon", icon: Icons.inventory_2_outlined,
-  obscure: false, suffix: IconButton(…),           // œil mot de passe
+  obscure: false, suffix: IconButton(
+                enableFeedback: false,
+                …),           // œil mot de passe
   validator: (v) => v!.isEmpty ? "Champ requis" : null,
   onChanged: (v) => …, textInputAction: TextInputAction.next,
   keyboardType: TextInputType.number, enabled: true, maxLines: 1,

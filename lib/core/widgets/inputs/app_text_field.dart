@@ -181,6 +181,8 @@ class _AppSearchFieldState extends State<AppSearchField> {
           ),
           suffixIcon: _hasText
               ? IconButton(
+                enableFeedback: false,
+
                   visualDensity: VisualDensity.compact,
                   onPressed: SoundService.press(() {
                     _controller.clear();

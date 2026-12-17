@@ -45,6 +45,8 @@ class StoreCard extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
+                enableFeedback: false,
+
         borderRadius: BorderRadius.circular(22),
         onTap: SoundService.press(onTap),
         child: Container(

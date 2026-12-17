@@ -5,11 +5,15 @@ import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_theme.dart';
 import 'package:mobile_store_app/core/widgets/common/app_background.dart';
 
+import 'core/services/sound_service.dart';
+
 // Clé globale du ScaffoldMessenger (snackbars au-dessus de tout)
 final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey =
     GlobalKey<ScaffoldMessengerState>();
 
-main() {
+main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+  await SoundService.init();
   runApp(const MyApp());
 }
 

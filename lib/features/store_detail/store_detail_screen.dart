@@ -9,6 +9,7 @@
 ///   • `features/store_detail/utils/get_low_stock_product.dart`
 /// ============================================================================
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
@@ -747,7 +748,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
               ServiceListTile(
                 icon: Icons.savings_outlined,
                 title: "Mes Achats",
-                subtitle: "Historique des retraits d'argent",
+                subtitle: "Historique des achats d'argent",
                 pastel: colors.primarySoft,
                 iconColor: colors.primary,
                 onTap: () => Navigator.push(
@@ -831,7 +832,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
           onTap: () => _showExpenseDialog(context, colors),
         ),
         const SizedBox(height: 12),
-        // Bouton d'ajout d'un retrait — page d'accueil uniquement.
+        // Bouton d'ajout d'un achat — page d'accueil uniquement.
         RoundActionButton(
           icon: Icons.savings_outlined,
           tooltip: "Achat",
@@ -1389,6 +1390,8 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                                   if (saleLines.length > 1) ...[
                                     const SizedBox(width: 4),
                                     IconButton(
+                enableFeedback: false,
+
                                       onPressed: SoundService.press(
                                           () => setPopupState(() =>
                                               saleLines.removeAt(index))),
@@ -1465,6 +1468,8 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                               ),
                             ),
                             child: InkWell(
+                enableFeedback: false,
+
                               borderRadius:
                               BorderRadius.circular(AppRadius.sm),
                               onTap: () {
@@ -1563,6 +1568,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                                   label: "Valider",
                                   height: 48,
                                   onPressed: () {
+                                    HapticFeedback.heavyImpact();
                                     if (formKey.currentState!
                                         .validate()) {
                                       Navigator.pop(dialogContext);
@@ -1669,6 +1675,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                         onPressed: isValidatingSale
                             ? null
                             : () async {
+                          HapticFeedback.heavyImpact();
                           final requestData = saleLines
                               .map((line) => {
                             "orderId": orderId,
@@ -1691,6 +1698,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                             Navigator.pop(dialogContext);
                             if (order != null) {
                               SoundService.playPayment();
+                              HapticFeedback.heavyImpact();
                               if (isCredit &&
                                   order.status != OrderStatus.CREDIT) {
                                 showErrorMessage(

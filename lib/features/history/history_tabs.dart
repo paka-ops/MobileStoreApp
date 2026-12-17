@@ -21,10 +21,10 @@ class HistoryTabMeta {
 /// HISTORY TABS — définition des quatre historiques de la boutique.
 ///
 /// Ordre, libellés, sous-titres et paires d'icônes strictement identiques à
-/// l'écran d'origine (Ventes, Stock, Dépenses, Retraits).
+/// l'écran d'origine (Ventes, Stock, Dépenses, Achats).
 ///
 /// [accentFor] conserve la table de couleurs par onglet :
-/// ventes → `primary`, stock → `info`, dépenses → `accent`, retraits →
+/// ventes → `primary`, stock → `info`, dépenses → `accent`, Achats →
 /// `success`, repli `primary`.
 /// ============================================================================
 class HistoryTabs {
@@ -50,8 +50,8 @@ class HistoryTabs {
       activeIcon: Icons.account_balance_wallet_rounded,
     ),
     HistoryTabMeta(
-      label: "Retraits",
-      subtitle: "Historique des retraits",
+      label: "Achats",
+      subtitle: "Historique des Achats",
       icon: Icons.savings_outlined,
       activeIcon: Icons.savings_rounded,
     ),

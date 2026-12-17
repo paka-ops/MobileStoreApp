@@ -17,7 +17,7 @@ import 'package:mobile_store_app/shared/models/product.dart';
 ///
 /// Structure identique à l'écran d'origine :
 ///   [en-tête hors mode intégré] → barre de navigation premium → PageView
-///   (Ventes, Stock, Dépenses, Retraits) avec conservation d'état.
+///   (Ventes, Stock, Dépenses, Achats) avec conservation d'état.
 ///
 /// La navigation (index, pilule, animation de page, synchronisation de
 /// l'`initialIndex`) vit dans [HistoryController] ; l'écran ne compose que.
@@ -32,7 +32,7 @@ class HistoryScreen extends StatefulWidget {
   final List<Category> categories;
   final List<Product> products;
 
-  /// Onglet affiché à l'ouverture (0: Ventes, 1: Stock, 2: Dépenses, 3: Retraits).
+  /// Onglet affiché à l'ouverture (0: Ventes, 1: Stock, 2: Dépenses, 3: Achats).
   final int initialIndex;
 
   /// `true` lorsqu'intégré dans l'`IndexedStack` d'un écran parent.

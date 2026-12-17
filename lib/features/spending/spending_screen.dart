@@ -170,6 +170,8 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                 centerTitle: true,
                 actions: [
                   IconButton(
+                enableFeedback: false,
+
                     tooltip: "Actualiser",
                     onPressed: SoundService.press(
                         () => unawaited(_controller.load(context))),

@@ -98,6 +98,8 @@ class AppCard extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
+                enableFeedback: false,
+
           borderRadius: BorderRadius.circular(radius),
           onTap: SoundService.press(onTap),
           onLongPress: onLongPress,

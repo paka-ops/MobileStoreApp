@@ -96,6 +96,8 @@ class ReportKpiCard extends StatelessWidget {
           : Material(
               type: MaterialType.transparency,
               child: InkWell(
+                enableFeedback: false,
+
                 borderRadius: radius,
                 onTap: SoundService.press(onTap),
                 child: content,

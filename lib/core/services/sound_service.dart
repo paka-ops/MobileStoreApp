@@ -5,31 +5,32 @@ import 'package:flutter/widgets.dart';
 /// ============================================================================
 /// SOUND SERVICE — sons d'interface (assets/sounds/).
 ///
-///   • [playPress]  → `press.mp3`   : tap sur un bouton (feedback tactile).
-///   • [playPayment] → `payement.mp3` : vente validée.
+///   • [playPress]   → `press.mp3`     : tap sur un bouton (feedback tactile).
+///   • [playPayment] → `payement.mp3`  : vente validée.
 ///
-/// Toutes les erreurs sont avalées (try/catch) : les widget tests Flutter
-/// n'ont pas de canaux plate-forme audioplayers — un `MissingPluginException`
-/// ne doit jamais faire échouer un test ni casser l'UI.
+/// Les sons sont PRÉCHARGÉS au démarrage via [init] : sur Android, un son
+/// joué avant d'être chargé est ignoré (SoundPool : "play soundID not READY").
 ///
-/// [press] enveloppe un callback existant pour jouer le son puis exécuter
-/// l'action d'origine (et retourne `null` si le callback est `null`, afin de
-/// préserver l'état désactivé des widgets) :
+/// Toutes les erreurs sont journalisées sans jamais être propagées.
 ///
+/// Usage :
+///   main() → await SoundService.init();
 ///   onTap: SoundService.press(() => doSomething()),
 /// ============================================================================
 class SoundService {
   SoundService._();
 
+  static const String _pressAsset = 'sounds/press.wav';
+  static const String _paymentAsset = 'sounds/payement.mp3';
+
   static AudioPlayer? _pressPlayer;
   static AudioPlayer? _paymentPlayer;
+  static Future<void>? _initFuture;
 
   /// Joue le son « press » — appelé à chaque tap de bouton.
-  /// Fire-and-forget : ne lance jamais d'erreur (voir [_play]).
   static void playPress() => _play(isPress: true);
 
   /// Joue le son « payement » — après une vente validée.
-  /// Fire-and-forget : ne lance jamais d'erreur (voir [_play]).
   static void playPayment() => _play(isPress: false);
 
   /// Enveloppe [onTap] pour jouer le son « press » avant l'action.
@@ -42,8 +43,7 @@ class SoundService {
     };
   }
 
-  /// Vrai quand on tourne sous `flutter test` (binding de test) : aucun son,
-  /// aucun canal plate-forme — garantit que les widget tests restent verts.
+  /// Vrai quand on tourne sous `flutter test` : aucun son, aucun canal plate-forme.
   static bool get _underTest {
     try {
       return WidgetsBinding.instance.runtimeType.toString().contains('Test');
@@ -52,27 +52,43 @@ class SoundService {
     }
   }
 
+  /// À appeler une fois au démarrage, après `WidgetsFlutterBinding.ensureInitialized()`.
+  /// Plusieurs appels successifs ne rechargent rien.
+  static Future<void> init() {
+    if (_underTest) return Future.value();
+    return _initFuture ??= _preloadAll();
+  }
+
+  static Future<void> _preloadAll() async {
+    try {
+      _pressPlayer ??= await _createPlayer(_pressAsset);
+      _paymentPlayer ??= await _createPlayer(_paymentAsset);
+    } catch (e, st) {
+      debugPrint('SoundService: échec du préchargement : $e\n$st');
+      _initFuture = null; // on réessaiera au prochain son
+    }
+  }
+
+  /// Crée un lecteur et charge le fichier AVANT toute lecture.
+  static Future<AudioPlayer> _createPlayer(String asset) async {
+    final player = AudioPlayer();
+    await player.setReleaseMode(ReleaseMode.stop);
+    await player.setSource(AssetSource(asset));
+    return player;
+  }
+
   static Future<void> _play({required bool isPress}) async {
     if (_underTest) return;
     try {
-      if (isPress) {
-        if (_pressPlayer == null) {
-          _pressPlayer = AudioPlayer();
-          await _pressPlayer!.setReleaseMode(ReleaseMode.stop);
-        }
-        await _pressPlayer!.stop();
-        await _pressPlayer!.play(AssetSource('sounds/press.mp3'));
-      } else {
-        if (_paymentPlayer == null) {
-          _paymentPlayer = AudioPlayer();
-          await _paymentPlayer!.setReleaseMode(ReleaseMode.stop);
-        }
-        await _paymentPlayer!.stop();
-        await _paymentPlayer!.play(AssetSource('sounds/payement.mp3'));
-      }
-    } catch (_) {
-      // Jamais de propagation : tests widget sans canaux plate-forme,
-      // plate-forme sans support audio, etc.
+      await init(); // attend la fin du préchargement si nécessaire
+
+      final player = isPress ? _pressPlayer : _paymentPlayer;
+      if (player == null) return;
+
+      await player.stop();   // remet la lecture à zéro (clics rapides)
+      await player.resume(); // le son est déjà chargé → lecture immédiate
+    } catch (e) {
+      debugPrint('SoundService: erreur de lecture : $e');
     }
   }
 }

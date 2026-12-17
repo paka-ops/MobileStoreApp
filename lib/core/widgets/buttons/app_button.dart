@@ -220,6 +220,8 @@ class _AppButtonState extends State<AppButton> {
           color: enabled ? bg : disabledBg,
           borderRadius: BorderRadius.circular(widget.radius),
           child: InkWell(
+                enableFeedback: false,
+
             borderRadius: BorderRadius.circular(widget.radius),
             onTap: enabled
                 ? () {

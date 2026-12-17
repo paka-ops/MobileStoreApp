@@ -74,6 +74,8 @@ class _CategoryProductCardState extends State<CategoryProductCard> {
         children: [
           // --- Header toujours visible ---
           InkWell(
+                enableFeedback: false,
+
             borderRadius: BorderRadius.circular(AppRadius.xl),
             onTap: SoundService.press(
                 () => setState(() => _expanded = !_expanded)),
@@ -283,6 +285,8 @@ class _CategoryProductCardState extends State<CategoryProductCard> {
         color: softColor,
         borderRadius: BorderRadius.circular(AppRadius.md),
         child: InkWell(
+                enableFeedback: false,
+
           borderRadius: BorderRadius.circular(AppRadius.md),
           onTap: SoundService.press(onTap),
           child: Container(

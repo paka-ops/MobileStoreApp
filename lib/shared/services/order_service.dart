@@ -96,12 +96,15 @@ class OrderService {
         },
       ).timeout(Duration(seconds: 30));
       if (response.statusCode == 200) {
+        print("response = ${response.body}");
         Map<String,dynamic> responseMap = jsonDecode(response.body) as Map<String,dynamic>;
         List<dynamic> orderMaps = responseMap.values.first;
         List<Order> orders = [];
         orderMaps.forEach((e) {
           orders.add(Order.fromJson(e));
+          print(Order.fromJson(e).orderId);
         });
+
         return orders;
       }else if(response.statusCode == 402){
         showSubscriptionExpiredMessage(context);

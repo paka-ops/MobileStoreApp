@@ -23,6 +23,7 @@ class ProductService{
       ).timeout(Duration(seconds: 15));
       if(response.statusCode == 200) {
         Map<String, dynamic> map = jsonDecode(response.body);
+        print(response.body);
         List<dynamic>productMaps = map.values.first;
         if (productMaps.isNotEmpty) {
           List<Product> products = [];

@@ -89,6 +89,8 @@ class _LoginFormState extends State<LoginForm> {
                 label: "Mot de passe",
                 icon: Icons.lock_outline,
                 suffix: IconButton(
+                enableFeedback: false,
+
                   icon: Icon(
                     _controller.isObscured
                         ? Icons.visibility_off

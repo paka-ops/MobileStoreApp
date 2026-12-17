@@ -104,6 +104,8 @@ class ZoomControls extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               IconButton(
+                enableFeedback: false,
+
                 tooltip: 'Zoom out',
                 style: theme.iconButtonTheme.style,
                 onPressed: scale > _minScale ? _zoomOut : null,
@@ -124,6 +126,8 @@ class ZoomControls extends StatelessWidget {
                 ),
               ),
               IconButton(
+                enableFeedback: false,
+
                 tooltip: 'Zoom in',
                 style: theme.iconButtonTheme.style,
                 onPressed: scale < _maxScale ? _zoomIn : null,
@@ -134,6 +138,8 @@ class ZoomControls extends StatelessWidget {
                 ),
               ),
               IconButton(
+                enableFeedback: false,
+
                 tooltip: 'Reset zoom',
                 style: theme.iconButtonTheme.style,
                 onPressed: scale != _minScale ? _reset : null,
@@ -220,6 +226,8 @@ class LayoutTypeSelector extends StatelessWidget {
           return Row(
             children: [
               IconButton(
+                enableFeedback: false,
+
                 style: theme.iconButtonTheme.style,
                 visualDensity: VisualDensity.compact,
                 onPressed: () => controller.layoutType = LayoutType.gridView,
@@ -229,6 +237,8 @@ class LayoutTypeSelector extends StatelessWidget {
                     : Colors.black,
               ),
               IconButton(
+                enableFeedback: false,
+
                 onPressed: () => controller.layoutType = LayoutType.listView,
                 visualDensity: VisualDensity.compact,
                 icon: Icon(Icons.view_list),
@@ -257,6 +267,8 @@ class WidgetInspectorToggle extends StatelessWidget {
         builder: (context, widgetInspectorVisible, _) {
           final theme = Theme.of(context);
           return IconButton(
+                enableFeedback: false,
+
             style: theme.iconButtonTheme.style,
             visualDensity: VisualDensity.compact,
             onPressed: controller.toggleWidgetInspectorVisible,
@@ -289,6 +301,8 @@ class FilterBySelectedFileToggle extends StatelessWidget {
         valueListenable: controller.filterBySelectedFileListenable,
         builder: (context, value, child) {
           return IconButton(
+                enableFeedback: false,
+
             onPressed: controller.toggleFilterBySelectedFile,
             icon: Icon(Icons.file_open),
             color: value ? Colors.blue : Colors.black,
@@ -314,6 +328,8 @@ class SoftRestartButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return _ControlDecorator(
       child: IconButton(
+                enableFeedback: false,
+
         tooltip: 'Hot restart',
         onPressed: _onRestart,
         icon: Icon(Icons.refresh),
@@ -338,6 +354,8 @@ class WidgetPreviewerRestartButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return _ControlDecorator(
       child: IconButton(
+                enableFeedback: false,
+
         tooltip: 'Restart the Widget Previewer',
         onPressed: controller.dtdServices.hotRestartPreviewer,
         icon: Icon(Icons.restart_alt),
@@ -486,6 +504,8 @@ class _SearchClearButton extends StatelessWidget {
           return const SizedBox.shrink();
         }
         return IconButton(
+                enableFeedback: false,
+
           tooltip: 'Clear search',
           style: theme.iconButtonTheme.style,
           visualDensity: VisualDensity.compact,
@@ -577,6 +597,8 @@ class BrightnessToggleButton extends StatelessWidget {
         final brightness = brightnessListenable.value;
         return _ControlDecorator(
           child: IconButton(
+                enableFeedback: false,
+
             tooltip: 'Switch to ${brightness.isLight ? 'dark' : 'light'} mode',
             onPressed: _toggleBrightness,
             icon: Icon(brightness.isLight ? Icons.dark_mode : Icons.light_mode),

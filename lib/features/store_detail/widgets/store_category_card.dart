@@ -81,6 +81,8 @@ class _StoreCategoryCardState extends State<StoreCategoryCard> {
         children: [
           // Header
           InkWell(
+                enableFeedback: false,
+
             borderRadius: BorderRadius.circular(AppRadius.lg),
             onTap: SoundService.press(
                 () => setState(() => _expanded = !_expanded)),

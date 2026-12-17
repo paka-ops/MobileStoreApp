@@ -121,6 +121,8 @@ List<Step> buildSignupSteps({
             decoration:
                 _inputStyle("Mot de passe", Icons.lock_outline, colors).copyWith(
               suffixIcon: IconButton(
+                enableFeedback: false,
+
                 icon: Icon(
                   controller.isObscured
                       ? Icons.visibility_off
@@ -140,6 +142,8 @@ List<Step> buildSignupSteps({
             decoration: _inputStyle("Confirmer mot de passe", Icons.lock_reset, colors)
                 .copyWith(
               suffixIcon: IconButton(
+                enableFeedback: false,
+
                 icon: Icon(
                   controller.isConfirmObscured
                       ? Icons.visibility_off

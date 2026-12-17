@@ -188,6 +188,8 @@ class _UnpaidOrderCardState extends State<_UnpaidOrderCard> {
       child: Column(
         children: [
           InkWell(
+                enableFeedback: false,
+
             borderRadius: BorderRadius.circular(AppRadius.xl),
             onTap: SoundService.press(
                 () => setState(() => _expanded = !_expanded)),

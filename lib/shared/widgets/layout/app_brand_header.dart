@@ -85,6 +85,8 @@ class AppBrandHeader extends StatelessWidget {
           ValueListenableBuilder<bool>(
             valueListenable: appDarkMode,
             builder: (context, isDark, _) => IconButton(
+                enableFeedback: false,
+
               tooltip: isDark
                   ? 'Activer le thème clair'
                   : 'Activer le thème sombre',

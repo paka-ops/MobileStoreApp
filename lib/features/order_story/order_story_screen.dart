@@ -373,6 +373,8 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
               Tooltip(
                 message: "Changer la période",
                 child: InkWell(
+                enableFeedback: false,
+
                   onTap: SoundService.press(_showDateFilterDialog),
                   borderRadius: BorderRadius.circular(AppRadius.md),
                   child: Container(
@@ -399,6 +401,8 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
                 Tooltip(
                   message: "Actualiser",
                   child: InkWell(
+                enableFeedback: false,
+
                     onTap: SoundService.press(() => _getOrders(
                           storeId: widget.storeId,
                           startDate: startDate,
@@ -623,6 +627,8 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
       color: softColor,
       borderRadius: BorderRadius.circular(AppRadius.mlg),
       child: InkWell(
+                enableFeedback: false,
+
         onTap: SoundService.press(onTap),
         borderRadius: BorderRadius.circular(AppRadius.mlg),
         child: Container(

@@ -132,6 +132,8 @@ class _StoreItemState extends State<StoreItem> {
         return Material(
           color: Colors.transparent,
           child: InkWell(
+                enableFeedback: false,
+
             borderRadius: BorderRadius.circular(AppRadius.xl),
             onTap: () {
               SoundService.playPress();
@@ -411,6 +413,8 @@ class StoreActionButton extends StatelessWidget {
       color: backgroundColor,
       borderRadius: BorderRadius.circular(AppRadius.sm),
       child: InkWell(
+                enableFeedback: false,
+
         borderRadius: BorderRadius.circular(AppRadius.sm),
         onTap: SoundService.press(onTap),
         child: Padding(

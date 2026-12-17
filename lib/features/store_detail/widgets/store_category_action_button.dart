@@ -33,6 +33,8 @@ class StoreCategoryActionButton extends StatelessWidget {
       color: filled ? colors.primary : Colors.transparent,
       borderRadius: BorderRadius.circular(AppRadius.sm),
       child: InkWell(
+                enableFeedback: false,
+
         borderRadius: BorderRadius.circular(AppRadius.sm),
         onTap: SoundService.press(onTap),
         child: Container(

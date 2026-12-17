@@ -31,7 +31,7 @@ import 'package:mobile_store_app/utils/message.dart';
 /// [WithdrawalsController]. Les trois actions de chaque carte sont conservées :
 /// formulaire (soft), dialogue historique « Mettre a jours », suppression.
 ///
-/// Messages identiques : « Retrait introuvable », « Retrait supprimé avec
+/// Messages identiques : « Achat introuvable », « Achat supprimé avec
 /// succès », et rechargement après enregistrement du formulaire.
 /// ============================================================================
 class WithdrawalScreen extends StatefulWidget {
@@ -90,7 +90,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
   Future<void> _deleteWithdrawal(Withdrawal withdrawal) async {
     final String? id = withdrawal.id;
     if (id == null || id.isEmpty) {
-      showErrorMessage("Retrait introuvable", context);
+      showErrorMessage("Achat introuvable", context);
       return;
     }
 
@@ -106,14 +106,14 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
 
     if (!mounted) return;
     if (deleted) {
-      showSuccessMessage("Retrait supprimé avec succès", context);
+      showSuccessMessage("Achat supprimé avec succès", context);
     }
   }
 
   Future<void> _updateWithdrawal(Withdrawal withdrawal) async {
     final String? id = withdrawal.id;
     if (id == null || id.isEmpty) {
-      showErrorMessage("Retrait introuvable", context);
+      showErrorMessage("Achat introuvable", context);
       return;
     }
 
@@ -190,6 +190,8 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> {
                 centerTitle: true,
                 actions: [
                   IconButton(
+                enableFeedback: false,
+
                     tooltip: "Actualiser",
                     onPressed: SoundService.press(
                         () => unawaited(_controller.load(context))),
