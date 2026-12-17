@@ -14,9 +14,11 @@ import 'package:mobile_store_app/utils/message.dart';
 /// ============================================================================
 /// WELCOME SCREEN — liste des boutiques de l'utilisateur connecté.
 ///
-/// Structure identique à l'écran d'origine :
-///   Scaffold → SafeArea → Column[en-tête + chips, liste ou état vide]
-///   + FAB « Nouvelle boutique » pour un employeur
+/// Structure visuelle alignée sur `StoreDetailScreen` (présentation
+/// uniquement, aucun comportement modifié) :
+///   Scaffold → SafeArea → Column[barre de salutation `AppGreetingHeader`
+///   + cartes KPI en dégradé pâle, liste ou état vide]
+///   + FAB pilule encre « Nouvelle boutique » pour un employeur
 ///
 /// L'état (liste, création, suppression) vit dans [StoresController] ; chaque
 /// écran de liste passe la **même instance** de liste que celle reçue de la
@@ -24,10 +26,10 @@ import 'package:mobile_store_app/utils/message.dart';
 ///
 /// Comportements conservés :
 ///   • compteur de boutiques et libellé singulier / pluriel dans l'en-tête
-///   • chip « Dashboard » (employeur) → `DashboardScreen`
+///   • carte « Dashboard » (employeur) → `DashboardScreen`
 ///   • création via dialogue, rafraîchissement immédiat, message de succès
 ///   • suppression depuis une carte, retrait à l'index affiché
-///   • réaction à la bascule clair / sombre
+///   • réaction à la bascule clair / sombre (bouton circulaire d'en-tête)
 /// ============================================================================
 class WelcomeScreen extends StatefulWidget {
   final List<Store> stores;
@@ -80,7 +82,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         return AnimatedBuilder(
           animation: _controller,
           builder: (context, _) {
-            final DashColors colors = DashColors(context);
             final List<Store> stores = _controller.stores;
 
             return Scaffold(

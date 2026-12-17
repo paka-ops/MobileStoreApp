@@ -1,22 +1,35 @@
 import 'package:flutter/material.dart';
 
-import 'package:mobile_store_app/core/constants/app_spacing.dart';
-import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
-import 'package:mobile_store_app/shared/widgets/layout/app_brand_header.dart';
+import 'package:mobile_store_app/core/theme/app_text_styles.dart';
+import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
+import 'package:mobile_store_app/shared/services/user_service.dart';
+import 'package:mobile_store_app/shared/widgets/cards/gradient_info_card.dart';
+import 'package:mobile_store_app/shared/widgets/navigation/greeting_header.dart';
 
 /// ============================================================================
-/// STORES HEADER — en-tête de la liste des boutiques.
+/// STORES HEADER — en-tête de la liste des boutiques, aligné sur la barre
+/// supérieure de `StoreDetailScreen` (`_buildTopBar`) :
 ///
-///   • marque BouTiKa (sous-titre « Mes Boutiques ») — `AppBrandHeader`
-///   • gap 12
-///   • trois chips d'information dans un défilement horizontal :
-///       – nombre de boutiques (singulier/pluriel)
-///       – statut (Admin / Staff)
-///       – Dashboard (employeur uniquement, icône cliquable)
+///   • `AppGreetingHeader` : « Bonjour, {utilisateur} 👋 » en eyebrow,
+///     titre « Mes boutiques » (22 / w700) puis sous-titre discret
+///     « {n} boutique(s) • Propriétaire/Staff » avec icône boutique.
+///     Le chevron de sélection n'apparaît pas (il n'y a rien à sélectionner
+///     sur cet écran) et la cloche est masquée (aucune alerte ici).
+///   • bascule clair / sombre en bouton circulaire `AppIconButton`,
+///     insérée avant l'avatar — même langage que la cloche du détail.
+///   • avatar boutique (`storefront_rounded`) : la même pastille que
+///     l'écran de détail.
+///   • rangée KPI en `GradientInfoCard` (wash pastel → blanc), copiée sur
+///     `_buildKpiRow` du détail : compteur de boutiques à gauche et, à
+///     droite, la carte « Dashboard » cliquable (employeur, chevron) ou
+///     la carte de statut (employé).
 ///
-/// La marge extérieure `fromLTRB(20, 16, 20, 10)` est appliquée au bloc
-/// complet (et non au seul en-tête de marque), comme dans l'écran d'origine.
+/// Les informations précédemment portées par les chips violettes sont
+/// toutes conservées : nombre de boutiques (sous-titre + carte KPI),
+/// statut Admin/Staff (sous-titre ; « Staff » sur la carte KPI employé)
+/// et accès Dashboard (carte KPI employeur). Présentation uniquement :
+/// [onOpenDashboard] reste le seul callback.
 /// ============================================================================
 class StoresHeader extends StatelessWidget {
   /// Type d'utilisateur connecté (`employer` ou autre).
@@ -25,7 +38,7 @@ class StoresHeader extends StatelessWidget {
   /// Nombre de boutiques affichées.
   final int storeCount;
 
-  /// Ouvre le tableau de bord (chip « Dashboard »).
+  /// Ouvre le tableau de bord (carte KPI « Dashboard », employeur).
   final VoidCallback onOpenDashboard;
 
   const StoresHeader({
@@ -38,129 +51,155 @@ class StoresHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DashColors colors = DashColors(context);
+    final bool isEmployer = userType == "employer";
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const AppBrandHeader(
-            subtitle: "Mes Boutiques",
-            padding: EdgeInsets.zero,
-          ),
-          const SizedBox(height: 12),
+    // Même accroche que la barre supérieure du détail de boutique.
+    final String? username = UserService.username?.trim();
+    final String greeting = (username != null && username.isNotEmpty)
+        ? "Bonjour, $username 👋"
+        : "Bonjour 👋";
 
-          // Chips d'info — défilement horizontal (anti-overflow)
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
+    final String countLabel = storeCount == 0
+        ? "Aucune boutique"
+        : storeCount == 1
+            ? "1 boutique"
+            : "$storeCount boutiques";
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // ------------------------------------------------ Barre supérieure
+        // (même composant et mêmes réglages que StoreDetailScreen,
+        //  hormis le sélecteur de boutique, la cloche et le thème)
+        AppGreetingHeader(
+          greeting: greeting,
+          title: "Mes boutiques",
+          subtitle: "$countLabel • ${isEmployer ? "Propriétaire" : "Staff"}",
+          subtitleIcon: Icons.storefront_outlined,
+          showSubtitleChevron: false,
+          showBell: false,
+          avatarIcon: Icons.storefront_rounded,
+          extraActions: [
+            AppIconButton(
+              icon: appDarkMode.value
+                  ? Icons.light_mode_rounded
+                  : Icons.dark_mode_rounded,
+              size: 42,
+              onTap: () => appDarkMode.value = !appDarkMode.value,
+            ),
+          ],
+        ),
+
+        // --------------------------------------------------------- Rangée KPI
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 2),
+          child: SizedBox(
+            height: 128,
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _StoreStatChip(
-                  colors: colors,
-                  icon: Icons.inventory_2_rounded,
-                  label: "$storeCount",
-                  sub: storeCount > 1 ? "Boutiques" : "Boutique",
-                ),
-                const SizedBox(width: 8),
-                _StoreStatChip(
-                  colors: colors,
-                  icon: Icons.verified_user_rounded,
-                  label: userType == "employer" ? "Admin" : "Staff",
-                  sub: "Statut",
-                ),
-                if (userType == "employer") ...[
-                  const SizedBox(width: 8),
-                  _StoreStatChip(
-                    colors: colors,
-                    icon: Icons.query_stats,
-                    buttonIcon: Icons.query_stats,
-                    label: "Dashboard",
-                    sub: "Info rapide",
-                    onPressed: onOpenDashboard,
+                Expanded(
+                  child: GradientInfoCard(
+                    icon: Icons.storefront_outlined,
+                    label: "Boutiques",
+                    value: "$storeCount",
+                    caption: storeCount == 0
+                        ? "aucune boutique"
+                        : storeCount == 1
+                            ? "boutique active"
+                            : "boutiques actives",
+                    tint: colors.pastelAt(1),
                   ),
-                ],
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: GradientInfoCard(
+                    tint: colors.pastelAt(3),
+                    onTap: isEmployer ? onOpenDashboard : null,
+                    child: _buildInfoChild(
+                      colors,
+                      icon: isEmployer
+                          ? Icons.query_stats
+                          : Icons.verified_user_rounded,
+                      iconColor:
+                          isEmployer ? colors.starYellow : colors.textPrimary,
+                      title: isEmployer ? "Dashboard" : "Staff",
+                      caption: isEmployer ? "Info rapide" : "Votre statut",
+                      showChevron: isEmployer,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
-}
 
-/// Chip d'en-tête : icône (ou bouton 32 × 32) + valeur + légende.
-class _StoreStatChip extends StatelessWidget {
-  final DashColors colors;
-  final IconData icon;
-  final String label;
-  final String sub;
-  final IconData? buttonIcon;
-  final VoidCallback? onPressed;
-
-  const _StoreStatChip({
-    required this.colors,
-    required this.icon,
-    required this.label,
-    required this.sub,
-    this.buttonIcon,
-    this.onPressed,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.only(
-        left: buttonIcon != null ? 4 : 12,
-        right: 12,
-        top: 8,
-        bottom: 8,
-      ),
-      decoration: BoxDecoration(
-        color: colors.primarySoft,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (buttonIcon != null)
-            SizedBox(
-              width: 32,
-              height: 32,
-              child: IconButton(
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
-                onPressed: SoundService.press(onPressed),
-                icon: Icon(buttonIcon, color: colors.primary, size: 16),
-              ),
-            )
-          else
-            Icon(icon, color: colors.primary, size: 16),
-          const SizedBox(width: 6),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+  /// Contenu compact d'une carte KPI secondaire : pastille blanche d'icône
+  /// (40 px, rayon 14 — comme `GradientInfoCard`), titre 15 / w700 et
+  /// légende grise. Le titre reste en 15 px (et non en valeur « metric »)
+  /// afin que « Dashboard » ne soit jamais tronqué sur petit écran ;
+  /// l'ambre de la carte « Alertes » du détail est repris pour l'icône.
+  Widget _buildInfoChild(
+    DashColors colors, {
+    required IconData icon,
+    required Color iconColor,
+    required String title,
+    required String caption,
+    bool showChevron = false,
+  }) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: colors.card,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Icon(icon, color: iconColor, size: 20),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                label,
-                style: TextStyle(
-                  color: colors.primary,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 13,
-                  height: 1.1,
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.cardTitle.copyWith(
+                  color: colors.textPrimary,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
+              const SizedBox(height: 2),
               Text(
-                sub,
-                style: TextStyle(
+                caption,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.label.copyWith(
                   color: colors.textSecondary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],
           ),
-        ],
-      ),
+        ),
+        if (showChevron)
+          Padding(
+            padding: const EdgeInsets.only(left: 6),
+            child: Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: colors.textTertiary,
+            ),
+          ),
+      ],
     );
   }
 }
