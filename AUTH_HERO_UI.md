@@ -61,17 +61,43 @@ Conséquences :
 | `anchorBottom: true` (défaut) | bloc de contenu plaqué en bas (`spaceBetween`), aucun `Spacer` : pas de conflit avec les champs. |
 | `expandContent: true` | `child` reçoit une **hauteur bornée** (obligatoire pour le `Stepper` horizontal, qui contient un `Expanded` + `ListView`). |
 | `heroSpaceFactor` | respiration haute (0.14 accueil, 0.10 connexion, 0.0 inscription). |
-| `emblem` | `AuthStoreEmblem` 140 accueil / 108 connexion / 84 inscription. |
+| `emblem` | `AuthStoreEmblem` 128 accueil (verre) / 108 connexion / 84 inscription. |
+| `frosted: true` | accueil uniquement : bloc de contenu posé sur une **feuille de verre dépoli** (§3 bis). |
 | `topTrailing` | `AuthHeroThemeToggle` par défaut (bascule clair / sombre). |
 
 ## 3. Visuel — emblème 3D
 
 | Élément | Détail |
 |---|---|
-| Asset embarqué | `assets/images/store_icon_3d.png` — 1 024 × 1 024, fond transparent, 484 Ko |
+| Asset embarqué | `assets/images/store_icon_3d.png` — 1 024 × 1 024, fond transparent |
 | Livrable 4K | `assets/images/store_icon_3d_4k.png` — 4 096 × 4 096 (hors bundle) |
-| Rendu | icône détourée centrée sur une pastille `c.card` (même traitement qu'un avatar de carte) : **aucun halo coloré** |
+| Couleurs | **toiture rouge vif** `#E8272C`, **murs blancs**, porte rouge, vitrine gris froid |
+| Rendu | icône détourée centrée sur une pastille : `c.fill` (connexion, inscription) ou verre translucide (`glass: true`, accueil) — **aucun halo coloré** |
 | Mémoire | `cacheWidth = (size − 2 × inset) × devicePixelRatio` |
+
+> La pastille est volontairement `c.fill` (et non `c.card`) : les murs de l'icône
+> étant blancs, il faut une surface légèrement contrastée pour la détacher.
+
+## 3 bis. Effet de transparence — accueil (`frosted: true`)
+
+```
+fond lavande + 2 halos (violet 30 %, rose 20 %)
+   ┌ barre haute (marque · thème) ┐
+   │      emblème (pastille verre) │
+   ╭───────────────────────────────╮
+   │  feuille de verre dépoli       │  ClipRRect(top 26) + BackdropFilter(blur 22)
+   │  Colors.white 55 % (sombre 6%) │  + liseré blanc (1 px) + ombre de feuille
+   │  titre · promesse · pastilles  │
+   │  CTA primaire · CTA secondaire │
+   │  mention légale                │
+   ╰───────────────────────────────╯
+```
+
+* Les pastilles d'informations passent en verre (`AuthInfoBar(glass: true)`) :
+  `Colors.white` 60 % (sombre 8 %) + liseré blanc, icône en `c.primary`.
+* Les halos placés **derrière** la feuille donnent de la matière au flou : sans
+  eux, un fond déjà uniforme ne rendrait pas l'effet visible.
+* Les CTA restent des `AppButton` opaques : la lisibilité prime sur l'effet.
 
 ## 4. Composants exposés (`shared/widgets/ui_kit.dart`)
 

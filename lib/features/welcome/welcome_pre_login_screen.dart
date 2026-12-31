@@ -6,14 +6,18 @@ import 'package:mobile_store_app/shared/widgets/layout/auth_hero_shell.dart';
 /// ============================================================================
 /// WELCOME PRE LOGIN SCREEN — accueil avant connexion (route « / »).
 ///
-/// Même langage visuel que `store_detail_screen.dart` (page boutique) :
-///   • fond dégradé lavande (mode sombre : fond neutre profond)
-///   • emblème 3D « store icon » sur une pastille `c.card`
+/// Même langage visuel que `store_detail_screen.dart` (page boutique), avec en
+/// plus un **effet de transparence** propre à l'accueil :
+///
+///   • fond dégradé lavande (`AppBackground`) + deux halos très doux
+///   • emblème 3D « store icon » (toiture rouge vif, murs blancs) sur une
+///     pastille en verre
 ///   • signature BouTiKa + bascule clair / sombre en barre haute
-///   • « Bienvenue » en `AppTextStyles.h1` + promesse en `subtitle`
-///   • pastilles `SoftChip` pour les informations clés
+///   • le bloc de contenu (titre, promesse, pastilles, CTA, légale) est posé
+///     sur une **feuille de verre dépoli** : `BackdropFilter` (flou 22 px) +
+///     voile blanc translucide + liseré lumineux (`frosted: true`)
+///   • pastilles d'informations en verre (`AuthInfoBar(glass: true)`)
 ///   • CTA `AppButton.primary` (pilule encre) + `AppButton.secondary`
-///   • mention légale en `caption`
 ///
 /// Comportements conservés :
 ///   • « Se connecter » → `Navigator.pushNamed(context, "/login")`
@@ -25,7 +29,8 @@ class WelcomePreLoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AuthHeroShell(
-      emblem: const AuthStoreEmblem(size: 140),
+      frosted: true,
+      emblem: const AuthStoreEmblem(size: 128, glass: true),
       topLeading: const AuthHeroBrandMark(caption: "gestion de boutique"),
       heroSpaceFactor: 0.14,
       title: "Bienvenue",
@@ -43,6 +48,7 @@ class WelcomePreLoginScreen extends StatelessWidget {
           Icons.point_of_sale_outlined,
           Icons.insights_outlined,
         ],
+        glass: true,
       ),
       actions: [
         AuthPrimaryButton(

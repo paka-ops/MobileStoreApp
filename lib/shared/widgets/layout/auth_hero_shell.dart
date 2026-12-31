@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
@@ -27,7 +29,14 @@ import 'package:mobile_store_app/core/widgets/common/primitives.dart';
 /// de l'application (`appDarkMode`) comme toutes les autres pages.
 ///
 /// Le seul visuel propre aux écrans d'entrée reste l'emblème 3D
-/// (`assets/images/store_icon_3d.png`), posé sur une pastille `c.card`.
+/// (`assets/images/store_icon_3d.png`), posé sur une pastille.
+///
+/// **Effet de transparence** (`frosted: true`, accueil uniquement) : le bloc de
+/// contenu est posé sur une feuille « verre » — `BackdropFilter` (flou 22 px) +
+/// voile blanc translucide (`Colors.white` 55 % en clair, 6 % en sombre) +
+/// liseré lumineux. Deux halos très doux (violet / rose) sont placés derrière la
+/// feuille pour que le flou ait de la matière. Les CTA restent les
+/// `AppButton` du design system.
 /// ============================================================================
 class AuthHeroShell extends StatelessWidget {
   /// Titre principal (« Bienvenue », « Connexion »…).
@@ -68,6 +77,11 @@ class AuthHeroShell extends StatelessWidget {
   /// un `Expanded` + `ListView` et exige donc une hauteur finie.
   final bool expandContent;
 
+  /// `true` : le bloc de contenu est posé sur une feuille « verre dépoli »
+  /// (`BackdropFilter` + voile translucide) — utilisé par l'accueil avant
+  /// connexion. Sans effet en mode [expandContent].
+  final bool frosted;
+
   const AuthHeroShell({
     super.key,
     required this.title,
@@ -82,6 +96,7 @@ class AuthHeroShell extends StatelessWidget {
     this.contentPadding = Spacing.screenH,
     this.anchorBottom = true,
     this.expandContent = false,
+    this.frosted = false,
   });
 
   @override
@@ -132,6 +147,70 @@ class AuthHeroShell extends StatelessWidget {
           builder: (context, constraints) {
             final double heroSpace = constraints.maxHeight *
                 heroSpaceFactor.clamp(0.0, 0.5).toDouble();
+
+            // ---- Mode « verre dépoli » : barre haute + emblème au-dessus,
+            // puis une feuille translucide qui occupe le reste de l'écran.
+            if (frosted) {
+              return Stack(
+                children: [
+                  // Halos doux : ils donnent de la matière au flou du verre.
+                  Positioned(
+                    top: constraints.maxHeight * 0.40,
+                    right: -70,
+                    child: _AuthGlow(
+                      color: c.primary.withValues(
+                        alpha: c.isDark ? 0.22 : 0.30,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: constraints.maxHeight * 0.58,
+                    left: -80,
+                    child: _AuthGlow(
+                      color: c.accent.withValues(
+                        alpha: c.isDark ? 0.16 : 0.20,
+                      ),
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AuthHeroTopBar(
+                        leading: topLeading,
+                        trailing: topTrailing,
+                      ),
+                      SizedBox(height: heroSpace * 0.5),
+                      if (emblem != null) Center(child: emblem!),
+                      const SizedBox(height: Spacing.lg),
+                      Expanded(
+                        child: _AuthGlassSheet(
+                          padding: contentPadding,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              headings,
+                              if (child != null) ...[
+                                const SizedBox(height: Spacing.xl),
+                                child!,
+                              ],
+                              if (actions.isNotEmpty) ...[
+                                const SizedBox(height: Spacing.xl),
+                                actionsBlock,
+                              ],
+                              if (legalText != null) ...[
+                                const SizedBox(height: Spacing.lg),
+                                AuthLegalText(text: legalText!),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              );
+            }
 
             // ---- Mode « contenu étendu » : pas de défilement externe,
             // [child] reçoit une hauteur bornée (Stepper).
@@ -554,23 +633,40 @@ class AuthStoreEmblem extends StatelessWidget {
   /// Diamètre de la pastille en pixels logiques.
   final double size;
 
-  /// Asset de l'icône (1 024 × 1 024, fond transparent).
+  /// `true` : pastille en verre translucide (accueil), sinon `c.fill` du
+  /// design system — indispensable pour détacher les murs blancs de l'icône.
+  final bool glass;
+
+  /// Asset de l'icône (1 024 × 1 024, fond transparent) : toiture rouge vif,
+  /// murs blancs.
   static const String asset = 'assets/images/store_icon_3d.png';
 
-  const AuthStoreEmblem({super.key, this.size = 128});
+  const AuthStoreEmblem({super.key, this.size = 128, this.glass = false});
 
   @override
   Widget build(BuildContext context) {
     final DashColors c = DashColors(context);
     final double inset = size * 0.16;
 
+    final Color fill = glass
+        ? (c.isDark
+            ? Colors.white.withValues(alpha: 0.08)
+            : Colors.white.withValues(alpha: 0.55))
+        : c.fill;
+    final Color? stroke = glass
+        ? (c.isDark
+            ? Colors.white.withValues(alpha: 0.16)
+            : Colors.white.withValues(alpha: 0.85))
+        : null;
+
     return Container(
       width: size,
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: c.card,
+        color: fill,
         shape: BoxShape.circle,
+        border: stroke == null ? null : Border.all(color: stroke, width: 1),
         boxShadow: c.softShadow,
       ),
       child: Padding(
@@ -635,11 +731,45 @@ class AuthInfoBar extends StatelessWidget {
   final List<String> items;
   final List<IconData>? icons;
 
-  const AuthInfoBar({super.key, required this.items, this.icons});
+  /// `true` : pastilles en verre translucide (accueil), sinon `SoftChip` du
+  /// design system.
+  final bool glass;
+
+  const AuthInfoBar({
+    super.key,
+    required this.items,
+    this.icons,
+    this.glass = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     final DashColors c = DashColors(context);
+
+    if (!glass) {
+      return Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: Spacing.sm,
+        runSpacing: Spacing.sm,
+        children: [
+          for (int i = 0; i < items.length; i++)
+            SoftChip(
+              label: items[i],
+              icon: icons != null && i < icons!.length ? icons![i] : null,
+              color: c.primary,
+              softColor: c.primarySoft,
+            ),
+        ],
+      );
+    }
+
+    final Color fill = c.isDark
+        ? Colors.white.withValues(alpha: 0.08)
+        : Colors.white.withValues(alpha: 0.60);
+    final Color stroke = c.isDark
+        ? Colors.white.withValues(alpha: 0.14)
+        : Colors.white.withValues(alpha: 0.95);
 
     return Wrap(
       alignment: WrapAlignment.center,
@@ -648,13 +778,117 @@ class AuthInfoBar extends StatelessWidget {
       runSpacing: Spacing.sm,
       children: [
         for (int i = 0; i < items.length; i++)
-          SoftChip(
-            label: items[i],
-            icon: icons != null && i < icons!.length ? icons![i] : null,
-            color: c.primary,
-            softColor: c.primarySoft,
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: Spacing.smd,
+              vertical: 7,
+            ),
+            decoration: BoxDecoration(
+              color: fill,
+              borderRadius: BorderRadius.circular(AppRadius.sm),
+              border: Border.all(color: stroke, width: 1),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icons != null && i < icons!.length) ...[
+                  Icon(icons![i], size: 14, color: c.primary),
+                  const SizedBox(width: 5),
+                ],
+                Text(
+                  items[i],
+                  style: AppTextStyles.chip.copyWith(
+                    color: c.textPrimary,
+                    fontSize: 11.5,
+                  ),
+                ),
+              ],
+            ),
           ),
       ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// EFFET « VERRE DÉPOLI »
+// ---------------------------------------------------------------------------
+
+/// Halo circulaire très doux placé **derrière** la feuille de verre : c'est lui
+/// que le `BackdropFilter` floute, ce qui rend la transparence visible.
+class _AuthGlow extends StatelessWidget {
+  final Color color;
+  final double size;
+
+  const _AuthGlow({required this.color, this.size = 280});
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              color,
+              color.withValues(alpha: 0),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Feuille « verre dépoli » : flou de ce qui se trouve derrière + voile blanc
+/// translucide + liseré clair. Les coins supérieurs reprennent le rayon des
+/// feuilles du design system (`AppRadius.xxl`).
+class _AuthGlassSheet extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+
+  const _AuthGlassSheet({required this.child, required this.padding});
+
+  @override
+  Widget build(BuildContext context) {
+    final DashColors c = DashColors(context);
+
+    const BorderRadius radius = BorderRadius.vertical(
+      top: Radius.circular(AppRadius.xxl),
+    );
+
+    final Color fill = c.isDark
+        ? Colors.white.withValues(alpha: 0.06)
+        : Colors.white.withValues(alpha: 0.55);
+    final Color stroke = c.isDark
+        ? Colors.white.withValues(alpha: 0.12)
+        : Colors.white.withValues(alpha: 0.90);
+
+    return Container(
+      decoration: const BoxDecoration(borderRadius: radius).copyWith(
+        boxShadow: c.cardShadow,
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+          child: Container(
+            decoration: BoxDecoration(
+              color: fill,
+              borderRadius: radius,
+              border: Border(top: BorderSide(color: stroke, width: 1)),
+            ),
+            child: SingleChildScrollView(
+              padding: padding.add(
+                const EdgeInsets.only(top: Spacing.xl, bottom: Spacing.md),
+              ),
+              child: child,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -1,3 +1,23 @@
+# 🔴 Passe 7 — Icône rouge/blanche + accueil en verre dépoli
+
+- **Nouvelle icône 3D** : toiture **rouge vif** `#E8272C`, **murs blancs**, porte
+  rouge, vitrine gris froid. Fond détouré (`floodfill` fin 1,2 % pour ne pas
+  manger les murs blancs clairs), export 1 024 px (bundle) + 4 096 px.
+- **Pastille de l'emblème** : `c.fill` au lieu de `c.card` — les murs blancs se
+  détachent de la surface.
+- **Accueil : effet de transparence** (`AuthHeroShell(frosted: true)`) — feuille
+  de verre dépoli (`ClipRRect` + `BackdropFilter` flou 22 px + voile
+  `Colors.white` 55 % / 6 % en sombre + liseré clair + ombre de feuille), coins
+  supérieurs `AppRadius.xxl`.
+- **Deux halos** violet / rose placés derrière la feuille pour rendre le flou
+  lisible.
+- **Pastilles d'informations en verre** : `AuthInfoBar(glass: true)`.
+- **Emblème en verre** sur l'accueil : `AuthStoreEmblem(glass: true)`.
+- Connexion et inscription inchangées (panneau `AppCard` opaque).
+- Aperçu clair + sombre mis à jour, détail dans `AUTH_HERO_UI.md`.
+
+---
+
 # 🎨 Passe 6 — Écrans d'entrée réellement alignés sur la page boutique
 
 - **Plus aucune palette parallèle** : `AuthPalette`, `authInputDecoration`,
