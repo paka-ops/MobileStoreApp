@@ -284,12 +284,13 @@ class AuthHeroBackdrop extends StatelessWidget {
           filterQuality: FilterQuality.medium,
         ),
 
-        // 2. Voile coloré : garde l'image dans la famille lavande du thème.
+        // 2. Voile coloré : garde la photo dans la famille lavande du thème
+        //    (la photo est neutre, le voile lui donne sa teinte de marque).
         DecoratedBox(
           decoration: BoxDecoration(
             color: isDark
-                ? darkTop.withValues(alpha: 0.55)
-                : Colors.white.withValues(alpha: 0.08),
+                ? darkTop.withValues(alpha: 0.58)
+                : lightTop.withValues(alpha: 0.16),
           ),
         ),
 

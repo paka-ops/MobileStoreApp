@@ -46,13 +46,15 @@ Trois réglages de mise en page :
 
 ## 2. Fond (`AuthHeroBackdrop`)
 
-`assets/images/auth_hero.jpg` (vitrine de **boutique** en rendu 3D lavande :
-auvent rayé, vitrine éclairée, enseigne vierge) est recouvert de trois voiles
+`assets/images/auth_hero.jpg` — **photographie d'architecture** d'une vitrine de
+boutique généraliste (façade en plâtre pâle, encadrement laiton, intérieur
+chaleureux volontairement flou : **aucun produit identifiable, aucune
+enseigne**). Le rendu est photoréaliste et sobre, puis recouvert de trois voiles
 dérivés des jetons du thème :
 
 | Couche | Rôle |
 |---|---|
-| Voile coloré | blanc 8 % (clair) / `#1B1826` 55 % (sombre) — garde l'image dans la famille lavande |
+| Voile coloré | `#E8E4F3` 16 % (clair) / `#1B1826` 58 % (sombre) — la photo est neutre, le voile lui donne sa teinte de marque |
 | Dégradé vertical `0 → 0.26 → 0.62 → 1` | `#E8E4F3` → quasi transparent → `#E8E4F3` 66 % → `#F5F5F7` 97 % (clair) ; `#1B1826` → `#121214` (sombre) : l'image se fond dans le fond de page |
 | Halo radial violet | profondeur « spotlight » derrière le sujet |
 
