@@ -9,12 +9,13 @@ import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 /// ============================================================================
 /// WELCOME HIGHLIGHTS BAR — bandeau « verre dépoli » de l'accueil.
 ///
-///   • Pilule translucide + flou (σ = 12)
+///   • Pilule translucide + flou (σ = 18)
 ///   • Trois avantages séparés par des points 3 × 3
 ///   • Couleurs des points : marque (violet) / accent (rose) / succès (vert)
 ///
-/// Les paddings (18 × 10), le rayon (pilule), la bordure 1.1, l'ombre douce et
-/// les opacités (0.68 clair / 0.55 sombre) sont ceux de l'écran d'origine.
+/// Les paddings (18 × 10), le rayon (pilule) et la bordure 1.1 sont ceux de
+/// l'écran d'origine ; le fond est un verre blanc translucide (0.42 clair /
+/// 0.10 sombre) pour laisser voir l'illustration du héro.
 /// ============================================================================
 class WelcomeHighlightsBar extends StatelessWidget {
   const WelcomeHighlightsBar({super.key});
@@ -26,16 +27,14 @@ class WelcomeHighlightsBar extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppRadius.pill),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
           decoration: BoxDecoration(
-            color: colors.card.withValues(alpha: colors.isDark ? 0.55 : 0.68),
+            color: Colors.white.withValues(alpha: colors.isDark ? 0.10 : 0.42),
             borderRadius: BorderRadius.circular(AppRadius.pill),
             border: Border.all(
-              color: colors.isDark
-                  ? Colors.white.withValues(alpha: 0.10)
-                  : Colors.white.withValues(alpha: 0.85),
+              color: Colors.white.withValues(alpha: colors.isDark ? 0.18 : 0.75),
               width: 1.1,
             ),
             boxShadow: colors.softShadow,

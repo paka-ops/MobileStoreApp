@@ -77,6 +77,9 @@ class _EmployerFormPageState extends State<EmployerFormPage> {
                       colorScheme: Theme.of(context).colorScheme.copyWith(
                             primary: colors.primary,
                           ),
+                      // Le bandeau du Stepper est un `Material` (canvasColor) :
+                      // transparent, il laisse voir l'illustration du héro.
+                      canvasColor: Colors.transparent,
                     ),
                     child: Stepper(
                       type: StepperType.horizontal,

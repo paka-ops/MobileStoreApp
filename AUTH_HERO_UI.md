@@ -46,8 +46,9 @@ Trois réglages de mise en page :
 
 ## 2. Fond (`AuthHeroBackdrop`)
 
-`assets/images/auth_hero.jpg` (sac + plante + pièces, rendu 3D lavande) est
-recouvert de trois voiles dérivés des jetons du thème :
+`assets/images/auth_hero.jpg` (vitrine de **boutique** en rendu 3D lavande :
+auvent rayé, vitrine éclairée, enseigne vierge) est recouvert de trois voiles
+dérivés des jetons du thème :
 
 | Couche | Rôle |
 |---|---|
@@ -55,7 +56,24 @@ recouvert de trois voiles dérivés des jetons du thème :
 | Dégradé vertical `0 → 0.26 → 0.62 → 1` | `#E8E4F3` → quasi transparent → `#E8E4F3` 66 % → `#F5F5F7` 97 % (clair) ; `#1B1826` → `#121214` (sombre) : l'image se fond dans le fond de page |
 | Halo radial violet | profondeur « spotlight » derrière le sujet |
 
-## 3. Couleurs (aucune couleur nouvelle)
+## 3. Surfaces en verre (UI transparente)
+
+Aucune surface n'est opaque : l'illustration reste visible derrière l'UI.
+
+| Surface | Mise en œuvre |
+|---|---|
+| Panneau des formulaires | `AuthGlassPanel` : `ClipRRect` + `BackdropFilter(σ = 22)` + blanc 42 % / 10 % + bordure blanche |
+| Bandeau d'avantages | `WelcomeHighlightsBar` : flou σ = 18 + blanc 42 % / 10 % |
+| CTA secondaire | `AuthGlassButton` : blanc 42 % / 10 % bordé de blanc |
+| Pastilles d'icônes | `AuthHeroIconButton` : blanc 40 % / 10 % bordé de blanc |
+| Champs | fond translucide (`AppTextField.fillColor`) au lieu du `fill` opaque du thème |
+| Stepper de l'inscription | `canvasColor: Colors.transparent` → le `Material` du bandeau ne peint plus d'aplat |
+| CTA principal | **seul élément opaque** (pilule encre / claire) : il porte l'action principale |
+
+> `AppTextField` gagne un paramètre optionnel `fillColor` (défaut `c.fill`) :
+> aucun écran existant n'est modifié.
+
+## 4. Couleurs (aucune couleur nouvelle)
 
 | Élément | Clair | Sombre |
 |---|---|---|
@@ -63,11 +81,14 @@ recouvert de trois voiles dérivés des jetons du thème :
 | Titre | `textPrimary #1A1A1A` | `darkTextPrimary #F2F2F7` |
 | Promesse / légale | `textSecondary #8E8E93` | `darkTextSecondary #9A9AA1` |
 | CTA principal | pilule **encre** `#1A1A1A`, texte blanc | pilule **claire** `#F2F2F7`, texte encre (le « bouton blanc » de la maquette) |
-| CTA secondaire | verre `card` 66 %, bordure blanche 90 % | verre blanc 14 %, bordure blanche 22 % |
-| Panneau de formulaire | `card` 70 % + flou 18 + bordure blanche | `darkCard` 55 % + flou 18 |
+| CTA secondaire | verre blanc 42 %, bordure blanche 80 % | verre blanc 10 %, bordure blanche 20 % |
+| Panneau de formulaire | verre blanc 42 % + flou 22 + bordure blanche 75 % | verre blanc 10 % + flou 22 + bordure blanche 18 % |
+| Champs de formulaire | verre blanc 55 % (`AppTextField.fillColor`) | verre blanc 8 % |
+| Pastilles (retour, thème, logo) | verre blanc 40 % | verre blanc 10 % |
+| Champs de l'inscription | verre blanc 55 % (`_inputStyle`) + `canvasColor` transparent sur le `Stepper` | verre blanc 10 % |
 | Focus des champs | violet `#9C27B0` (via le thème) | `#CE93D8` |
 
-## 4. Composants exposés
+## 5. Composants exposés
 
 | Widget | Usage |
 |---|---|
@@ -81,7 +102,7 @@ recouvert de trois voiles dérivés des jetons du thème :
 | `AuthGlassPanel` | panneau de verre dépoli (formulaires) |
 | `AuthLegalText` | mention légale avec fragments en gras |
 
-## 5. Comportements conservés
+## 6. Comportements conservés
 
 - Connexion : `LoginController`, `Navigator.pushReplacement` vers
   `WelcomeScreen(stores, userType)`, message « Identifiants incorrects ».
@@ -91,7 +112,7 @@ recouvert de trois voiles dérivés des jetons du thème :
 - Un CTA « Créer un compte » a été ajouté sous le bouton de connexion
   (même parcours que depuis l'accueil) : c'est le second bouton de la maquette.
 
-## 6. Fichiers retirés
+## 7. Fichiers retirés
 
 `welcome_hero.dart`, `login_header.dart`, `signup_header.dart` : leur contenu
 est repris par `AuthHeroShell` (titres, marque, pastilles). Le bandeau

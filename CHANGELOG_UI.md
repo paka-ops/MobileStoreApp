@@ -8,8 +8,13 @@
   (illustration plein cadre, titre centré, CTA pilule, second CTA en verre,
   mention légale) avec la **palette de la page boutique** (lavande / violet /
   encre) — le vert de la maquette est remplacé par les jetons `DashColors`.
-- **Nouvelle illustration** `assets/images/auth_hero.jpg` (1080 × 1620, 171 Ko),
-  déclarée dans `pubspec.yaml`.
+- **Nouvelle illustration** `assets/images/auth_hero.jpg` (1080 × 1620, vitrine
+  de boutique en rendu 3D lavande), déclarée dans `pubspec.yaml`.
+- **UI transparente** : panneaux, bandeaux, CTA secondaires, pastilles et
+  champs passent en verre translucide (`BackdropFilter` σ = 22, blanc 42 % en
+  clair / 10 % en sombre) ; seul le CTA principal reste opaque.
+  `AppTextField` gagne un paramètre optionnel `fillColor` (aucun autre écran
+  impacté) et le `Material` du `Stepper` d'inscription devient transparent.
 - **CTA « Créer un compte »** ajouté sous le bouton de connexion (second bouton
   de la maquette) : même parcours que depuis l'accueil.
 - **Suppressions** : `features/welcome/widgets/welcome_hero.dart`,

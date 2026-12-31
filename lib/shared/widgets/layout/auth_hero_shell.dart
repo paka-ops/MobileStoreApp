@@ -302,16 +302,16 @@ class AuthHeroBackdrop extends StatelessWidget {
               stops: const [0.0, 0.26, 0.62, 1.0],
               colors: isDark
                   ? [
-                      darkTop.withValues(alpha: 0.82),
-                      darkTop.withValues(alpha: 0.42),
-                      darkBottom.withValues(alpha: 0.86),
-                      darkBottom.withValues(alpha: 0.98),
+                      darkTop.withValues(alpha: 0.80),
+                      darkTop.withValues(alpha: 0.34),
+                      darkBottom.withValues(alpha: 0.82),
+                      darkBottom.withValues(alpha: 0.97),
                     ]
                   : [
-                      lightTop.withValues(alpha: 0.55),
-                      lightTop.withValues(alpha: 0.12),
-                      lightTop.withValues(alpha: 0.66),
-                      lightBottom.withValues(alpha: 0.97),
+                      lightTop.withValues(alpha: 0.52),
+                      lightTop.withValues(alpha: 0.06),
+                      lightTop.withValues(alpha: 0.56),
+                      lightBottom.withValues(alpha: 0.95),
                     ],
             ),
           ),
@@ -375,9 +375,9 @@ class AuthHeroBrandMark extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(2),
           decoration: BoxDecoration(
-            color: colors.card.withValues(alpha: 0.9),
+            color: Colors.white.withValues(alpha: colors.isDark ? 0.18 : 0.55),
             shape: BoxShape.circle,
-            boxShadow: colors.cardShadow,
+            boxShadow: colors.softShadow,
           ),
           child: ClipOval(
             child: Image.asset(
@@ -430,7 +430,7 @@ class AuthHeroIconButton extends StatelessWidget {
     final DashColors colors = DashColors(context);
 
     final Widget button = Material(
-      color: colors.card.withValues(alpha: colors.isDark ? 0.16 : 0.72),
+      color: Colors.white.withValues(alpha: colors.isDark ? 0.10 : 0.40),
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),
@@ -441,7 +441,7 @@ class AuthHeroIconButton extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(
-              color: Colors.white.withValues(alpha: colors.isDark ? 0.22 : 0.9),
+              color: Colors.white.withValues(alpha: colors.isDark ? 0.18 : 0.75),
               width: 1.1,
             ),
           ),
@@ -549,11 +549,9 @@ class AuthGlassButton extends StatelessWidget {
       onPressed: onPressed,
       isLoading: isLoading,
       height: AppSizes.primaryButtonHeight,
-      background: isDark
-          ? Colors.white.withValues(alpha: 0.14)
-          : colors.card.withValues(alpha: 0.66),
+      background: Colors.white.withValues(alpha: isDark ? 0.10 : 0.42),
       foreground: colors.textPrimary,
-      borderColor: Colors.white.withValues(alpha: isDark ? 0.22 : 0.9),
+      borderColor: Colors.white.withValues(alpha: isDark ? 0.20 : 0.80),
     );
   }
 }
@@ -657,17 +655,17 @@ class AuthGlassPanel extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppRadius.xxl),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+        filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
         child: Container(
           padding: padding,
           decoration: BoxDecoration(
-            color: colors.card.withValues(alpha: isDark ? 0.55 : 0.70),
+            color: Colors.white.withValues(alpha: isDark ? 0.10 : 0.42),
             borderRadius: BorderRadius.circular(AppRadius.xxl),
             border: Border.all(
-              color: Colors.white.withValues(alpha: isDark ? 0.16 : 0.85),
+              color: Colors.white.withValues(alpha: isDark ? 0.18 : 0.75),
               width: 1.1,
             ),
-            boxShadow: colors.floatingShadow,
+            boxShadow: colors.softShadow,
           ),
           child: child,
         ),

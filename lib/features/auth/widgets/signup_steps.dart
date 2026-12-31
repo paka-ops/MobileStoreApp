@@ -13,8 +13,9 @@ import 'package:mobile_store_app/features/auth/controllers/signup_controller.dar
 ///   2. Contact   : nom d'utilisateur (obligatoire) + téléphone (obligatoire)
 ///   3. Sécurité  : mot de passe (≥ 4 caractères) + confirmation identique
 ///
-/// Chaque champ reprend exactement la décoration d'origine (`_inputStyle`) :
-/// fond carte, libellé 14, icône préfixe 20 violette, padding 16 × 20,
+/// Chaque champ reprend la décoration d'origine (`_inputStyle`) avec un fond
+/// « verre » translucide (le formulaire est posé sur le héro illustré) :
+/// libellé 14, icône préfixe 20 violette, padding 16 × 20,
 /// bordure au repos 1 px, bordure focus 1.5 px violette, rayon 12.
 ///
 /// Les états d'étape reproduisent la logique d'origine :
@@ -182,7 +183,7 @@ InputDecoration _inputStyle(String label, IconData icon, DashColors colors) {
     ),
     prefixIcon: Icon(icon, color: colors.primary, size: 20),
     filled: true,
-    fillColor: colors.card,
+    fillColor: Colors.white.withValues(alpha: colors.isDark ? 0.10 : 0.55),
     contentPadding:
         const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
     border: OutlineInputBorder(

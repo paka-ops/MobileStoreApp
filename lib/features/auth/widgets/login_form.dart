@@ -71,6 +71,11 @@ class _LoginFormState extends State<LoginForm> {
       builder: (context, _) {
         final DashColors colors = DashColors(context);
 
+        // Champs « verre » : translucides pour laisser voir l'illustration
+        // derrière le panneau (`AuthGlassPanel`).
+        final Color fieldFill =
+            Colors.white.withValues(alpha: colors.isDark ? 0.08 : 0.55);
+
         return Form(
           key: _controller.formKey,
           child: Column(
@@ -81,6 +86,7 @@ class _LoginFormState extends State<LoginForm> {
                 label: "Nom d'utilisateur",
                 hint: "Ex: jean.dupont",
                 icon: Icons.person_outline,
+                fillColor: fieldFill,
                 textInputAction: TextInputAction.next,
               ),
               const SizedBox(height: 14),
@@ -90,6 +96,7 @@ class _LoginFormState extends State<LoginForm> {
                 obscure: _controller.isObscured,
                 label: "Mot de passe",
                 icon: Icons.lock_outline,
+                fillColor: fieldFill,
                 suffix: IconButton(
                 enableFeedback: false,
 
