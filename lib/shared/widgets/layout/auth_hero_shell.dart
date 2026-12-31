@@ -26,9 +26,10 @@ import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
 ///   | CTA principal      | pilule encre (texte blanc)    | pilule claire (texte encre) |
 ///   | CTA secondaire     | verre clair, bordure blanche  | verre blanc 12 %    |
 ///
-/// L'illustration (`assets/images/auth_hero.jpg`) est produite dans les
-/// teintes de la marque puis voilée par dégradés : elle se fond dans le fond
-/// de page en bas, ce qui garantit la lisibilité des textes et des CTA.
+/// L'illustration (`assets/images/auth_hero.jpg`, emblème 3D « boutique » en
+/// 2160 × 3840) est produite dans les teintes de la marque puis voilée par
+/// dégradés : elle se fond dans le fond de page en bas, ce qui garantit la
+/// lisibilité des textes et des CTA.
 ///
 /// Contenu : [title], [subtitle], [child] (formulaire, bandeau…), [actions]
 /// (CTA), [legalText]. Les écrans ne fournissent que le contenu et les
@@ -276,12 +277,17 @@ class AuthHeroBackdrop extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        // 1. Illustration de marque (lavande / violet / rose).
+        // 1. Illustration de marque : emblème 3D « boutique ».
+        //    Le fichier est en 4K (2160 × 3840) ; on le décode à la largeur
+        //    réelle de l'écran pour éviter ~33 Mo de bitmap en mémoire.
         Image.asset(
           kAuthHeroAsset,
           fit: BoxFit.cover,
           alignment: alignment,
           filterQuality: FilterQuality.medium,
+          cacheWidth: (MediaQuery.sizeOf(context).width *
+                  MediaQuery.devicePixelRatioOf(context))
+              .round(),
         ),
 
         // 2. Voile coloré : garde la photo dans la famille lavande du thème

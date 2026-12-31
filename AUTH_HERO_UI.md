@@ -46,15 +46,15 @@ Trois réglages de mise en page :
 
 ## 2. Fond (`AuthHeroBackdrop`)
 
-`assets/images/auth_hero.jpg` — **photographie d'architecture** d'une vitrine de
-boutique généraliste (façade en plâtre pâle, encadrement laiton, intérieur
-chaleureux volontairement flou : **aucun produit identifiable, aucune
-enseigne**). Le rendu est photoréaliste et sobre, puis recouvert de trois voiles
-dérivés des jetons du thème :
+`assets/images/auth_hero.jpg` — **emblème 3D « boutique »** (logo) en
+**2160 × 3840 (4K portrait)** : vitrine stylisée symétrique, auvent satiné
+lavande/violet, arêtes dorées, deux plantes, intérieur flou sans produit
+identifiable, aucune enseigne ni lettrage. Il est posé sur un dégradé lavande
+puis recouvert de trois voiles dérivés des jetons du thème :
 
 | Couche | Rôle |
 |---|---|
-| Voile coloré | `#E8E4F3` 16 % (clair) / `#1B1826` 58 % (sombre) — la photo est neutre, le voile lui donne sa teinte de marque |
+| Voile coloré | `#E8E4F3` 16 % (clair) / `#1B1826` 58 % (sombre) — garde l'image dans la famille lavande du thème |
 | Dégradé vertical `0 → 0.26 → 0.62 → 1` | `#E8E4F3` → quasi transparent → `#E8E4F3` 66 % → `#F5F5F7` 97 % (clair) ; `#1B1826` → `#121214` (sombre) : l'image se fond dans le fond de page |
 | Halo radial violet | profondeur « spotlight » derrière le sujet |
 
@@ -89,6 +89,17 @@ Aucune surface n'est opaque : l'illustration reste visible derrière l'UI.
 | Pastilles (retour, thème, logo) | verre blanc 40 % | verre blanc 10 % |
 | Champs de l'inscription | verre blanc 55 % (`_inputStyle`) + `canvasColor` transparent sur le `Stepper` | verre blanc 10 % |
 | Focus des champs | violet `#9C27B0` (via le thème) | `#CE93D8` |
+
+### Assets livrés
+
+| Fichier | Format | Usage |
+|---|---|---|
+| `assets/images/auth_hero.jpg` | JPEG 2160 × 3840 (4K portrait, 330 Ko) | fond des trois écrans d'entrée |
+| `assets/images/boutique_logo_3d_4096.jpg` | JPEG 4096 × 4096 (1,3 Mo) | le logo 3D seul, en 4K carré, pour réutilisation (store listing, splash, présentation) — hors bundle |
+
+L'image du héro est décodée à la largeur réelle de l'écran
+(`cacheWidth = largeur × devicePixelRatio`) : le fichier reste en 4K sans coûter
+~33 Mo de bitmap sur les appareils modestes.
 
 ## 5. Composants exposés
 
