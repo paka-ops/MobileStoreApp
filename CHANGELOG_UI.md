@@ -8,11 +8,12 @@
   (illustration plein cadre, titre centré, CTA pilule, second CTA en verre,
   mention légale) avec la **palette de la page boutique** (lavande / violet /
   encre) — le vert de la maquette est remplacé par les jetons `DashColors`.
-- **Nouvelle illustration** `assets/images/auth_hero.jpg` : **photographie
-  documentaire neutre** de vitrine de boutique (2160 × 3240) — béton gris,
-  châssis aluminium, intérieur sobre sans produit identifiable, aucune enseigne,
-  aucun rendu 3D ni couleur pastel. Voile lavande 26 % en clair pour la teinter
-  à la marque ; décodage à la résolution de l'écran (`cacheWidth`).
+- **Aucune image de fond** : l'illustration a été retirée. Le décor des trois
+  écrans est désormais un **dégradé de marque** (lavande `#E8E4F3` → `#F5F5F7`
+  en clair, `#1B1826` → `#121214` en sombre) avec deux halos radiaux diffus
+  (violet en haut, rose en bas à gauche).
+- `assets/images/auth_hero.jpg` supprimé, retiré de `pubspec.yaml` :
+  plus aucun bitmap chargé (`kAuthHeroAsset` et le `cacheWidth` disparaissent).
 - **UI transparente** : panneaux, bandeaux, CTA secondaires, pastilles et
   champs passent en verre translucide (`BackdropFilter` σ = 22, blanc 42 % en
   clair / 10 % en sombre) ; seul le CTA principal reste opaque.

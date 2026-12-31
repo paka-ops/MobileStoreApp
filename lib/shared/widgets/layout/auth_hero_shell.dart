@@ -11,11 +11,12 @@ import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
 /// ============================================================================
 /// AUTH HERO SHELL — coque « héro immersif » des écrans d'entrée.
 ///
-/// Reprend la composition de la maquette de référence (illustration plein
-/// cadre floutée en fond, titre + promesse en bas, CTA pilule pleine largeur,
-/// second CTA en verre dépoli, mention légale discrète) mais avec **la palette
-/// de la page boutique (`store_detail`)** : lavande, violet de marque, rose
-/// d'accent, encre et surfaces blanches — aucune trace du vert de la maquette.
+/// Reprend la composition de la maquette de référence (titre + promesse en bas,
+/// CTA pilule pleine largeur, second CTA en verre dépoli, mention légale
+/// discrète) mais avec **la palette de la page boutique (`store_detail`)** :
+/// lavande, violet de marque, rose d'accent, encre et surfaces blanches.
+/// Le fond illustré de la maquette a été retiré : décor 100 % dégradé de
+/// marque, sans aucune image.
 ///
 /// Le rendu suit le thème courant (`DashColors`) :
 ///
@@ -26,19 +27,15 @@ import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
 ///   | CTA principal      | pilule encre (texte blanc)    | pilule claire (texte encre) |
 ///   | CTA secondaire     | verre clair, bordure blanche  | verre blanc 12 %    |
 ///
-/// L'illustration (`assets/images/auth_hero.jpg`) est une **photo documentaire
-/// neutre** de vitrine de boutique (2160 × 3240), volontairement sans produit
-/// identifiable ni enseigne. Elle est voilée par dégradés aux couleurs de la
-/// marque : elle se fond dans le fond de page en bas (lisibilité des textes et
-/// des CTA) et prend la teinte lavande du thème.
+/// **Aucune image de fond** : le décor est un dégradé de marque (lavande
+/// `#E8E4F3` → `#F5F5F7` en clair, `#1B1826` → `#121214` en sombre) rehaussé de
+/// deux halos radiaux très diffus (violet en haut, rose en bas à gauche). Les
+/// surfaces en verre translucide laissent voir ce dégradé.
 ///
 /// Contenu : [title], [subtitle], [child] (formulaire, bandeau…), [actions]
 /// (CTA), [legalText]. Les écrans ne fournissent que le contenu et les
 /// callbacks : aucune logique métier ici.
 /// ============================================================================
-
-/// Illustration de fond des écrans d'entrée.
-const String kAuthHeroAsset = 'assets/images/auth_hero.jpg';
 
 // ---------------------------------------------------------------------------
 // COQUE
@@ -260,10 +257,7 @@ class AuthHeroShell extends StatelessWidget {
 // FOND : illustration + voiles aux couleurs de la marque
 // ---------------------------------------------------------------------------
 class AuthHeroBackdrop extends StatelessWidget {
-  /// Cadrage de l'illustration (`BoxFit.cover`).
-  final Alignment alignment;
-
-  const AuthHeroBackdrop({super.key, this.alignment = Alignment.topCenter});
+  const AuthHeroBackdrop({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -271,74 +265,56 @@ class AuthHeroBackdrop extends StatelessWidget {
     final bool isDark = colors.isDark;
 
     const Color lightTop = AppColors.primaryGradientStart; // #E8E4F3
+    const Color lightMid = Color(0xFFF0EDF7);
     const Color lightBottom = AppColors.primaryGradientEnd; // #F5F5F7
     const Color darkTop = AppColors.darkBackgroundWash; // #1B1826
+    const Color darkMid = Color(0xFF181528);
     const Color darkBottom = AppColors.darkBackground; // #121214
 
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        // 1. Illustration de marque : photo documentaire neutre (2160 × 3240).
-        //    On la décode à la largeur réelle de l'écran pour éviter un bitmap
-        //    de plus de 25 Mo en mémoire.
-        Image.asset(
-          kAuthHeroAsset,
-          fit: BoxFit.cover,
-          alignment: alignment,
-          filterQuality: FilterQuality.medium,
-          cacheWidth: (MediaQuery.sizeOf(context).width *
-                  MediaQuery.devicePixelRatioOf(context))
-              .round(),
+    return DecoratedBox(
+      // 1. Fond de marque : dégradé lavande (clair) / nuit violette (sombre).
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: const [0.0, 0.45, 1.0],
+          colors: isDark
+              ? [darkTop, darkMid, darkBottom]
+              : [lightTop, lightMid, lightBottom],
         ),
-
-        // 2. Voile coloré : garde la photo dans la famille lavande du thème
-        //    (la photo est neutre, le voile lui donne sa teinte de marque).
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: isDark
-                ? darkTop.withValues(alpha: 0.58)
-                : lightTop.withValues(alpha: 0.26),
-          ),
-        ),
-
-        // 3. Dégradé vertical : l'image se fond dans le fond de page en bas.
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              stops: const [0.0, 0.26, 0.62, 1.0],
-              colors: isDark
-                  ? [
-                      darkTop.withValues(alpha: 0.80),
-                      darkTop.withValues(alpha: 0.34),
-                      darkBottom.withValues(alpha: 0.82),
-                      darkBottom.withValues(alpha: 0.97),
-                    ]
-                  : [
-                      lightTop.withValues(alpha: 0.50),
-                      lightTop.withValues(alpha: 0.20),
-                      lightTop.withValues(alpha: 0.58),
-                      lightBottom.withValues(alpha: 0.95),
-                    ],
+      ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // 2. Halo violet en haut (profondeur derrière les titres).
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: const Alignment(0, -0.55),
+                radius: 1.1,
+                colors: [
+                  colors.primary.withValues(alpha: isDark ? 0.22 : 0.14),
+                  colors.primary.withValues(alpha: 0.0),
+                ],
+              ),
             ),
           ),
-        ),
 
-        // 4. Halo violet derrière l'illustration (profondeur, « spotlight »).
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: const Alignment(0, -0.45),
-              radius: 0.95,
-              colors: [
-                colors.primary.withValues(alpha: isDark ? 0.16 : 0.10),
-                colors.primary.withValues(alpha: 0.0),
-              ],
+          // 3. Halo rose très diffus en bas à gauche (trace de marque).
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: const Alignment(-0.9, 0.9),
+                radius: 0.9,
+                colors: [
+                  colors.accent.withValues(alpha: isDark ? 0.14 : 0.10),
+                  colors.accent.withValues(alpha: 0.0),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

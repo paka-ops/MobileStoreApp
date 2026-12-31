@@ -1,10 +1,10 @@
 # 🖼️ Écrans d'entrée — « héro immersif » (palette boutique)
 
 Refonte des **trois écrans d'entrée** dans l'esprit de la maquette de référence
-(illustration plein cadre, gros titre centré, CTA pilule pleine largeur, second
-CTA en verre dépoli, mention légale discrète) — mais avec **la palette de la
-page `store_detail`** (lavande / violet de marque / rose d'accent / encre),
-aucune trace du vert de la maquette.
+(gros titre centré, CTA pilule pleine largeur, second CTA en verre dépoli,
+mention légale discrète) — mais avec **la palette de la page `store_detail`**
+(lavande / violet de marque / rose d'accent / encre), aucune trace du vert de la
+maquette. **Aucune image de fond** : le décor est un dégradé de marque.
 
 | Écran | Fichier | Rôle |
 |---|---|---|
@@ -21,10 +21,10 @@ Le socle visuel commun est **`AuthHeroShell`**
 
 ```
 ┌──────────────────────────────────────────┐
-│  illustration plein cadre (cover) + voiles│
+│   fond dégradé de marque + halos diffus   │
 │  [ marque / retour ]        [ thème ]     │  ← AuthHeroTopBar
 │                                           │
-│            (respiration héro)             │  ← heroSpaceFactor
+│            (respiration / halo violet)    │  ← heroSpaceFactor
 │                                           │
 │                Titre (30 w700)            │
 │           promesse (14, 2 lignes)         │
@@ -42,25 +42,23 @@ Trois réglages de mise en page :
 | `anchorBottom: true` (défaut) | le bloc de contenu est **plaqué en bas** (`MainAxisAlignment.spaceBetween`), comme la maquette. Aucun `Spacer` ni `IntrinsicHeight` → aucun conflit avec les champs de formulaire. |
 | `anchorBottom: false` | le contenu suit le fil et défile naturellement. |
 | `expandContent: true` | `child` reçoit une **hauteur bornée** (toute la hauteur restante, pas de scroll externe). Obligatoire pour le `Stepper` horizontal de l'inscription : il contient un `Expanded` + `ListView` et lève une exception sans hauteur finie. |
-| `heroSpaceFactor` | zone réservée à l'illustration (0.30 accueil, 0.12 connexion, 0.0 inscription). |
+| `heroSpaceFactor` | respiration minimale en haut (0.12 accueil et connexion, 0.0 inscription). |
 
-## 2. Fond (`AuthHeroBackdrop`)
+## 2. Fond (`AuthHeroBackdrop`) — sans image
 
-`assets/images/auth_hero.jpg` — **photographie documentaire neutre** d'une
-vitrine de boutique (2160 × 3240) : mur de béton gris, châssis aluminium,
-intérieur sobre sans produit identifiable, marches en béton usé, un plant en
-pot. Aucune enseigne, aucun lettrage, aucun rendu 3D, aucun or ni couleur
-pastel. La photo est recouverte de trois voiles dérivés des jetons du thème :
+Plus aucune photo ni illustration : le décor est **uniquement** un dégradé de
+marque rehaussé de deux halos radiaux très diffus. Rien n'est chargé depuis les
+assets (aucun bitmap en mémoire, aucun `pubspec` à modifier).
 
-| Couche | Rôle |
-|---|---|
-| Voile coloré | `#E8E4F3` 26 % (clair) / `#1B1826` 58 % (sombre) — la photo est neutre, le voile lui donne la teinte lavande de la marque |
-| Dégradé vertical `0 → 0.26 → 0.62 → 1` | `#E8E4F3` → quasi transparent → `#E8E4F3` 66 % → `#F5F5F7` 97 % (clair) ; `#1B1826` → `#121214` (sombre) : l'image se fond dans le fond de page |
-| Halo radial violet | profondeur « spotlight » derrière le sujet |
+| Couche | Clair | Sombre |
+|---|---|---|
+| Dégradé vertical `0 → 0.45 → 1` | `#E8E4F3` → `#F0EDF7` → `#F5F5F7` | `#1B1826` → `#181528` → `#121214` |
+| Halo violet (haut, centre `(0, -0.55)`, rayon 1.1) | violet 14 % | violet 22 % |
+| Halo rose (bas-gauche, centre `(-0.9, 0.9)`, rayon 0.9) | rose 10 % | rose 14 % |
 
 ## 3. Surfaces en verre (UI transparente)
 
-Aucune surface n'est opaque : l'illustration reste visible derrière l'UI.
+Aucune surface n'est opaque : le dégradé de fond reste visible derrière l'UI.
 
 | Surface | Mise en œuvre |
 |---|---|
@@ -94,11 +92,8 @@ Aucune surface n'est opaque : l'illustration reste visible derrière l'UI.
 
 | Fichier | Format | Usage |
 |---|---|---|
-| `assets/images/auth_hero.jpg` | JPEG 2160 × 3240 (826 Ko) | fond des trois écrans d'entrée |
-
-L'image du héro est décodée à la largeur réelle de l'écran
-(`cacheWidth = largeur × devicePixelRatio`) : le fichier reste haute résolution
-sans coûter ~25 Mo de bitmap sur les appareils modestes.
+Aucun asset d'image n'est nécessaire : les écrans n'embarquent que des
+dégradés (coût mémoire nul, rendu identique sur tous les écrans).
 
 ## 5. Composants exposés
 

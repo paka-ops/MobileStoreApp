@@ -11,7 +11,6 @@
   :root {
     --primary:#9C27B0; --accent:#E91E8C; --success:#4CAF50;
     --page:#EFEDF5;
-    --hero:url(../assets/images/auth_hero.jpg);
     --logo:url(../assets/images/boutika.png);
   }
   * { box-sizing:border-box; }
@@ -31,28 +30,28 @@
     box-shadow:0 24px 60px rgba(26,26,26,.18), 0 0 0 10px #14131A, 0 0 0 11px #34323D;
     isolation:isolate;
   }
-  .phone .bg { position:absolute; inset:0; background-image:var(--hero); background-size:cover; background-position:top center; }
+  .phone .bg { position:absolute; inset:0; }
   .phone .veil, .phone .grad, .phone .halo { position:absolute; inset:0; pointer-events:none; }
   /* ---------- clair ---------- */
   .phone.light { --txt:#1A1A1A; --sub:#8E8E93; --pill-bg:#1A1A1A; --pill-txt:#FFFFFF;
                   --glass-bg:rgba(255,255,255,.42); --glass-bd:rgba(255,255,255,.80);
                   --panel-bg:rgba(255,255,255,.42); --panel-bd:rgba(255,255,255,.75);
                   --field-bg:rgba(255,255,255,.55); --field-txt:#8E8E93; }
-  .phone.light .veil { background:rgba(232,228,243,.26); }
-  .phone.light .grad { background:linear-gradient(180deg,
-      rgba(232,228,243,.50) 0%, rgba(232,228,243,.20) 26%,
-      rgba(232,228,243,.58) 62%, rgba(245,245,247,.95) 100%); }
-  .phone.light .halo { background:radial-gradient(circle at 50% 28%, rgba(156,39,176,.10), rgba(156,39,176,0) 72%); }
+  .phone.light .bg { background:linear-gradient(180deg,#E8E4F3 0%,#F0EDF7 45%,#F5F5F7 100%); }
+  .phone.light .veil { background:radial-gradient(circle at 50% 22%, rgba(156,39,176,.14), rgba(156,39,176,0) 62%),
+                              radial-gradient(circle at 15% 92%, rgba(233,30,140,.10), rgba(233,30,140,0) 55%); }
+  .phone.light .grad { background:transparent; }
+  .phone.light .halo { background:transparent; }
   /* ---------- sombre ---------- */
   .phone.dark { --txt:#F2F2F7; --sub:#9A9AA1; --pill-bg:#F2F2F7; --pill-txt:#1A1A1A;
                  --glass-bg:rgba(255,255,255,.10); --glass-bd:rgba(255,255,255,.20);
                  --panel-bg:rgba(255,255,255,.10); --panel-bd:rgba(255,255,255,.18);
                  --field-bg:rgba(255,255,255,.08); --field-txt:#9A9AA1; --primary:#CE93D8; }
-  .phone.dark .veil { background:rgba(27,24,38,.58); }
-  .phone.dark .grad { background:linear-gradient(180deg,
-      rgba(27,24,38,.80) 0%, rgba(27,24,38,.34) 26%,
-      rgba(18,18,20,.82) 62%, rgba(18,18,20,.97) 100%); }
-  .phone.dark .halo { background:radial-gradient(circle at 50% 28%, rgba(206,147,216,.16), rgba(206,147,216,0) 72%); }
+  .phone.dark .bg { background:linear-gradient(180deg,#1B1826 0%,#181528 45%,#121214 100%); }
+  .phone.dark .veil { background:radial-gradient(circle at 50% 22%, rgba(206,147,216,.22), rgba(206,147,216,0) 62%),
+                             radial-gradient(circle at 15% 92%, rgba(255,111,181,.14), rgba(255,111,181,0) 55%); }
+  .phone.dark .grad { background:transparent; }
+  .phone.dark .halo { background:transparent; }
 
   .ui { position:absolute; inset:0; display:flex; flex-direction:column; }
   .topbar { display:flex; align-items:center; padding:58px 20px 8px; }
@@ -117,7 +116,7 @@
     <h1>Écrans d'entrée — aperçu de la direction visuelle</h1>
     <p>Maquette de référence (illustration plein cadre, titre centré, CTA pilule, second CTA en verre)
        recomposée avec la palette de la page boutique : lavande, violet, rose, encre,
-       et des surfaces en <b>verre translucide</b> (le fond illustré reste visible).</p>
+       sans aucune image de fond, avec des surfaces en <b>verre translucide</b>.</p>
   </header>
 
   <h2 class="section">Thème clair</h2>
@@ -268,7 +267,7 @@
 
   <p class="note">Aperçu HTML approximatif (couleurs, voiles et proportions identiques aux jetons du thème :
   <code>#E8E4F3</code>, <code>#F5F5F7</code>, <code>#9C27B0</code>, <code>#E91E8C</code>, <code>#1A1A1A</code>).
-  Illustration : photographie documentaire neutre d'une vitrine de boutique, teintée lavande par le voile de marque (<code>assets/images/auth_hero.jpg</code>).
+  Fond : dégradé de marque sans aucune image (halo violet en haut, rose diffus en bas).
   Le rendu Flutter réel utilise les mêmes valeurs via <code>DashColors</code> et <code>AuthHeroShell</code>.</p>
 </body>
 </html>

@@ -33,7 +33,7 @@ class WelcomePreLoginScreen extends StatelessWidget {
         return AuthHeroShell(
           topLeading: const AuthHeroBrandMark(caption: "ma boutique autrement"),
           topTrailing: const AuthHeroThemeToggle(),
-          heroSpaceFactor: 0.30,
+          heroSpaceFactor: 0.12,
           title: "Bienvenue",
           subtitle:
               "Gérez votre stock, suivez vos ventes et pilotez votre boutique "
