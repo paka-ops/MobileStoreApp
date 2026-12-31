@@ -74,9 +74,8 @@ class CategoryCard extends StatelessWidget {
         height: height,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: c.card,
+          color: c.glassFillSolid,
           borderRadius: BorderRadius.circular(AppRadius.lg),
-          boxShadow: c.cardShadow,
         ),
         child: LayoutBuilder(
           builder: (context, constraints) {

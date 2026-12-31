@@ -93,10 +93,9 @@ class _UnpaidSummary extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: c.border),
-        boxShadow: c.cardShadow,
       ),
       child: Row(
         children: [
@@ -177,13 +176,12 @@ class _UnpaidOrderCardState extends State<_UnpaidOrderCard> {
       duration: const Duration(milliseconds: 220),
       curve: Curves.easeOut,
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(
           color: _expanded ? c.danger : c.border,
           width: _expanded ? 1.3 : 1,
         ),
-        boxShadow: c.cardShadow,
       ),
       child: Column(
         children: [

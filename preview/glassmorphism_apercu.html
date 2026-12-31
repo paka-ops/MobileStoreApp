@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu — Glassmorphism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .light {
+    --bg-a:#E8E4F3; --bg-b:#F5F5F7; --bg-c:#FAFAFA;
+    --card:#FFFFFF; --glass:rgba(255,255,255,.62); --glass-strong:rgba(255,255,255,.72);
+    --border:rgba(229,229,234,.9); --hairline:rgba(239,239,243,.9);
+    --text:#1A1A1A; --text-2:#8E8E93; --text-3:#B0B0B5;
+    --primary:#9C27B0; --primary-soft:rgba(244,233,247,.65); --accent:#E91E8C;
+    --ink:#1A1A1A; --on-ink:#FFFFFF; --fill:rgba(242,242,247,.85);
+    --halo-a:rgba(156,39,176,.16); --halo-b:rgba(233,30,140,.12);
+    --badge:#FF3B30;
+  }
+  .dark {
+    --bg-a:#1B1826; --bg-b:#121214; --bg-c:#121214;
+    --card:#1C1C1E; --glass:rgba(28,28,30,.55); --glass-strong:rgba(44,44,46,.62);
+    --border:rgba(255,255,255,.12); --hairline:rgba(255,255,255,.08);
+    --text:#F2F2F7; --text-2:#9A9AA1; --text-3:#6E6E73;
+    --primary:#CE93D8; --primary-soft:rgba(46,33,51,.55); --accent:#FF6FB5;
+    --ink:#F2F2F7; --on-ink:#1A1A1A; --fill:rgba(44,44,46,.7);
+    --halo-a:rgba(206,147,216,.20); --halo-b:rgba(255,111,181,.14);
+    --badge:#FF6B61;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:34px 20px 56px; background:#EDECF2;
+         font-family:"Poppins","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:#1A1A1A; }
+  header.page { max-width:1320px; margin:0 auto 28px; text-align:center; }
+  header.page h1 { font-size:21px; margin:0 0 8px; letter-spacing:-.3px; }
+  header.page p { margin:0; font-size:13px; color:#6B6B72; line-height:1.55; }
+  h2.group { max-width:1320px; margin:32px auto 16px; font-size:14px; letter-spacing:.6px;
+             text-transform:uppercase; color:#6B6B72; font-weight:700; }
+  .row { display:flex; flex-wrap:wrap; gap:30px; justify-content:center; max-width:1320px; margin:0 auto; }
+  figcaption { text-align:center; font-size:12.5px; font-weight:600; color:#5F5F66; margin-top:12px; }
+  .phone { position:relative; width:390px; height:844px; border-radius:40px; overflow:hidden;
+           background:linear-gradient(180deg,var(--bg-a) 0%,var(--bg-b) 62%,var(--bg-c) 100%);
+           box-shadow:0 22px 50px rgba(26,26,46,.18), 0 0 0 1px rgba(26,26,46,.06), 0 0 0 9px #FFFFFF; }
+  .ui { position:absolute; inset:0; display:flex; flex-direction:column; }
+  .halo { position:absolute; border-radius:50%; pointer-events:none; }
+  .halo.a { width:340px; height:340px; top:-60px; right:-80px;
+            background:radial-gradient(circle, var(--halo-a) 0%, transparent 70%); }
+  .halo.b { width:320px; height:320px; top:220px; left:-110px;
+            background:radial-gradient(circle, var(--halo-b) 0%, transparent 70%); }
+  .halo.c { width:360px; height:360px; bottom:-90px; right:-60px;
+            background:radial-gradient(circle, var(--halo-a) 0%, transparent 70%); }
+  .glass { background:var(--glass); border:1px solid var(--border);
+           backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px);
+           box-shadow:inset 0 1px 0 rgba(255,255,255,.16); }
+  .brandbar { position:relative; z-index:2; margin:52px 20px 0; height:56px; border-radius:999px;
+              display:flex; align-items:center; gap:10px; padding:0 8px 0 8px; }
+  .brandbar .logo { width:38px; height:38px; border-radius:50%; background:var(--glass-strong); padding:2px; }
+  .brandbar .logo img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+  .brandbar b { font-size:17px; font-weight:700; color:var(--text); display:block; line-height:1.1; }
+  .brandbar i { font-style:italic; font-size:12px; color:var(--text-2); }
+  .brandbar .spacer { flex:1; }
+  .brandbar .icon { width:36px; height:36px; display:grid; place-items:center; color:var(--primary); }
+  .scroll { position:relative; z-index:2; flex:1; overflow:hidden; padding:16px 16px 0; }
+  .card { border-radius:20px; padding:16px; margin-bottom:14px; }
+  .card h3 { margin:0; font-size:17px; font-weight:700; letter-spacing:-.3px; color:var(--text); }
+  .card p { margin:4px 0 0; font-size:13px; color:var(--text-2); }
+  .cardhead { display:flex; align-items:center; }
+  .badge44 { width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+             background:var(--primary-soft); color:var(--primary); margin-left:auto; }
+  .kpis { display:flex; gap:12px; margin-top:14px; }
+  .kpi { flex:1; border-radius:16px; padding:12px; background:var(--fill); }
+  .kpi b { display:block; font-size:19px; font-weight:700; color:var(--text); letter-spacing:-.4px; }
+  .kpi span { font-size:11.5px; color:var(--text-2); font-weight:600; }
+  .rowline { display:flex; align-items:center; gap:12px; padding:12px; border-radius:16px; background:var(--fill); }
+  .rowline + .rowline { margin-top:10px; }
+  .sq { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:#fff; background:var(--primary); }
+  .rowline b { font-size:14.5px; font-weight:600; color:var(--text); display:block; }
+  .rowline span { font-size:12px; color:var(--text-2); }
+  .btn { height:46px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+         font-size:14.5px; font-weight:600; margin-top:14px; }
+  .btn.primary { background:var(--ink); color:var(--on-ink); }
+  .btn.secondary { background:var(--glass); border:1px solid var(--border); color:var(--text);
+                   backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); }
+  .navbar { position:absolute; left:24px; right:24px; bottom:16px; height:64px; border-radius:20px;
+            z-index:4; display:flex; align-items:center; justify-content:space-around; }
+  .navbar .item { display:grid; place-items:center; color:var(--text-2); }
+  .navbar .item.active { background:var(--fill); border-radius:999px; padding:10px 18px; color:var(--text); }
+  .navbar .dot { position:absolute; transform:translate(14px,-12px); width:16px; height:16px; border-radius:999px;
+                 background:var(--badge); color:#fff; font-size:9.5px; font-weight:700; display:grid; place-items:center;
+                 border:1.5px solid var(--card); }
+  .tabs { margin:0 20px 12px; height:44px; border-radius:999px; padding:4px; display:flex; gap:4px; }
+  .tabs .t { flex:1; border-radius:999px; display:grid; place-items:center; font-size:12.5px; font-weight:600; color:var(--text-2); }
+  .tabs .t.on { background:var(--card); color:#000; font-weight:700; }
+  .dark .tabs .t.on { background:var(--card); color:var(--text); }
+  .scrim { position:absolute; inset:0; background:rgba(20,18,26,.35); backdrop-filter:blur(4px);
+           -webkit-backdrop-filter:blur(4px); z-index:5; display:grid; place-items:center; }
+  .dialog { width:342px; border-radius:20px; padding:24px; text-align:center; }
+  .dialog .iconwrap { width:64px; height:64px; border-radius:50%; margin:0 auto 14px; display:grid; place-items:center;
+                      background:var(--primary-soft); color:var(--primary); }
+  .dialog h4 { margin:0; font-size:17.5px; font-weight:700; color:var(--text); }
+  .dialog p { margin:8px 0 0; font-size:14px; line-height:1.45; color:var(--text-2); }
+  .dialog .actions { display:flex; gap:10px; margin-top:20px; }
+  .dialog .actions .btn { flex:1; margin:0; height:44px; font-size:13.5px; }
+  .dialog .actions .btn.danger { background:var(--badge); color:#fff; }
+  .note { max-width:1320px; margin:34px auto 0; font-size:12.5px; color:#6B6B72; line-height:1.65; text-align:center; }
+  .note code { background:#FFFFFF; padding:1px 5px; border-radius:5px; font-size:12px; color:#3A3A40; }
+</style>
+</head>
+<body>
+  <header class="page">
+    <h1>Glassmorphism — surfaces en verre dépoli</h1>
+    <p>Même palette, mêmes couleurs : seulement de la transparence
+       (<code>Blur 15 px</code> + voile <code>0.62</code> pour le verre statique, bordure 1 px à 12 %) et des
+       halos radiaux derrière le contenu. Les actions principales restent <b>opaques</b>.</p>
+  </header>
+
+  <h2 class="group">Page boutique</h2>
+  <div class="row">
+    
+    <figure style="margin:0">
+      <div class="phone light"><div class="ui">
+  <div class="halo a"></div><div class="halo b"></div><div class="halo c"></div>
+  <div class="brandbar glass"><span class="logo"><img src="../assets/images/boutika.png"></span><span><b>BouTiKa</b><i>ma boutique autrement</i></span><span class="spacer"></span><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4 a8.6 8.6 0 1 0 10.4 10.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></div>
+  <div class="scroll">
+    
+      <div class="card glass">
+        <div class="cardhead">
+          <div><h3>Gestion du stock</h3><p>Suivez votre inventaire en temps réel</p></div>
+          <span class="badge44"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3.6" y="7.6" width="16.8" height="12" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 12h16.8M9.4 7.6V5.4h5.2v2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b>128</b><span>Références</span></div>
+          <div class="kpi"><b>7</b><span>En alerte</span></div>
+          <div class="kpi"><b>42 K</b><span>CA du jour</span></div>
+        </div>
+      </div>
+      <div class="card glass">
+        <div class="cardhead"><div><h3>Dernières ventes</h3><p>Aujourd'hui, 14 opérations</p></div></div>
+        <div class="rowline"><span class="sq"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7.4 19v-6M12 19V6M16.6 19v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Vente #1042</b><span>12 500 F · Espèces</span></span></div>
+        <div class="rowline"><span class="sq"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7.4 19v-6M12 19V6M16.6 19v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Vente #1041</b><span>4 000 F · Mobile Money</span></span></div>
+        <div class="btn secondary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span style="margin-left:8px">Nouvelle vente</span></div>
+      </div>
+  </div>
+  
+      <div class="navbar glass">
+        <div class="item active"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3.6" y="7.6" width="16.8" height="12" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 12h16.8M9.4 7.6V5.4h5.2v2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <div class="item"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7.4 19v-6M12 19V6M16.6 19v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div class="item"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3.4" y="6.4" width="17.2" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.4 10.6h17.2M15.6 14.6h2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="dot">3</span></div>
+        <div class="item"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.4" r="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.6c0-3.4 3.1-5.8 7-5.8s7 2.4 7 5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+      </div>
+</div></div>
+      <figcaption>Boutique — clair</figcaption>
+    </figure>
+    
+    <figure style="margin:0">
+      <div class="phone dark"><div class="ui">
+  <div class="halo a"></div><div class="halo b"></div><div class="halo c"></div>
+  <div class="brandbar glass"><span class="logo"><img src="../assets/images/boutika.png"></span><span><b>BouTiKa</b><i>ma boutique autrement</i></span><span class="spacer"></span><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+  <div class="scroll">
+    
+      <div class="card glass">
+        <div class="cardhead">
+          <div><h3>Gestion du stock</h3><p>Suivez votre inventaire en temps réel</p></div>
+          <span class="badge44"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3.6" y="7.6" width="16.8" height="12" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 12h16.8M9.4 7.6V5.4h5.2v2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b>128</b><span>Références</span></div>
+          <div class="kpi"><b>7</b><span>En alerte</span></div>
+          <div class="kpi"><b>42 K</b><span>CA du jour</span></div>
+        </div>
+      </div>
+      <div class="card glass">
+        <div class="cardhead"><div><h3>Dernières ventes</h3><p>Aujourd'hui, 14 opérations</p></div></div>
+        <div class="rowline"><span class="sq"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7.4 19v-6M12 19V6M16.6 19v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Vente #1042</b><span>12 500 F · Espèces</span></span></div>
+        <div class="rowline"><span class="sq"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7.4 19v-6M12 19V6M16.6 19v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b>Vente #1041</b><span>4 000 F · Mobile Money</span></span></div>
+        <div class="btn secondary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span style="margin-left:8px">Nouvelle vente</span></div>
+      </div>
+  </div>
+  
+      <div class="navbar glass">
+        <div class="item active"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3.6" y="7.6" width="16.8" height="12" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 12h16.8M9.4 7.6V5.4h5.2v2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <div class="item"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7.4 19v-6M12 19V6M16.6 19v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div class="item"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3.4" y="6.4" width="17.2" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.4 10.6h17.2M15.6 14.6h2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="dot">3</span></div>
+        <div class="item"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.4" r="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.6c0-3.4 3.1-5.8 7-5.8s7 2.4 7 5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+      </div>
+</div></div>
+      <figcaption>Boutique — sombre</figcaption>
+    </figure>
+    
+    <figure style="margin:0">
+      <div class="phone light"><div class="ui">
+  <div class="halo a"></div><div class="halo b"></div><div class="halo c"></div>
+  <div class="brandbar glass"><span class="logo"><img src="../assets/images/boutika.png"></span><span><b>BouTiKa</b><i>ma boutique autrement</i></span><span class="spacer"></span><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4 a8.6 8.6 0 1 0 10.4 10.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></div>
+  <div class="tabs glass">
+    <div class="t">Accueil</div>
+    <div class="t on">Historiques</div>
+    <div class="t">Stock</div>
+    <div class="t">Plus</div>
+  </div>
+  <div class="scroll">
+    
+      <div class="card glass">
+        <div class="cardhead">
+          <div><h3>Gestion du stock</h3><p>Suivez votre inventaire en temps réel</p></div>
+          <span class="badge44"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7.4 19v-6M12 19V6M16.6 19v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b>128</b><span>Références</span></div>
+          <div class="kpi"><b>7</b><span>En alerte</span></div>
+          <div class="kpi"><b>42 K</b><span>CA du jour</span></div>
+        </div>
+      </div>
+      <div class="card glass">
+        <div class="cardhead"><div><h3>Dernières ventes</h3><p>Aujourd'hui, 14 opérations</p></div></div>
+        <div class="rowline"><span class="sq"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3.4" y="6.4" width="17.2" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.4 10.6h17.2M15.6 14.6h2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><b>Vente #1042</b><span>12 500 F · Espèces</span></span></div>
+        <div class="rowline"><span class="sq"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3.4" y="6.4" width="17.2" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.4 10.6h17.2M15.6 14.6h2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><b>Vente #1041</b><span>4 000 F · Mobile Money</span></span></div>
+        <div class="btn secondary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span style="margin-left:8px">Nouvelle vente</span></div>
+      </div>
+  </div>
+  
+      <div class="navbar glass">
+        <div class="item active"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3.6" y="7.6" width="16.8" height="12" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 12h16.8M9.4 7.6V5.4h5.2v2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <div class="item"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7.4 19v-6M12 19V6M16.6 19v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div class="item"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3.4" y="6.4" width="17.2" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.4 10.6h17.2M15.6 14.6h2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="dot">3</span></div>
+        <div class="item"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.4" r="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.6c0-3.4 3.1-5.8 7-5.8s7 2.4 7 5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+      </div>
+  <div class="scrim">
+    <div class="dialog glass">
+      <div class="iconwrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4.8 7.2h14.4M9.6 7.2V4.8h4.8v2.4M6.6 7.2l.9 12.2h9l.9-12.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h4>Supprimer le produit</h4>
+      <p>Cette action est irréversible. Le produit et son historique seront retirés de la boutique.</p>
+      <div class="actions">
+        <div class="btn secondary">Annuler</div>
+        <div class="btn danger">Supprimer</div>
+      </div>
+    </div>
+  </div>
+</div></div>
+      <figcaption>Onglets + dialog en verre</figcaption>
+    </figure>
+  </div>
+
+  <p class="note">Cartes <code>GlassContainer</code> rayon 20 · barre de navigation et onglets en pilule de verre ·
+  dialog <code>GlassContainer</code> avec voile flouté · bouton primaire <code>#1A1A1A</code> et badge rouge
+  <b>100 % opaques</b> · aucune ombre portée (séparation par bordure 1 px).</p>
+</body>
+</html>

@@ -450,6 +450,27 @@ class DashColors {
   Color get navShadowColor =>
       Colors.black.withValues(alpha: _isDark ? 0.45 : 0.07);
 
+  // ---- Verre (glassmorphism) ----------------------------------------------
+  // Aucune nouvelle couleur : uniquement des versions translucides de la
+  // palette existante (cf. `GlassContainer`).
+
+  /// Teinte de base du verre : la surface `card` du thème.
+  Color get glassTint => card;
+
+  /// Voile d'une surface en verre flouté (hiérarchie : 0.10 → 0.25).
+  Color get glassFill => glassTint.withValues(alpha: _isDark ? 0.22 : 0.18);
+
+  /// Voile d'un verre **statique** (pas de `BackdropFilter`) : plus opaque pour
+  /// garder le contraste du texte dans les listes longues.
+  Color get glassFillSolid => glassTint.withValues(alpha: _isDark ? 0.55 : 0.62);
+
+  /// Bordure 1 px du verre : teinte claire du thème à 12 %.
+  Color get glassBorder =>
+      (_isDark ? Colors.white : AppColors.border).withValues(alpha: 0.12);
+
+  /// Champ de saisie dans une surface en verre.
+  Color get glassField => fill.withValues(alpha: _isDark ? 0.45 : 0.55);
+
   // ---- Dégradés -----------------------------------------------------------
   /// Dégradé de marque (violet → rose), réservé au logo / héro.
   List<Color> get gradientColors => _isDark

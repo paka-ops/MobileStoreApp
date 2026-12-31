@@ -124,7 +124,6 @@ class AppointmentCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: background ?? c.card,
             borderRadius: BorderRadius.circular(AppRadius.xl),
-            boxShadow: c.cardShadow,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

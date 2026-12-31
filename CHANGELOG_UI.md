@@ -1,3 +1,29 @@
+# 🧊 Passe 8 — Glassmorphism sur toute l'interface
+
+- **Nouveau socle** `GlassContainer` (+ `GlassConfig`, `GlassHaloBackground`)
+  dans `lib/core/widgets/glass/glass_container.dart` : flou `ImageFilter.blur`
+  sigma 15, voile translucide de la couleur du thème (0.10–0.25), bordure 1 px à
+  12 %, rayons 20 / 999, **aucune ombre portée**.
+- **Palette intacte** : ajout de tokens dérivés dans `DashColors`
+  (`glassTint`, `glassFill`, `glassFillSolid`, `glassBorder`, `glassField`) —
+  uniquement des versions translucides des couleurs existantes.
+- **Halos d'arrière-plan** branchés une fois dans `AppBackground` (violet / rose
+  à 10–20 %) : sans eux, le flou serait invisible sur un fond uni.
+- **Surfaces converties** : `AppCard` (rayon 20, sans ombre), barre de navigation
+  flottante, barre d'onglets, en-tête de marque, dialogs et bottom sheets, cartes
+  de section de la page boutique, carte boutique du tableau de bord, champs de
+  saisie (`c.glassField`, rayon 20), boutons secondaires.
+- **~40 écrans** : les cartes maison passent en verre statique
+  (`color: c.card` → `c.glassFillSolid`) et les ombres lourdes sont supprimées.
+- **Ancrages opaques conservés** : CTA primaires, bouton flottant, badges,
+  icônes actives.
+- **Performance** : `BackdropFilter` réservé aux parents / barres fixes /
+  éléments clés ; `GlassContainer(blurred: false)` pour les listes ;
+  interrupteur global `GlassConfig.blurEnabled`.
+- Détail et recettes de migration : `GLASSMORPHISM.md`.
+
+---
+
 # 🔴 Passe 7 — Icône rouge/blanche + accueil en verre dépoli
 
 - **Nouvelle icône 3D** : toiture **rouge vif** `#E8272C`, **murs blancs**, porte

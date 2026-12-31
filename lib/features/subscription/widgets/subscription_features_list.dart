@@ -84,7 +84,7 @@ class SubscriptionFeaturesList extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: c.card,
+              color: c.glassFillSolid,
               borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(color: c.border),
             ),

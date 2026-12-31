@@ -250,9 +250,8 @@ class _CircleActionButton extends StatelessWidget {
         height: 42,
         decoration: BoxDecoration(
           // Surface + ombre douce : l'en-tête se détache du lavande.
-          color: c.card,
+          color: c.glassFillSolid,
           shape: BoxShape.circle,
-          boxShadow: c.softShadow,
         ),
         child: Stack(
           clipBehavior: Clip.none,
@@ -351,7 +350,6 @@ class _HeaderAvatar extends StatelessWidget {
         decoration: BoxDecoration(
           color: background ?? c.card,
           borderRadius: radius,
-          boxShadow: c.softShadow,
         ),
         child: content,
       ),

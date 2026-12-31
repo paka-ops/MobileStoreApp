@@ -42,10 +42,9 @@ class ProductStatsHeroCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: c.border),
-        boxShadow: c.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

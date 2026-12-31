@@ -148,7 +148,7 @@ class _StoreItemState extends State<StoreItem> {
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOut,
               decoration: BoxDecoration(
-                color: colors.card,
+                color: colors.glassFillSolid,
                 borderRadius: BorderRadius.circular(AppRadius.xl),
                 boxShadow:
                     _showActions ? colors.floatingShadow : colors.cardShadow,
@@ -210,7 +210,7 @@ class _StoreItemState extends State<StoreItem> {
                           duration: const Duration(milliseconds: 200),
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: colors.card,
+                            color: colors.glassFillSolid,
                             borderRadius: BorderRadius.circular(AppRadius.sm),
                             border: Border.all(color: colors.border),
                           ),

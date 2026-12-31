@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_colors.dart';
+import '../glass/glass_container.dart';
 
 /// ============================================================================
 /// APP BACKGROUND — toile de fond unique de l'application.
@@ -17,6 +18,10 @@ import '../../theme/app_colors.dart';
 ///
 /// Les widgets ayant besoin du dégradé par eux-mêmes (sheets, dialogs, cartes
 /// héro) utilisent `DashColors.backgroundGradient` / `AppGradients.page(c)`.
+///
+/// Par-dessus le dégradé, trois **halos radiaux très doux** (`GlassHaloBackground`)
+/// donnent de la matière au verre dépoli des surfaces : sans eux, un fond uni
+/// rendrait les `BackdropFilter` invisibles.
 /// ============================================================================
 class AppBackground extends StatelessWidget {
   /// Contenu affiché au-dessus du dégradé (généralement le Navigator).
@@ -37,9 +42,15 @@ class AppBackground extends StatelessWidget {
       valueListenable: appDarkMode,
       builder: (context, isDarkValue, _) {
         final bool isDark = forceLight ? false : isDarkValue;
-        return DecoratedBox(
-          decoration: BoxDecoration(gradient: gradientFor(isDark)),
-          child: child,
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(gradient: gradientFor(isDark)),
+            ),
+            const GlassHaloBackground(),
+            child,
+          ],
         );
       },
     );

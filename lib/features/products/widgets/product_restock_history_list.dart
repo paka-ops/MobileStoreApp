@@ -35,7 +35,7 @@ class ProductRestockHistoryList extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: c.card,
+          color: c.glassFillSolid,
           borderRadius: BorderRadius.circular(AppRadius.xl),
           border: Border.all(color: c.border),
         ),
@@ -70,7 +70,7 @@ class ProductRestockHistoryList extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: c.card,
+              color: c.glassFillSolid,
               borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(color: c.border),
             ),

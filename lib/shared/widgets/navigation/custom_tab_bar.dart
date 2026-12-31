@@ -5,6 +5,7 @@ import 'package:mobile_store_app/core/constants/app_spacing.dart';
 import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
+import 'package:mobile_store_app/core/widgets/glass/glass_container.dart';
 import 'package:mobile_store_app/core/utils/formatters.dart';
 
 /// ============================================================================
@@ -163,14 +164,13 @@ class CustomTabBar extends StatelessWidget {
       children: [
         Padding(
           padding: padding,
-          child: Container(
-            height: 44,
+          child: GlassContainer.pill(
             padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: c.pillBackground,
-              borderRadius: BorderRadius.circular(AppRadius.pill),
-            ),
-            child: scrollable
+            tint: c.pillBackground,
+            tintOpacity: 0.22,
+            child: SizedBox(
+              height: 44,
+              child: scrollable
                 ? SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(children: children),
@@ -179,6 +179,7 @@ class CustomTabBar extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: children,
                   ),
+            ),
           ),
         ),
         if (showBottomLine) Container(height: 1, color: c.hairline),

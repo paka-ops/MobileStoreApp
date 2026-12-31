@@ -95,7 +95,6 @@ class FloatingPriceTag extends StatelessWidget {
                 color: accent ? null : c.card,
                 gradient: accent ? c.inkWash : null,
                 borderRadius: BorderRadius.circular(AppRadius.lg),
-                boxShadow: c.floatingShadow,
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,

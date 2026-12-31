@@ -275,10 +275,9 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
       margin: const EdgeInsets.fromLTRB(16, 4, 16, 0),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: c.border),
-        boxShadow: c.softShadow,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

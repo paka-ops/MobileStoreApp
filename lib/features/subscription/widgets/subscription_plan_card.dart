@@ -34,10 +34,9 @@ class SubscriptionPlanCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: c.border),
-        boxShadow: c.cardShadow,
       ),
       child: Column(
         children: [

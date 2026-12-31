@@ -160,3 +160,14 @@ fait `store_detail_screen.dart`. Détail : `AUTH_HERO_UI.md`.
 | `AuthLegalText(text)` | mention légale |
 | `AuthStoreEmblem(size)` | emblème 3D sur pastille |
 | `AuthProgressBar` / `AuthInfoBar` | progression / pastilles d'informations |
+
+## Verre dépoli — `core/widgets/glass/glass_container.dart`
+
+| Élément | Usage |
+|---|---|
+| `GlassContainer(child, radius, tint, tintOpacity, sigma, blurred)` | toute surface en verre (cartes, panneaux, barres) |
+| `GlassContainer.pill(...)` | pilules : navigation flottante, onglets, en-tête, boutons |
+| `GlassConfig.sigma / blurEnabled` | réglages globaux du flou |
+| `GlassHaloBackground()` | halos doux derrière le contenu (branchés dans `AppBackground`) |
+
+Détail et recettes de migration : `GLASSMORPHISM.md`.

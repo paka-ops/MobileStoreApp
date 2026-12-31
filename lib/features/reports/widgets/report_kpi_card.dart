@@ -86,10 +86,9 @@ class ReportKpiCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: colors.card,
+        color: colors.glassFillSolid,
         borderRadius: radius,
         border: Border.all(color: colors.border),
-        boxShadow: colors.cardShadow,
       ),
       child: onTap == null
           ? content

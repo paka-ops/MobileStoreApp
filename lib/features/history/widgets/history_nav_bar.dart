@@ -39,7 +39,6 @@ class HistoryNavBar extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.xl),
-          boxShadow: c.softShadow,
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(AppRadius.xl),

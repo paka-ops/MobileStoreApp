@@ -88,7 +88,7 @@ class ListRowSkeleton extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: c.border),
       ),
@@ -173,7 +173,7 @@ class _StatTileSkeleton extends StatelessWidget {
       height: 92,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: c.border),
       ),

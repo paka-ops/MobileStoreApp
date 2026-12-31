@@ -359,9 +359,8 @@ class AuthHeroBrandMark extends StatelessWidget {
           height: AppSizes.avatarSm,
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: c.card,
+            color: c.glassFillSolid,
             borderRadius: BorderRadius.circular(AppRadius.sm),
-            boxShadow: c.softShadow,
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.xs),
@@ -667,7 +666,6 @@ class AuthStoreEmblem extends StatelessWidget {
         color: fill,
         shape: BoxShape.circle,
         border: stroke == null ? null : Border.all(color: stroke, width: 1),
-        boxShadow: c.softShadow,
       ),
       child: Padding(
         padding: EdgeInsets.all(inset),
@@ -867,9 +865,7 @@ class _AuthGlassSheet extends StatelessWidget {
         : Colors.white.withValues(alpha: 0.90);
 
     return Container(
-      decoration: const BoxDecoration(borderRadius: radius).copyWith(
-        boxShadow: c.cardShadow,
-      ),
+      decoration: const BoxDecoration(borderRadius: radius),
       child: ClipRRect(
         borderRadius: radius,
         child: BackdropFilter(

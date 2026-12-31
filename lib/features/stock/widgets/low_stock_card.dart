@@ -57,13 +57,12 @@ class _LowStockCardState extends State<LowStockCard> {
       duration: const Duration(milliseconds: 220),
       curve: Curves.easeOut,
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(
           color: _expanded ? statusColor.withValues(alpha: 0.35) : c.border,
           width: _expanded ? 1.3 : 1,
         ),
-        boxShadow: c.cardShadow,
       ),
       child: Column(
         children: [

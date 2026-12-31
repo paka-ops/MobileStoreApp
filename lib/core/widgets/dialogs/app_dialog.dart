@@ -6,8 +6,8 @@ import '../../constants/app_durations.dart';
 import '../../constants/app_spacing.dart';
 import '../../constants/app_spacing.dart';
 import '../../theme/app_colors.dart';
-import '../../theme/app_decorations.dart';
 import '../../theme/app_text_styles.dart';
+import '../glass/glass_container.dart';
 
 /// ============================================================================
 /// APP DIALOG — dialog premium : barrière floutée, apparition fade + scale.
@@ -124,13 +124,13 @@ class AppDialog {
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 24),
                 constraints: const BoxConstraints(maxWidth: 400),
+                // Verre : le fond opaque du `Dialog` est retiré, la surface
+                // est un `GlassContainer` (flou derrière + voile translucide).
                 child: Dialog(
-                  backgroundColor: c.card,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppRadius.xl),
-                    side: BorderSide(color: c.border),
-                  ),
-                  child: Padding(
+                  backgroundColor: Colors.transparent,
+                  elevation: 0,
+                  child: GlassContainer(
+                    radius: AppRadius.xl,
                     padding: const EdgeInsets.all(24),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -176,8 +176,11 @@ class AppSheet {
               maxHeight:
                   MediaQuery.sizeOf(sheetContext).height * maxHeightFactor,
             ),
-            child: Container(
-              decoration: AppDecorations.sheet(c),
+            child: GlassContainer(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(AppRadius.xxl),
+              ),
+              padding: EdgeInsets.zero,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [

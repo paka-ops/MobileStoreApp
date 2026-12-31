@@ -71,7 +71,7 @@ class _StoreCategoryCardState extends State<StoreCategoryCard> {
       curve: Curves.easeOut,
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: colors.card,
+        color: colors.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         boxShadow: _expanded ? colors.floatingShadow : colors.cardShadow,
       ),

@@ -43,9 +43,8 @@ class RoundActionButton extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: background ?? c.card,
+          color: background ?? c.glassFillSolid,
           shape: BoxShape.circle,
-          boxShadow: c.cardShadow,
         ),
         child: Icon(icon, size: 21, color: iconColor ?? c.textPrimary),
       ),

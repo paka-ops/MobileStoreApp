@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
+import 'package:mobile_store_app/core/widgets/glass/glass_container.dart';
 
 /// ============================================================================
 /// APP BRAND HEADER — en-tête de marque commun aux écrans d'entrée.
@@ -40,16 +41,18 @@ class AppBrandHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final DashColors colors = DashColors(context);
 
+    // Barre de marque en verre : flou 15 px sur le contenu qui défile.
     return Padding(
       padding: padding,
-      child: Row(
+      child: GlassContainer.pill(
+        padding: const EdgeInsets.fromLTRB(10, 6, 6, 6),
+        child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(2),
             decoration: BoxDecoration(
-              color: colors.card,
+              color: colors.glassFillSolid,
               shape: BoxShape.circle,
-              boxShadow: colors.cardShadow,
             ),
             child: ClipOval(
               child: Image.asset(
@@ -101,6 +104,7 @@ class AppBrandHeader extends StatelessWidget {
             ),
           ),
         ],
+        ),
       ),
     );
   }

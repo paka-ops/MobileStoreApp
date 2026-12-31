@@ -102,9 +102,8 @@ class ProfileHeaderCard extends StatelessWidget {
       child: Container(
         padding: padding,
         decoration: BoxDecoration(
-          color: c.card,
+          color: c.glassFillSolid,
           borderRadius: BorderRadius.circular(AppRadius.xl),
-          boxShadow: c.cardShadow,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -299,8 +298,7 @@ class _LargeAvatar extends StatelessWidget {
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: c.card,
-        boxShadow: c.cardShadow,
+        color: c.glassFillSolid,
       ),
       child: Container(
         decoration: BoxDecoration(shape: BoxShape.circle, color: c.fill),

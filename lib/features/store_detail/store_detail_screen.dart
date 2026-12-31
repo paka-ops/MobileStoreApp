@@ -20,6 +20,7 @@ import 'package:mobile_store_app/core/widgets/cards/app_card.dart';
 import 'package:mobile_store_app/core/widgets/common/primitives.dart';
 import 'package:mobile_store_app/core/widgets/dialogs/app_dialog.dart';
 import 'package:mobile_store_app/core/widgets/inputs/app_text_field.dart';
+import 'package:mobile_store_app/core/widgets/glass/glass_container.dart';
 import 'package:mobile_store_app/shared/widgets/loading/boutika_loader.dart';
 import 'package:mobile_store_app/shared/widgets/ui_kit.dart';
 import 'package:mobile_store_app/features/categories/category_detail_screen.dart';
@@ -330,7 +331,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                 leading: Container(
                   padding: const EdgeInsets.all(Spacing.sm),
                   decoration: BoxDecoration(
-                    color: colors.card,
+                    color: colors.glassFillSolid,
                     borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                   child: Icon(Icons.storefront_outlined,
@@ -409,13 +410,10 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
     required Widget child,
     EdgeInsetsGeometry? margin,
   }) {
-    return Container(
+    // Carte de section en verre (une par bloc : coût de flou maîtrisé).
+    return GlassContainer(
       margin: margin ?? const EdgeInsets.fromLTRB(16, 0, 16, 16),
-      decoration: BoxDecoration(
-        color: colors.card,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        boxShadow: colors.softShadow,
-      ),
+      radius: AppRadius.xl,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -906,7 +904,6 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                           // Bouton circulaire d'action : encre + icône claire.
                           color: colors.ink,
                           shape: BoxShape.circle,
-                          boxShadow: colors.softShadow,
                         ),
                         child: Icon(Icons.add_rounded,
                             color: colors.onInk, size: 21),
@@ -993,7 +990,6 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                 // Bouton d'action « + » : pilule encre, icône et texte clairs.
                 color: colors.ink,
                 borderRadius: BorderRadius.circular(AppRadius.pill),
-                boxShadow: colors.softShadow,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

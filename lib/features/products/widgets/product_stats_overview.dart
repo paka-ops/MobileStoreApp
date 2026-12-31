@@ -117,7 +117,7 @@ class _ProductStatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: c.border),
       ),
