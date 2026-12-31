@@ -54,6 +54,7 @@ class _EmployerFormPageState extends State<EmployerFormPage> {
         final DashColors colors = DashColors(context);
 
         return AuthHeroShell(
+          emblem: const AuthStoreEmblem(size: 84),
           topLeading: const AuthHeroBackButton(),
           topTrailing: const AuthHeroThemeToggle(),
           // Le `Stepper` horizontal contient un `Expanded` + `ListView` : il

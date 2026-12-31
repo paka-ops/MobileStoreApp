@@ -31,6 +31,7 @@ class WelcomePreLoginScreen extends StatelessWidget {
       valueListenable: appDarkMode,
       builder: (context, _, __) {
         return AuthHeroShell(
+          emblem: const AuthStoreEmblem(size: 156),
           topLeading: const AuthHeroBrandMark(caption: "ma boutique autrement"),
           topTrailing: const AuthHeroThemeToggle(),
           heroSpaceFactor: 0.12,

@@ -12,6 +12,11 @@
   écrans est désormais un **dégradé de marque** (lavande `#E8E4F3` → `#F5F5F7`
   en clair, `#1B1826` → `#121214` en sombre) avec deux halos radiaux diffus
   (violet en haut, rose en bas à gauche).
+- **Emblème 3D « store icon »** : `AuthStoreEmblem` affiche une icône 3D de
+  boutique **détourée** (`assets/images/store_icon_3d.png`, 1 024², alpha) sur un
+  halo violet — 156 px accueil, 104 connexion, 84 inscription. Version **4K
+  carré** fournie à part : `assets/images/store_icon_3d_4k.png` (4 096²,
+  transparent), décodage à la taille affichée (`cacheWidth`).
 - `assets/images/auth_hero.jpg` supprimé, retiré de `pubspec.yaml` :
   plus aucun bitmap chargé (`kAuthHeroAsset` et le `cacheWidth` disparaissent).
 - **UI transparente** : panneaux, bandeaux, CTA secondaires, pastilles et

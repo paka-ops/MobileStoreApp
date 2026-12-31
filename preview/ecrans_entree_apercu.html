@@ -65,7 +65,14 @@
   .brand-txt i { font-size:12px; font-style:italic; color:var(--sub); }
   .circle-btn { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
                  background:var(--glass-bg); border:1.1px solid var(--glass-bd); color:var(--txt); }
-  .hero-gap { flex:1; min-height:90px; }
+  .hero-gap { flex:1; min-height:90px; display:flex; align-items:center; justify-content:center; }
+  .emblem { position:relative; width:calc(var(--s) * 1.55px); height:calc(var(--s) * 1.55px);
+            display:grid; place-items:center; }
+  .emblem::before { content:''; position:absolute; width:calc(var(--s) * 1.5px); height:calc(var(--s) * 1.5px);
+                    border-radius:50%;
+                    background:radial-gradient(circle, rgba(156,39,176,.15), rgba(156,39,176,0) 70%); }
+  .phone.dark .emblem::before { background:radial-gradient(circle, rgba(206,147,216,.24), rgba(206,147,216,0) 70%); }
+  .emblem img { position:relative; width:calc(var(--s) * 1px); height:calc(var(--s) * 1px); object-fit:contain; }
   .content { padding:0 24px 22px; }
   .content h1 { margin:0; font-size:30px; font-weight:700; letter-spacing:-.6px; text-align:center; color:var(--txt); }
   .sub { margin:12px 0 0; font-size:14px; line-height:1.5; text-align:center; color:var(--sub); }
@@ -116,7 +123,7 @@
     <h1>Écrans d'entrée — aperçu de la direction visuelle</h1>
     <p>Maquette de référence (illustration plein cadre, titre centré, CTA pilule, second CTA en verre)
        recomposée avec la palette de la page boutique : lavande, violet, rose, encre,
-       sans aucune image de fond, avec des surfaces en <b>verre translucide</b>.</p>
+       fond dégradé sans image plein cadre, emblème 3D « store icon », surfaces en <b>verre translucide</b>.</p>
   </header>
 
   <h2 class="section">Thème clair</h2>
@@ -128,7 +135,7 @@
         <div class="veil"></div><div class="grad"></div><div class="halo"></div>
         <div class="ui">
           <div class="topbar"><div class="brand"><span class="logo"></span><span class="brand-txt"><b>BouTiKa</b><i>ma boutique autrement</i></span></div><div class="spacer"></div><div class="circle-btn"><svg class="ico " width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
-          <div class="hero-gap"></div>
+          <div class="hero-gap"><span class="emblem" style="--s:156"><img src="../assets/images/store_icon_3d.png" alt=""></span></div>
           <div class="content">
       <h1>Bienvenue</h1>
       <p class="sub">Gérez votre stock, suivez vos ventes et pilotez votre boutique en toute simplicité.</p>
@@ -149,7 +156,7 @@
         <div class="veil"></div><div class="grad"></div><div class="halo"></div>
         <div class="ui">
           <div class="topbar"><div class="circle-btn"><svg class="ico " width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="spacer"></div><div class="circle-btn"><svg class="ico " width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
-          <div class="hero-gap"></div>
+          <div class="hero-gap"><span class="emblem" style="--s:104"><img src="../assets/images/store_icon_3d.png" alt=""></span></div>
           <div class="content">
       <h1>Connexion</h1>
       <p class="sub">Entrez vos identifiants pour accéder à votre boutique.</p>
@@ -173,7 +180,7 @@
         <div class="veil"></div><div class="grad"></div><div class="halo"></div>
         <div class="ui">
           <div class="topbar"><div class="circle-btn"><svg class="ico " width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="spacer"></div><div class="circle-btn"><svg class="ico " width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
-          <div class="hero-gap"></div>
+          <div class="hero-gap"><span class="emblem" style="--s:84"><img src="../assets/images/store_icon_3d.png" alt=""></span></div>
           <div class="content">
       <h1>Créer votre compte</h1>
       <p class="sub">Complétez les étapes pour commencer.</p>
@@ -201,7 +208,7 @@
         <div class="veil"></div><div class="grad"></div><div class="halo"></div>
         <div class="ui">
           <div class="topbar"><div class="brand"><span class="logo"></span><span class="brand-txt"><b>BouTiKa</b><i>ma boutique autrement</i></span></div><div class="spacer"></div><div class="circle-btn"><svg class="ico " width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div></div>
-          <div class="hero-gap"></div>
+          <div class="hero-gap"><span class="emblem" style="--s:156"><img src="../assets/images/store_icon_3d.png" alt=""></span></div>
           <div class="content">
       <h1>Bienvenue</h1>
       <p class="sub">Gérez votre stock, suivez vos ventes et pilotez votre boutique en toute simplicité.</p>
@@ -222,7 +229,7 @@
         <div class="veil"></div><div class="grad"></div><div class="halo"></div>
         <div class="ui">
           <div class="topbar"><div class="circle-btn"><svg class="ico " width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="spacer"></div><div class="circle-btn"><svg class="ico " width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div></div>
-          <div class="hero-gap"></div>
+          <div class="hero-gap"><span class="emblem" style="--s:104"><img src="../assets/images/store_icon_3d.png" alt=""></span></div>
           <div class="content">
       <h1>Connexion</h1>
       <p class="sub">Entrez vos identifiants pour accéder à votre boutique.</p>
@@ -246,7 +253,7 @@
         <div class="veil"></div><div class="grad"></div><div class="halo"></div>
         <div class="ui">
           <div class="topbar"><div class="circle-btn"><svg class="ico " width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="spacer"></div><div class="circle-btn"><svg class="ico " width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div></div>
-          <div class="hero-gap"></div>
+          <div class="hero-gap"><span class="emblem" style="--s:84"><img src="../assets/images/store_icon_3d.png" alt=""></span></div>
           <div class="content">
       <h1>Créer votre compte</h1>
       <p class="sub">Complétez les étapes pour commencer.</p>
@@ -267,7 +274,7 @@
 
   <p class="note">Aperçu HTML approximatif (couleurs, voiles et proportions identiques aux jetons du thème :
   <code>#E8E4F3</code>, <code>#F5F5F7</code>, <code>#9C27B0</code>, <code>#E91E8C</code>, <code>#1A1A1A</code>).
-  Fond : dégradé de marque sans aucune image (halo violet en haut, rose diffus en bas).
+  Emblème : store icon 3D détouré (<code>assets/images/store_icon_3d.png</code>), fond dégradé de marque — aucune image plein cadre.
   Le rendu Flutter réel utilise les mêmes valeurs via <code>DashColors</code> et <code>AuthHeroShell</code>.</p>
 </body>
 </html>

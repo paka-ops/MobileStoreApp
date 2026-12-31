@@ -29,8 +29,9 @@ import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
 ///
 /// **Aucune image de fond** : le décor est un dégradé de marque (lavande
 /// `#E8E4F3` → `#F5F5F7` en clair, `#1B1826` → `#121214` en sombre) rehaussé de
-/// deux halos radiaux très diffus (violet en haut, rose en bas à gauche). Les
-/// surfaces en verre translucide laissent voir ce dégradé.
+/// deux halos radiaux très diffus (violet en haut, rose en bas à gauche). Le
+/// seul visuel est l'emblème 3D « store icon » ([AuthStoreEmblem], PNG
+/// détouré : `assets/images/store_icon_3d.png`, version 4K fournie à part).
 ///
 /// Contenu : [title], [subtitle], [child] (formulaire, bandeau…), [actions]
 /// (CTA), [legalText]. Les écrans ne fournissent que le contenu et les
@@ -55,6 +56,10 @@ class AuthHeroShell extends StatelessWidget {
 
   /// Mention légale en bas de page ; `null` pour la masquer.
   final String? legalText;
+
+  /// Icône / emblème affiché dans la zone haute, au-dessus du titre
+  /// (typiquement `AuthStoreEmblem`).
+  final Widget? emblem;
 
   /// Élément de gauche de la barre haute (marque ou bouton retour).
   final Widget? topLeading;
@@ -86,6 +91,7 @@ class AuthHeroShell extends StatelessWidget {
     this.child,
     this.actions = const <Widget>[],
     this.legalText,
+    this.emblem,
     this.topLeading,
     this.topTrailing,
     this.heroSpaceFactor = 0.30,
@@ -147,6 +153,7 @@ class AuthHeroShell extends StatelessWidget {
                         trailing: topTrailing,
                       ),
                       SizedBox(height: heroSpace),
+                      if (emblem != null) Center(child: emblem!),
                       Padding(padding: contentPadding, child: headings),
                       const SizedBox(height: 16),
                       if (child != null)
@@ -205,6 +212,7 @@ class AuthHeroShell extends StatelessWidget {
                           trailing: topTrailing,
                         ),
                         SizedBox(height: heroSpace),
+                        if (emblem != null) Center(child: emblem!),
                       ],
                     ),
                     Padding(
@@ -312,6 +320,63 @@ class AuthHeroBackdrop extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// EMBLÈME 3D « STORE ICON » (icône 4K détourée, posée sur le dégradé)
+// ---------------------------------------------------------------------------
+
+/// Emblème 3D « boutique » : icône détourée (fond transparent) posée sur un
+/// halo violet doux. Aucune image de fond plein cadre : c'est le seul visuel
+/// des écrans d'entrée.
+class AuthStoreEmblem extends StatelessWidget {
+  /// Côté de l'icône en pixels logiques (le halo occupe 1.5×).
+  final double size;
+
+  /// Asset de l'icône (1 024 × 1 024, alpha).
+  static const String asset = 'assets/images/store_icon_3d.png';
+
+  const AuthStoreEmblem({super.key, this.size = 152});
+
+  @override
+  Widget build(BuildContext context) {
+    final DashColors colors = DashColors(context);
+
+    return SizedBox(
+      width: size * 1.55,
+      height: size * 1.55,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          // Halo violet derrière l'icône (profondeur, « spotlight »).
+          Container(
+            width: size * 1.5,
+            height: size * 1.5,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  colors.primary.withValues(alpha: colors.isDark ? 0.24 : 0.15),
+                  colors.primary.withValues(alpha: 0.0),
+                ],
+              ),
+            ),
+          ),
+          Image.asset(
+            asset,
+            width: size,
+            height: size,
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.high,
+            // Le fichier source peut être remplacé par la version 4K sans
+            // coût mémoire : on décode à la taille affichée.
+            cacheWidth:
+                (size * MediaQuery.devicePixelRatioOf(context)).round(),
           ),
         ],
       ),

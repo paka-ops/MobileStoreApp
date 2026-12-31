@@ -32,7 +32,8 @@ export 'layout/auth_hero_shell.dart'
         AuthHeroShell,
         AuthHeroThemeToggle,
         AuthLegalText,
-        AuthPillButton;
+        AuthPillButton,
+        AuthStoreEmblem;
 export 'lists/service_list_tile.dart' show ServiceListTile;
 export 'loading/boutika_loader.dart' show BouTikaLoader;
 export 'navigation/custom_tab_bar.dart' show CustomTabBar, CustomTabItem;

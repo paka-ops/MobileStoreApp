@@ -25,6 +25,7 @@ class LoginScreen extends StatelessWidget {
     final bool canPop = ModalRoute.of(context)?.canPop ?? false;
 
     return AuthHeroShell(
+      emblem: const AuthStoreEmblem(size: 104),
       topLeading:
           canPop ? const AuthHeroBackButton() : const AuthHeroBrandMark(),
       topTrailing: const AuthHeroThemeToggle(),

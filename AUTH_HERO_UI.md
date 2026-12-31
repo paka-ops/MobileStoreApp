@@ -4,7 +4,8 @@ Refonte des **trois écrans d'entrée** dans l'esprit de la maquette de référe
 (gros titre centré, CTA pilule pleine largeur, second CTA en verre dépoli,
 mention légale discrète) — mais avec **la palette de la page `store_detail`**
 (lavande / violet de marque / rose d'accent / encre), aucune trace du vert de la
-maquette. **Aucune image de fond** : le décor est un dégradé de marque.
+maquette. **Aucune image de fond** : le décor est un dégradé de marque, avec un
+**emblème 3D « store icon »** (icône détourée) en haut de l'écran.
 
 | Écran | Fichier | Rôle |
 |---|---|---|
@@ -43,8 +44,22 @@ Trois réglages de mise en page :
 | `anchorBottom: false` | le contenu suit le fil et défile naturellement. |
 | `expandContent: true` | `child` reçoit une **hauteur bornée** (toute la hauteur restante, pas de scroll externe). Obligatoire pour le `Stepper` horizontal de l'inscription : il contient un `Expanded` + `ListView` et lève une exception sans hauteur finie. |
 | `heroSpaceFactor` | respiration minimale en haut (0.12 accueil et connexion, 0.0 inscription). |
+| `emblem` | emblème affiché dans la zone haute, au-dessus du titre (`AuthStoreEmblem`) : 156 accueil, 104 connexion, 84 inscription. |
 
-## 2. Fond (`AuthHeroBackdrop`) — sans image
+## 2. Emblème 3D (`AuthStoreEmblem`)
+
+Le seul visuel des écrans d'entrée est un **store icon 3D** détouré :
+
+| Élément | Détail |
+|---|---|
+| Asset embarqué | `assets/images/store_icon_3d.png` — 1 024 × 1 024, **fond transparent**, 484 Ko |
+| Livrable 4K | `assets/images/store_icon_3d_4k.png` — **4 096 × 4 096**, transparent, 3,4 Mo (hors bundle : remplacer l'asset embarqué par ce fichier suffit) |
+| Rendu | icône posée sur un halo violet radial (`primary` 15 % clair / 24 % sombre), taille passée par `size` |
+| Mémoire | `cacheWidth = size × devicePixelRatio` : même en 4K, le bitmap décodé reste minuscule |
+
+Le fond reste un dégradé : aucune image plein cadre n'est chargée.
+
+## 3. Fond (`AuthHeroBackdrop`) — sans image
 
 Plus aucune photo ni illustration : le décor est **uniquement** un dégradé de
 marque rehaussé de deux halos radiaux très diffus. Rien n'est chargé depuis les
@@ -56,7 +71,7 @@ assets (aucun bitmap en mémoire, aucun `pubspec` à modifier).
 | Halo violet (haut, centre `(0, -0.55)`, rayon 1.1) | violet 14 % | violet 22 % |
 | Halo rose (bas-gauche, centre `(-0.9, 0.9)`, rayon 0.9) | rose 10 % | rose 14 % |
 
-## 3. Surfaces en verre (UI transparente)
+## 4. Surfaces en verre (UI transparente)
 
 Aucune surface n'est opaque : le dégradé de fond reste visible derrière l'UI.
 
@@ -73,7 +88,7 @@ Aucune surface n'est opaque : le dégradé de fond reste visible derrière l'UI.
 > `AppTextField` gagne un paramètre optionnel `fillColor` (défaut `c.fill`) :
 > aucun écran existant n'est modifié.
 
-## 4. Couleurs (aucune couleur nouvelle)
+## 5. Couleurs (aucune couleur nouvelle)
 
 | Élément | Clair | Sombre |
 |---|---|---|
@@ -95,11 +110,12 @@ Aucune surface n'est opaque : le dégradé de fond reste visible derrière l'UI.
 Aucun asset d'image n'est nécessaire : les écrans n'embarquent que des
 dégradés (coût mémoire nul, rendu identique sur tous les écrans).
 
-## 5. Composants exposés
+## 6. Composants exposés
 
 | Widget | Usage |
 |---|---|
-| `AuthHeroShell` | coque complète (fond, barre haute, titres, CTA, légale) |
+| `AuthHeroShell` | coque complète (fond, emblème, barre haute, titres, CTA, légale) |
+| `AuthStoreEmblem` | emblème 3D « store icon » (icône détourée + halo violet) |
 | `AuthHeroBackdrop` | fond seul (illustration + voiles) |
 | `AuthHeroTopBar` | barre haute (leading / trailing) |
 | `AuthHeroBrandMark` | pastille logo `boutika.png` + « BouTiKa » + sous-titre |
@@ -109,7 +125,7 @@ dégradés (coût mémoire nul, rendu identique sur tous les écrans).
 | `AuthGlassPanel` | panneau de verre dépoli (formulaires) |
 | `AuthLegalText` | mention légale avec fragments en gras |
 
-## 6. Comportements conservés
+## 7. Comportements conservés
 
 - Connexion : `LoginController`, `Navigator.pushReplacement` vers
   `WelcomeScreen(stores, userType)`, message « Identifiants incorrects ».
@@ -119,7 +135,7 @@ dégradés (coût mémoire nul, rendu identique sur tous les écrans).
 - Un CTA « Créer un compte » a été ajouté sous le bouton de connexion
   (même parcours que depuis l'accueil) : c'est le second bouton de la maquette.
 
-## 7. Fichiers retirés
+## 8. Fichiers retirés
 
 `welcome_hero.dart`, `login_header.dart`, `signup_header.dart` : leur contenu
 est repris par `AuthHeroShell` (titres, marque, pastilles). Le bandeau
