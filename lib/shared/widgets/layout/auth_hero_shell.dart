@@ -1,68 +1,34 @@
 import 'package:flutter/material.dart';
 
+import 'package:mobile_store_app/core/constants/app_spacing.dart';
 import 'package:mobile_store_app/core/services/sound_service.dart';
-import 'package:mobile_store_app/core/theme/app_theme.dart';
+import 'package:mobile_store_app/core/theme/app_colors.dart';
+import 'package:mobile_store_app/core/theme/app_text_styles.dart';
+import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
+import 'package:mobile_store_app/core/widgets/cards/app_card.dart';
+import 'package:mobile_store_app/core/widgets/common/primitives.dart';
 
 /// ============================================================================
-/// ÉCRANS D'ENTRÉE — socle « sombre professionnel ».
+/// ÉCRANS D'ENTRÉE — socle aligné sur le design system « Lavande ».
 ///
-/// Les trois écrans d'entrée (accueil, connexion, inscription) partagent une
-/// identité **graphite** volontairement neutre, indépendante du thème
-/// clair/sombre de l'application :
+/// ⚠️ Règle de base : **aucun token local, aucune palette parallèle**. Les trois
+/// écrans d'entrée sont bâtis avec EXACTEMENT les mêmes primitives que
+/// `store_detail_screen.dart` (page de la boutique) :
 ///
-///   • Fond        graphite `#0F1115` → `#16181D` (aucun dégradé pastel)
-///   • Surfaces    `#15181E` + bordure 1 px `#262B33`
-///   • Textes      `#F4F6F9` / `#9AA1AC` / `#6B7280`
-///   • Accent      **un seul** bleu `#3B82F6` (focus, CTA, progression)
-///   • Rayons      boutons 12 · panneaux 16 · pastilles 10 (aucune pilule)
+///   • fond          → dégradé `AppBackground` (branché dans `MaterialApp`)
+///   • surfaces      → `AppCard` (blanc / `darkCard`), rayon 16, ombre douce
+///   • CTA           → `AppButton.primary` (pilule encre) / `.secondary`
+///   • champs        → `AppTextField` (fill `c.fill`, Barre de focus `c.primary`)
+///   • typographie   → `AppTextStyles` (h1, subtitle, caption, chip, brand)
+///   • couleurs      → `DashColors(context)` (clair ET sombre)
+///   • rayons/espaces→ `AppRadius`, `Spacing`, `AppSizes`
 ///
-/// Le seul visuel est l'emblème 3D « store icon »
-/// (`assets/images/store_icon_3d.png`, PNG détouré), posé à nu sur le fond.
+/// Conséquence directe : les écrans d'entrée suivent la bascule clair / sombre
+/// de l'application (`appDarkMode`) comme toutes les autres pages.
 ///
-/// ⚠️ Ces tokens sont **hors `DashColors`** : c'est un choix assumé — l'écran
-/// d'entrée est toujours en graphite, même quand l'app est en thème clair. Le
-/// sous-arbre reste en `ThemeMode.dark` (`buildAppTheme(true)`) pour que les
-/// composants Material (champs, `Stepper`, snackbars) restent lisibles.
+/// Le seul visuel propre aux écrans d'entrée reste l'emblème 3D
+/// (`assets/images/store_icon_3d.png`), posé sur une pastille `c.card`.
 /// ============================================================================
-class AuthPalette {
-  AuthPalette._();
-
-  // ---- Fond ----------------------------------------------------------------
-  static const Color backgroundTop = Color(0xFF0F1115);
-  static const Color backgroundBottom = Color(0xFF16181D);
-  static const Color background = backgroundTop;
-
-  // ---- Surfaces ------------------------------------------------------------
-  static const Color surface = Color(0xFF15181E);
-  static const Color field = Color(0xFF101317);
-  static const Color border = Color(0xFF262B33);
-  static const Color borderStrong = Color(0xFF333A44);
-
-  // ---- Textes --------------------------------------------------------------
-  static const Color textPrimary = Color(0xFFF4F6F9);
-  static const Color textSecondary = Color(0xFF9AA1AC);
-  static const Color textTertiary = Color(0xFF6B7280);
-
-  // ---- Accent unique -------------------------------------------------------
-  static const Color accent = Color(0xFF3B82F6);
-  static const Color accentStrong = Color(0xFF2563EB);
-  static const Color accentSoft = Color(0x1F3B82F6);
-  static const Color onAccent = Color(0xFFFFFFFF);
-
-  // ---- Sémantique ----------------------------------------------------------
-  static const Color danger = Color(0xFFEF4444);
-  static const Color success = Color(0xFF22C55E);
-
-  // ---- Géométrie -----------------------------------------------------------
-  static const double radiusButton = 12;
-  static const double radiusPanel = 16;
-  static const double radiusSquare = 10;
-  static const double controlHeight = 52;
-}
-
-// ---------------------------------------------------------------------------
-// COQUE
-// ---------------------------------------------------------------------------
 class AuthHeroShell extends StatelessWidget {
   /// Titre principal (« Bienvenue », « Connexion »…).
   final String title;
@@ -70,23 +36,22 @@ class AuthHeroShell extends StatelessWidget {
   /// Promesse / consigne affichée sous le titre.
   final String subtitle;
 
-  /// Bloc libre inséré sous la promesse (formulaire, bandeau).
+  /// Bloc libre inséré sous la promesse (panneau, bandeau, stepper).
   final Widget? child;
 
-  /// CTA empilés sous [child] (24 px au-dessus, 12 px entre eux).
+  /// CTA empilés sous [child] (`Spacing.smd` entre eux).
   final List<Widget> actions;
 
   /// Mention légale en bas de page ; `null` pour la masquer.
   final String? legalText;
 
-  /// Emblème affiché dans la zone haute, au-dessus du titre
-  /// (typiquement `AuthStoreEmblem`).
+  /// Emblème affiché dans la zone haute (typiquement `AuthStoreEmblem`).
   final Widget? emblem;
 
   /// Élément de gauche de la barre haute (marque ou bouton retour).
   final Widget? topLeading;
 
-  /// Élément de droite de la barre haute (action éventuelle).
+  /// Élément de droite de la barre haute (bascule de thème par défaut).
   final Widget? topTrailing;
 
   /// Hauteur réservée en haut du bloc de contenu, en fraction de l'écran.
@@ -112,24 +77,17 @@ class AuthHeroShell extends StatelessWidget {
     this.legalText,
     this.emblem,
     this.topLeading,
-    this.topTrailing,
+    this.topTrailing = const AuthHeroThemeToggle(),
     this.heroSpaceFactor = 0.16,
-    this.contentPadding = const EdgeInsets.symmetric(horizontal: 24),
+    this.contentPadding = Spacing.screenH,
     this.anchorBottom = true,
     this.expandContent = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    // Sous-arbre forcé en thème sombre : les composants Material hérités
-    // (champs, Stepper, snackbars) restent lisibles sur le graphite.
-    return Theme(
-      data: buildAppTheme(true),
-      child: Builder(builder: _buildShell),
-    );
-  }
+    final DashColors c = DashColors(context);
 
-  Widget _buildShell(BuildContext context) {
     // Bloc de titres (titre + promesse), commun aux deux mises en page.
     final Widget headings = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -138,24 +96,16 @@ class AuthHeroShell extends StatelessWidget {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 28,
-            height: 1.2,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.5,
-            color: AuthPalette.textPrimary,
-          ),
+          style: AppTextStyles.h1.copyWith(color: c.textPrimary),
         ),
         if (subtitle.isNotEmpty) ...[
-          const SizedBox(height: 10),
+          const SizedBox(height: Spacing.sm),
           Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 14,
-              height: 1.5,
-              fontWeight: FontWeight.w400,
-              color: AuthPalette.textSecondary,
+            style: AppTextStyles.subtitle.copyWith(
+              color: c.textSecondary,
+              height: 1.45,
             ),
           ),
         ],
@@ -167,145 +117,116 @@ class AuthHeroShell extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (int i = 0; i < actions.length; i++) ...[
-          if (i > 0) const SizedBox(height: 12),
+          if (i > 0) const SizedBox(height: Spacing.smd),
           actions[i],
         ],
       ],
     );
 
+    // `Scaffold` transparent : le dégradé lavande (ou le fond sombre) de
+    // `AppBackground` transparaît, exactement comme sur la page boutique.
     return Scaffold(
-      backgroundColor: AuthPalette.background,
-      body: Stack(
-        children: [
-          const Positioned.fill(child: AuthHeroBackdrop()),
-          SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final double heroSpace = constraints.maxHeight *
-                    heroSpaceFactor.clamp(0.0, 0.5).toDouble();
+      backgroundColor: Colors.transparent,
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final double heroSpace = constraints.maxHeight *
+                heroSpaceFactor.clamp(0.0, 0.5).toDouble();
 
-                // ---- Mode « contenu étendu » : pas de défilement externe,
-                // [child] reçoit une hauteur bornée (Stepper, onglets…).
-                if (expandContent) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      AuthHeroTopBar(
-                        leading: topLeading,
-                        trailing: topTrailing,
+            // ---- Mode « contenu étendu » : pas de défilement externe,
+            // [child] reçoit une hauteur bornée (Stepper).
+            if (expandContent) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AuthHeroTopBar(
+                    leading: topLeading,
+                    trailing: topTrailing,
+                  ),
+                  SizedBox(height: heroSpace),
+                  if (emblem != null) Center(child: emblem!),
+                  const SizedBox(height: Spacing.lg),
+                  Padding(padding: contentPadding, child: headings),
+                  const SizedBox(height: Spacing.lg),
+                  if (child != null)
+                    Expanded(
+                      child: Padding(
+                        padding: contentPadding,
+                        child: child,
                       ),
-                      SizedBox(height: heroSpace),
-                      if (emblem != null) Center(child: emblem!),
-                      const SizedBox(height: 16),
-                      Padding(padding: contentPadding, child: headings),
-                      const SizedBox(height: 16),
-                      if (child != null)
-                        Expanded(
-                          child: Padding(
-                            padding: contentPadding,
-                            child: child,
-                          ),
-                        )
-                      else
-                        const Spacer(),
-                      if (actions.isNotEmpty)
-                        Padding(padding: contentPadding, child: actionsBlock),
-                      if (legalText != null)
-                        Padding(
-                          padding: contentPadding,
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 16),
-                            child: AuthLegalText(text: legalText!),
-                          ),
-                        ),
-                      const SizedBox(height: 16),
-                    ],
-                  );
-                }
-
-                // ---- Mode « une page » : barre haute + emblème en haut, bloc
-                // de contenu plaqué en bas. `spaceBetween` évite tout flex en
-                // hauteur non bornée (donc tout conflit avec les champs).
-                final Widget body = Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisAlignment: anchorBottom
-                      ? MainAxisAlignment.spaceBetween
-                      : MainAxisAlignment.start,
-                  children: [
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        AuthHeroTopBar(
-                          leading: topLeading,
-                          trailing: topTrailing,
-                        ),
-                        SizedBox(height: heroSpace),
-                        if (emblem != null) Center(child: emblem!),
-                      ],
-                    ),
+                    )
+                  else
+                    const Spacer(),
+                  if (actions.isNotEmpty)
+                    Padding(padding: contentPadding, child: actionsBlock),
+                  if (legalText != null)
                     Padding(
                       padding: contentPadding,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          headings,
-                          if (child != null) ...[
-                            const SizedBox(height: 22),
-                            child!,
-                          ],
-                          if (actions.isNotEmpty) ...[
-                            const SizedBox(height: 24),
-                            actionsBlock,
-                          ],
-                          if (legalText != null) ...[
-                            const SizedBox(height: 18),
-                            AuthLegalText(text: legalText!),
-                          ],
-                          const SizedBox(height: 16),
-                        ],
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: Spacing.md),
+                        child: AuthLegalText(text: legalText!),
                       ),
                     ),
+                  const SizedBox(height: Spacing.md),
+                ],
+              );
+            }
+
+            // ---- Mode « une page » : barre haute + emblème en haut, bloc de
+            // contenu plaqué en bas (`spaceBetween`, sans flex en hauteur non
+            // bornée).
+            final Widget body = Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: anchorBottom
+                  ? MainAxisAlignment.spaceBetween
+                  : MainAxisAlignment.start,
+              children: [
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AuthHeroTopBar(
+                      leading: topLeading,
+                      trailing: topTrailing,
+                    ),
+                    SizedBox(height: heroSpace),
+                    if (emblem != null) Center(child: emblem!),
                   ],
-                );
-
-                return SingleChildScrollView(
-                  padding: EdgeInsets.zero,
-                  child: ConstrainedBox(
-                    constraints:
-                        BoxConstraints(minHeight: constraints.maxHeight),
-                    child: body,
+                ),
+                Padding(
+                  padding: contentPadding,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      headings,
+                      if (child != null) ...[
+                        const SizedBox(height: Spacing.xl),
+                        child!,
+                      ],
+                      if (actions.isNotEmpty) ...[
+                        const SizedBox(height: Spacing.xl),
+                        actionsBlock,
+                      ],
+                      if (legalText != null) ...[
+                        const SizedBox(height: Spacing.lg),
+                        AuthLegalText(text: legalText!),
+                      ],
+                      const SizedBox(height: Spacing.md),
+                    ],
                   ),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+                ),
+              ],
+            );
 
-// ---------------------------------------------------------------------------
-// FOND
-// ---------------------------------------------------------------------------
-class AuthHeroBackdrop extends StatelessWidget {
-  const AuthHeroBackdrop({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          stops: [0.0, 0.55, 1.0],
-          colors: [
-            AuthPalette.backgroundTop,
-            Color(0xFF12151A),
-            AuthPalette.backgroundBottom,
-          ],
+            return SingleChildScrollView(
+              padding: EdgeInsets.zero,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: body,
+              ),
+            );
+          },
         ),
       ),
     );
@@ -324,7 +245,12 @@ class AuthHeroTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
+      padding: const EdgeInsets.fromLTRB(
+        Spacing.lg,
+        Spacing.md,
+        Spacing.lg,
+        Spacing.sm,
+      ),
       child: Row(
         children: [
           if (leading != null) leading! else const SizedBox.shrink(),
@@ -336,7 +262,7 @@ class AuthHeroTopBar extends StatelessWidget {
   }
 }
 
-/// Signature de marque : carré blanc arrondi (logo BouTiKa) + nom + signature.
+/// Signature de marque : pastille carrée `AppCard` (logo BouTiKa) + nom.
 class AuthHeroBrandMark extends StatelessWidget {
   final String? caption;
 
@@ -344,49 +270,44 @@ class AuthHeroBrandMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final DashColors c = DashColors(context);
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 32,
-          height: 32,
-          padding: const EdgeInsets.all(3),
+          width: AppSizes.avatarSm,
+          height: AppSizes.avatarSm,
+          padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: const Color(0xFFFFFFFF),
-            borderRadius: BorderRadius.circular(AuthPalette.radiusSquare),
+            color: c.card,
+            borderRadius: BorderRadius.circular(AppRadius.sm),
+            boxShadow: c.softShadow,
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(7),
+            borderRadius: BorderRadius.circular(AppRadius.xs),
             child: Image.asset(
               'assets/images/boutika.png',
               fit: BoxFit.contain,
             ),
           ),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: Spacing.smd),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               "BouTiKa",
-              style: TextStyle(
-                fontSize: 15,
-                height: 1.2,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.2,
-                color: AuthPalette.textPrimary,
+              style: AppTextStyles.brand.copyWith(
+                color: c.textPrimary,
+                fontSize: 16,
               ),
             ),
             if (caption != null)
               Text(
                 caption!,
-                style: const TextStyle(
-                  fontSize: 11,
-                  height: 1.3,
-                  fontWeight: FontWeight.w500,
-                  color: AuthPalette.textTertiary,
-                ),
+                style: AppTextStyles.label.copyWith(color: c.textSecondary),
               ),
           ],
         ),
@@ -395,7 +316,8 @@ class AuthHeroBrandMark extends StatelessWidget {
   }
 }
 
-/// Bouton d'icône carré bordé (retour, action).
+/// Bouton d'icône de la barre haute : `AppIconButton` du design system
+/// (pastille circulaire `c.card` + ombre douce).
 class AuthHeroIconButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback? onPressed;
@@ -410,26 +332,11 @@ class AuthHeroIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget button = Material(
-      color: AuthPalette.surface,
-      borderRadius: BorderRadius.circular(AuthPalette.radiusSquare),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(AuthPalette.radiusSquare),
-        onTap: SoundService.press(onPressed),
-        child: Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AuthPalette.radiusSquare),
-            border: Border.all(color: AuthPalette.border, width: 1),
-          ),
-          child: Icon(icon, size: 18, color: AuthPalette.textPrimary),
-        ),
-      ),
+    return AppIconButton(
+      icon: icon,
+      onTap: onPressed,
+      tooltip: tooltip,
     );
-
-    if (tooltip == null) return button;
-    return Tooltip(message: tooltip!, child: button);
   }
 }
 
@@ -447,11 +354,34 @@ class AuthHeroBackButton extends StatelessWidget {
   }
 }
 
+/// Bascule clair / sombre — même mécanisme (`appDarkMode`) et même style
+/// d'icône que la bascule de la page boutique.
+class AuthHeroThemeToggle extends StatelessWidget {
+  const AuthHeroThemeToggle({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: appDarkMode,
+      builder: (context, isDark, _) {
+        return AuthHeroIconButton(
+          icon: isDark ? Icons.light_mode_rounded : Icons.dark_mode_outlined,
+          tooltip: isDark ? "Thème clair" : "Thème sombre",
+          onPressed: () {
+            SoundService.playPress();
+            appDarkMode.value = !appDarkMode.value;
+          },
+        );
+      },
+    );
+  }
+}
+
 // ---------------------------------------------------------------------------
 // CTA
 // ---------------------------------------------------------------------------
 
-/// CTA principal : aplat accent (bleu), texte blanc, rayon 12.
+/// CTA principal : `AppButton.primary` (pilule encre du design system).
 class AuthPrimaryButton extends StatelessWidget {
   final String label;
   final IconData? icon;
@@ -468,18 +398,17 @@ class AuthPrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _AuthButton(
+    return AppButton.primary(
       label: label,
       icon: icon,
       isLoading: isLoading,
       onPressed: onPressed,
-      background: AuthPalette.accent,
-      foreground: AuthPalette.onAccent,
+      height: AppSizes.primaryButtonHeight,
     );
   }
 }
 
-/// CTA secondaire : fond surface, bordure 1 px, texte clair.
+/// CTA secondaire : `AppButton.secondary` (bordure fine, fond transparent).
 class AuthSecondaryButton extends StatelessWidget {
   final String label;
   final IconData? icon;
@@ -496,116 +425,12 @@ class AuthSecondaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _AuthButton(
+    return AppButton.secondary(
       label: label,
       icon: icon,
       isLoading: isLoading,
       onPressed: onPressed,
-      background: AuthPalette.surface,
-      foreground: AuthPalette.textPrimary,
-      border: AuthPalette.borderStrong,
-    );
-  }
-}
-
-/// Cœur visuel des CTA (hauteur 52, rayon 12, états pressé / désactivé).
-class _AuthButton extends StatefulWidget {
-  final String label;
-  final IconData? icon;
-  final VoidCallback? onPressed;
-  final bool isLoading;
-  final Color background;
-  final Color foreground;
-  final Color? border;
-
-  const _AuthButton({
-    required this.label,
-    required this.onPressed,
-    required this.background,
-    required this.foreground,
-    this.icon,
-    this.isLoading = false,
-    this.border,
-  });
-
-  @override
-  State<_AuthButton> createState() => _AuthButtonState();
-}
-
-class _AuthButtonState extends State<_AuthButton> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final bool enabled = widget.onPressed != null && !widget.isLoading;
-
-    return Opacity(
-      opacity: enabled ? 1 : 0.55,
-      child: AnimatedScale(
-        scale: _pressed && enabled ? 0.985 : 1.0,
-        duration: const Duration(milliseconds: 120),
-        child: Material(
-          color: widget.background,
-          borderRadius: BorderRadius.circular(AuthPalette.radiusButton),
-          child: InkWell(
-            enableFeedback: false,
-            borderRadius: BorderRadius.circular(AuthPalette.radiusButton),
-            onHighlightChanged: (value) =>
-                setState(() => _pressed = value && enabled),
-            onTap: enabled
-                ? () {
-                    SoundService.playPress();
-                    widget.onPressed!();
-                  }
-                : null,
-            child: Container(
-              height: AuthPalette.controlHeight,
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AuthPalette.radiusButton),
-                border: widget.border == null
-                    ? null
-                    : Border.all(color: widget.border!, width: 1),
-              ),
-              child: widget.isLoading
-                  ? SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(widget.foreground),
-                      ),
-                    )
-                  : Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (widget.icon != null) ...[
-                          Icon(widget.icon, size: 18, color: widget.foreground),
-                          const SizedBox(width: 8),
-                        ],
-                        Flexible(
-                          child: Text(
-                            widget.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 15,
-                              height: 1.2,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0.1,
-                              color: widget.foreground,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-            ),
-          ),
-        ),
-      ),
+      height: AppSizes.primaryButtonHeight,
     );
   }
 }
@@ -638,17 +463,15 @@ class AuthLegalText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const TextStyle base = TextStyle(
-      fontSize: 11.5,
-      height: 1.55,
-      fontWeight: FontWeight.w400,
-      color: AuthPalette.textTertiary,
+    final DashColors c = DashColors(context);
+
+    final TextStyle base = AppTextStyles.caption.copyWith(
+      color: c.textTertiary,
+      height: 1.5,
     );
-    const TextStyle emphasized = TextStyle(
-      fontSize: 11.5,
-      height: 1.55,
+    final TextStyle emphasized = base.copyWith(
+      color: c.textSecondary,
       fontWeight: FontWeight.w600,
-      color: AuthPalette.textSecondary,
     );
 
     final List<InlineSpan> spans = <InlineSpan>[];
@@ -690,10 +513,11 @@ class AuthLegalText extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// PANNEAU / CHAMPS
+// PANNEAU
 // ---------------------------------------------------------------------------
 
-/// Panneau des formulaires : surface graphite + bordure 1 px (aucun flou).
+/// Panneau des formulaires : `AppCard` du design system (rayon 16, ombre
+/// douce, fond `c.card`), identique aux cartes de la page boutique.
 class AuthPanel extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -701,77 +525,33 @@ class AuthPanel extends StatelessWidget {
   const AuthPanel({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(20),
+    this.padding = const EdgeInsets.all(Spacing.lg),
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final DashColors c = DashColors(context);
+
+    return AppCard(
       padding: padding,
-      decoration: BoxDecoration(
-        color: AuthPalette.surface,
-        borderRadius: BorderRadius.circular(AuthPalette.radiusPanel),
-        border: Border.all(color: AuthPalette.border, width: 1),
-      ),
+      radius: AppRadius.lg,
+      color: c.card,
+      borderColor: Colors.transparent,
+      shadow: c.softShadow,
       child: child,
     );
   }
-}
-
-/// Style commun des champs de saisie des écrans d'entrée.
-InputDecoration authInputDecoration({
-  required String label,
-  IconData? icon,
-  Widget? suffix,
-}) {
-  return InputDecoration(
-    labelText: label,
-    labelStyle: const TextStyle(
-      fontSize: 13.5,
-      fontWeight: FontWeight.w500,
-      color: AuthPalette.textSecondary,
-    ),
-    prefixIcon: icon == null
-        ? null
-        : Padding(
-            padding: const EdgeInsets.all(13),
-            child: Icon(icon, size: 18, color: AuthPalette.textTertiary),
-          ),
-    suffixIcon: suffix,
-    filled: true,
-    fillColor: AuthPalette.field,
-    contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AuthPalette.radiusButton),
-      borderSide: const BorderSide(color: AuthPalette.border),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AuthPalette.radiusButton),
-      borderSide: const BorderSide(color: AuthPalette.border),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AuthPalette.radiusButton),
-      borderSide: const BorderSide(color: AuthPalette.accent, width: 1.4),
-    ),
-    errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AuthPalette.radiusButton),
-      borderSide: const BorderSide(color: AuthPalette.danger, width: 1.2),
-    ),
-    focusedErrorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AuthPalette.radiusButton),
-      borderSide: const BorderSide(color: AuthPalette.danger, width: 1.4),
-    ),
-  );
 }
 
 // ---------------------------------------------------------------------------
 // EMBLÈME 3D « STORE ICON »
 // ---------------------------------------------------------------------------
 
-/// Emblème 3D « boutique » : icône détourée posée à nu sur le graphite
-/// (aucun halo, aucune image de fond plein cadre).
+/// Emblème 3D « boutique » : icône détourée posée sur une pastille `c.card`
+/// (même traitement qu'un avatar de carte : surface + ombre douce, sans halo
+/// coloré).
 class AuthStoreEmblem extends StatelessWidget {
-  /// Côté de l'icône en pixels logiques.
+  /// Diamètre de la pastille en pixels logiques.
   final double size;
 
   /// Asset de l'icône (1 024 × 1 024, fond transparent).
@@ -781,14 +561,30 @@ class AuthStoreEmblem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      asset,
+    final DashColors c = DashColors(context);
+    final double inset = size * 0.16;
+
+    return Container(
       width: size,
       height: size,
-      fit: BoxFit.contain,
-      filterQuality: FilterQuality.high,
-      // Version 4K interchangeable : on décode à la taille affichée.
-      cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: c.card,
+        shape: BoxShape.circle,
+        boxShadow: c.softShadow,
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(inset),
+        child: Image.asset(
+          asset,
+          fit: BoxFit.contain,
+          filterQuality: FilterQuality.high,
+          // Version 4K interchangeable : on décode à la taille affichée.
+          cacheWidth:
+              ((size - inset * 2) * MediaQuery.devicePixelRatioOf(context))
+                  .round(),
+        ),
+      ),
     );
   }
 }
@@ -797,7 +593,7 @@ class AuthStoreEmblem extends StatelessWidget {
 // BARRE DE PROGRESSION
 // ---------------------------------------------------------------------------
 
-/// Progression d'un parcours : segments fins accent / bordure.
+/// Progression d'un parcours : segments arrondis `c.fill` / `c.primary`.
 class AuthProgressBar extends StatelessWidget {
   final int currentStep;
   final int stepCount;
@@ -810,17 +606,17 @@ class AuthProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final DashColors c = DashColors(context);
+
     return Row(
       children: List.generate(stepCount, (index) {
         return Expanded(
           child: Container(
-            height: 3,
-            margin: const EdgeInsets.symmetric(horizontal: 3),
+            height: 6,
+            margin: const EdgeInsets.symmetric(horizontal: 2),
             decoration: BoxDecoration(
-              color: index <= currentStep
-                  ? AuthPalette.accent
-                  : AuthPalette.border,
-              borderRadius: BorderRadius.circular(2),
+              color: index <= currentStep ? c.primary : c.fill,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
           ),
         );
@@ -830,58 +626,35 @@ class AuthProgressBar extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// PETITE PASTILLE D'INFORMATION
+// BANDEAU D'INFORMATIONS
 // ---------------------------------------------------------------------------
 
-/// Bandeau d'informations clés : bordure fine, items séparés par un point.
+/// Bandeau d'informations clés : `SoftChip` du design system (même composant
+/// que les pastilles d'état de la page boutique).
 class AuthInfoBar extends StatelessWidget {
   final List<String> items;
+  final List<IconData>? icons;
 
-  const AuthInfoBar({super.key, required this.items});
+  const AuthInfoBar({super.key, required this.items, this.icons});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: AuthPalette.surface,
-        borderRadius: BorderRadius.circular(AuthPalette.radiusButton),
-        border: Border.all(color: AuthPalette.border, width: 1),
-      ),
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 10,
-        runSpacing: 6,
-        children: [
-          for (int i = 0; i < items.length; i++) ...[
-            if (i > 0)
-              const Text(
-                "·",
-                style: TextStyle(
-                  fontSize: 12,
-                  height: 1.3,
-                  color: AuthPalette.borderStrong,
-                ),
-              ),
-            Text(
-              items[i],
-              style: const TextStyle(
-                fontSize: 11.5,
-                height: 1.3,
-                fontWeight: FontWeight.w500,
-                color: AuthPalette.textSecondary,
-              ),
-            ),
-          ],
-        ],
-      ),
+    final DashColors c = DashColors(context);
+
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: Spacing.sm,
+      runSpacing: Spacing.sm,
+      children: [
+        for (int i = 0; i < items.length; i++)
+          SoftChip(
+            label: items[i],
+            icon: icons != null && i < icons!.length ? icons![i] : null,
+            color: c.primary,
+            softColor: c.primarySoft,
+          ),
+      ],
     );
   }
 }
-
-/// Espacement standard entre deux champs d'un même panneau.
-const double kAuthFieldGap = 14;
-
-/// Padding horizontal standard d'un écran d'entrée.
-const EdgeInsets kAuthScreenPadding = EdgeInsets.symmetric(horizontal: 20);

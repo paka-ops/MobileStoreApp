@@ -1,3 +1,27 @@
+# 🎨 Passe 6 — Écrans d'entrée réellement alignés sur la page boutique
+
+- **Plus aucune palette parallèle** : `AuthPalette`, `authInputDecoration`,
+  `AuthHeroBackdrop`, `kAuthFieldGap` et `kAuthScreenPadding` sont supprimés.
+  Les trois écrans d'entrée utilisent les primitives de `store_detail_screen.dart`.
+- **Fond** : `AppBackground` (dégradé lavande `#E8E4F3 → #F5F5F7 → #FAFAFA`,
+  sombre `#1B1826 → #121214`) via `Scaffold` transparent.
+- **Cartes** : `AppCard` (rayon 16, `c.softShadow`, bordure transparente) pour
+  le panneau de connexion et le `Stepper` d'inscription.
+- **CTA** : `AppButton.primary` (pilule encre `c.buttonPrimary`) et
+  `AppButton.secondary` (bordure `c.border` 1.4 px) — fin des boutons bleus.
+- **Champs** : `AppTextField` du socle (fond `c.fill`, rayon 16, focus violet).
+- **Typographie** : `AppTextStyles.h1 / subtitle / caption / chip / brand`.
+- **Couleurs** : `DashColors(context)` → **la bascule clair / sombre est de
+  nouveau proposée** sur les trois écrans (`AuthHeroThemeToggle` sur
+  `appDarkMode`) et fonctionne comme sur la page boutique.
+- **Emblème 3D** conservé, désormais posé sur une pastille `c.card` (aucun halo).
+- **Infos clés** : `SoftChip` (pastille `c.primarySoft` + bordure `c.primary`
+  18 %) au lieu des chips maison.
+- **Barre haute** : `AppIconButton` circulaire du design system.
+- Détail : `AUTH_HERO_UI.md`.
+
+---
+
 # 🖤 Passe 5 — Écrans d'entrée « sombre professionnel »
 
 - **Nouvelle palette dédiée** `AuthPalette` (hors `DashColors`) : fond graphite

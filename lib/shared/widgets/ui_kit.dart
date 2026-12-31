@@ -24,22 +24,18 @@ export 'layout/app_brand_header.dart' show AppBrandHeader;
 export 'layout/auth_hero_shell.dart'
     show
         AuthHeroBackButton,
-        AuthHeroBackdrop,
         AuthHeroBrandMark,
         AuthHeroIconButton,
         AuthHeroShell,
+        AuthHeroThemeToggle,
         AuthHeroTopBar,
         AuthInfoBar,
         AuthLegalText,
-        AuthPalette,
         AuthPanel,
         AuthPrimaryButton,
         AuthProgressBar,
         AuthSecondaryButton,
-        AuthStoreEmblem,
-        authInputDecoration,
-        kAuthFieldGap,
-        kAuthScreenPadding;
+        AuthStoreEmblem;
 export 'lists/service_list_tile.dart' show ServiceListTile;
 export 'loading/boutika_loader.dart' show BouTikaLoader;
 export 'navigation/custom_tab_bar.dart' show CustomTabBar, CustomTabItem;

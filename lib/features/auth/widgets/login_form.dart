@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'package:mobile_store_app/core/constants/app_spacing.dart';
 import 'package:mobile_store_app/core/services/sound_service.dart';
+import 'package:mobile_store_app/core/theme/app_colors.dart';
+import 'package:mobile_store_app/core/widgets/inputs/app_text_field.dart';
 import 'package:mobile_store_app/features/auth/controllers/login_controller.dart';
 import 'package:mobile_store_app/features/auth/signup_screen.dart';
 import 'package:mobile_store_app/features/stores/stores_screen.dart';
@@ -10,13 +13,12 @@ import 'package:mobile_store_app/utils/message.dart';
 /// ============================================================================
 /// LOGIN FORM — formulaire de connexion (identifiant + mot de passe).
 ///
-/// Composition (posée dans le `AuthPanel` de `LoginScreen`) :
-///   champ « Nom d'utilisateur » · 14 px · champ « Mot de passe » (œil)
-///   · 24 px · CTA accent « Se connecter »
-///   · 12 px · CTA secondaire bordé « Créer un compte »
-///
-/// Style des champs : `authInputDecoration` (surface graphite, bordure 1 px,
-/// focus bleu accent) — identique aux champs du parcours d'inscription.
+/// Posé dans le `AuthPanel` de `LoginScreen`, il n'utilise que les primitives
+/// du design system :
+///   `AppTextField` (champ « Nom d'utilisateur »)
+///   · `Spacing.smd` · `AppTextField` (mot de passe, œil, focus violet)
+///   · `Spacing.xl` · `AuthPrimaryButton` (= `AppButton.primary`)
+///   · `Spacing.smd` · `AuthSecondaryButton` (= `AppButton.secondary`)
 ///
 /// Comportements conservés :
 ///   • champs et bouton désactivés pendant l'appel (`isLoading`)
@@ -67,6 +69,8 @@ class _LoginFormState extends State<LoginForm> {
 
   @override
   Widget build(BuildContext context) {
+    final DashColors c = DashColors(context);
+
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {
@@ -74,53 +78,39 @@ class _LoginFormState extends State<LoginForm> {
           key: _controller.formKey,
           child: Column(
             children: [
-              TextFormField(
+              AppTextField(
                 controller: _controller.usernameController,
+                label: "Nom d'utilisateur",
+                icon: Icons.person_outline_rounded,
                 enabled: !_controller.isLoading,
                 textInputAction: TextInputAction.next,
-                style: const TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w500,
-                  color: AuthPalette.textPrimary,
-                ),
-                decoration: authInputDecoration(
-                  label: "Nom d'utilisateur",
-                  icon: Icons.person_outline_rounded,
-                ),
               ),
-              const SizedBox(height: kAuthFieldGap),
-              TextFormField(
+              const SizedBox(height: Spacing.smd),
+              AppTextField(
                 controller: _controller.passwordController,
+                label: "Mot de passe",
+                icon: Icons.lock_outline_rounded,
+                obscure: _controller.isObscured,
                 enabled: !_controller.isLoading,
-                obscureText: _controller.isObscured,
-                style: const TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w500,
-                  color: AuthPalette.textPrimary,
-                ),
-                decoration: authInputDecoration(
-                  label: "Mot de passe",
-                  icon: Icons.lock_outline_rounded,
-                  suffix: IconButton(
-                    enableFeedback: false,
-                    icon: Icon(
-                      _controller.isObscured
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      color: AuthPalette.textTertiary,
-                      size: 19,
-                    ),
-                    onPressed: SoundService.press(_controller.toggleObscured),
+                suffix: IconButton(
+                  enableFeedback: false,
+                  icon: Icon(
+                    _controller.isObscured
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
+                    color: c.textSecondary,
+                    size: 20,
                   ),
+                  onPressed: SoundService.press(_controller.toggleObscured),
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: Spacing.xl),
               AuthPrimaryButton(
                 label: "Se connecter",
                 isLoading: _controller.isLoading,
                 onPressed: _handleLogin,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: Spacing.smd),
               AuthSecondaryButton(
                 label: "Créer un compte",
                 onPressed: () => Navigator.push(

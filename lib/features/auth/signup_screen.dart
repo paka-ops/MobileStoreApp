@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/features/auth/controllers/signup_controller.dart';
 import 'package:mobile_store_app/features/auth/widgets/signup_step_controls.dart';
 import 'package:mobile_store_app/features/auth/widgets/signup_steps.dart';
@@ -11,21 +13,22 @@ import 'package:mobile_store_app/utils/message.dart';
 /// ============================================================================
 /// EMPLOYER FORM PAGE — création de compte employeur (parcours en 3 étapes).
 ///
-/// Identité « sombre professionnelle » (cf. `AuthPalette`) :
-///   AuthHeroShell (fond graphite, emblème 3D « store icon »)
-///   → barre haute : retour
-///   → « Créer votre compte » + consigne
-///   → progression + `Stepper` horizontal (3 étapes)
+/// Composition alignée sur `store_detail_screen.dart` :
+///   AuthHeroShell (fond lavande + pastille emblème 3D)
+///   → barre haute : retour + bascule clair / sombre
+///   → « Créer votre compte » (h1) + consigne (subtitle)
+///   → barre de progression (`c.primary` / `c.fill`)
+///   → `AuthPanel` = `AppCard` contenant le `Stepper` horizontal
+///   → CTA `AppButton` (contrôles personnalisés `SignupStepControls`)
 ///
-/// Le `Theme` local aligne la couleur primaire du `Stepper` sur l'accent bleu et
-/// rend son bandeau transparent (le graphite reste visible).
+/// Le `Stepper` est un `Material` : son `canvasColor` est rendu transparent pour
+/// laisser apparaître la carte, comme la page boutique le fait pour ses onglets.
 ///
 /// Comportements conservés :
 ///   • « Suivant » valide l'étape, avance, ou envoie l'inscription
 ///   • étape incomplète → « Veuillez remplir tous les champs de cette étape »
 ///   • « Retour » revient d'une étape
 ///   • succès → « Compte creer avec success » puis retour à « /login » après 3 s
-///   • état de chargement relâché après 7 s par le contrôleur (héritage)
 /// ============================================================================
 class EmployerFormPage extends StatefulWidget {
   const EmployerFormPage({super.key});
@@ -45,84 +48,82 @@ class _EmployerFormPageState extends State<EmployerFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final DashColors c = DashColors(context);
+
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {
         return AuthHeroShell(
-          emblem: const AuthStoreEmblem(size: 76),
+          emblem: const AuthStoreEmblem(size: 84),
           topLeading: const AuthHeroBackButton(),
           // Le `Stepper` horizontal contient un `Expanded` + `ListView` : il
           // exige une hauteur bornée. Le contenu occupe donc toute la hauteur
           // restante et gère son propre défilement (aucun scroll externe).
           expandContent: true,
           heroSpaceFactor: 0.0,
-          contentPadding: kAuthScreenPadding,
           title: "Créer votre compte",
           subtitle: "Complétez les étapes pour commencer.",
-          // `Builder` : on lit le thème **sombre du shell** (et non celui de
-          // l'application) pour aligner la couleur primaire du `Stepper` sur
-          // l'accent de la palette.
-          child: Builder(
-            builder: (context) {
-              final ThemeData shellTheme = Theme.of(context);
-
-              return Form(
-                key: _controller.formKey,
-                child: Column(
-                  children: [
-                    AuthProgressBar(currentStep: _controller.currentStep),
-                    const SizedBox(height: 8),
-
-                    // Stepper avec contrôles personnalisés
-                    Expanded(
-                      child: Theme(
-                        data: shellTheme.copyWith(
-                          colorScheme: shellTheme.colorScheme.copyWith(
-                            primary: AuthPalette.accent,
-                          ),
-                          // Le bandeau du Stepper est un `Material`
-                          // (canvasColor) : transparent, il laisse voir le
-                          // fond graphite.
-                          canvasColor: Colors.transparent,
-                        ),
-                        child: Stepper(
-                          type: StepperType.horizontal,
-                          elevation: 0,
+          child: Form(
+            key: _controller.formKey,
+            child: Column(
+              children: [
+                AuthProgressBar(currentStep: _controller.currentStep),
+                const SizedBox(height: Spacing.md),
+                Expanded(
+                  child: AuthPanel(
+                    padding: const EdgeInsets.fromLTRB(
+                      Spacing.sm,
+                      Spacing.sm,
+                      Spacing.sm,
+                      Spacing.md,
+                    ),
+                    child: Theme(
+                      // Carte blanche (ou sombre) : le bandeau du Stepper est un
+                      // `Material`, on le rend transparent.
+                      data: Theme.of(context).copyWith(
+                        canvasColor: Colors.transparent,
+                      ),
+                      child: Stepper(
+                        type: StepperType.horizontal,
+                        elevation: 0,
+                        currentStep: _controller.currentStep,
+                        onStepContinue: _handleNext,
+                        onStepCancel: _controller.back,
+                        controlsBuilder: (context, details) =>
+                            SignupStepControls(
                           currentStep: _controller.currentStep,
-                          onStepContinue: _handleNext,
-                          onStepCancel: _controller.back,
-                          controlsBuilder: (context, details) =>
-                              SignupStepControls(
-                            currentStep: _controller.currentStep,
-                            isLoading: _controller.isLoading,
-                            onContinue: details.onStepContinue,
-                            onCancel: details.onStepCancel,
-                          ),
-                          steps: buildSignupSteps(controller: _controller),
+                          isLoading: _controller.isLoading,
+                          onContinue: details.onStepContinue,
+                          onCancel: details.onStepCancel,
+                        ),
+                        steps: buildSignupSteps(
+                          controller: _controller,
+                          colors: c,
                         ),
                       ),
                     ),
-                  ],
+                  ),
                 ),
-              );
-            },
+              ],
+            ),
           ),
         );
       },
     );
   }
 
-  /// Valide l'étape courante puis avance, envoie ou signale l'incomplet.
+  /// Valide l'étape courante puis avance, envoie ou signale l'incomplète.
   void _handleNext() {
     final SignupStepAction action = _controller.next();
 
     switch (action) {
       case SignupStepAction.blocked:
+        final DashColors c = DashColors(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content:
-                Text("Veuillez remplir tous les champs de cette étape"),
-            backgroundColor: AuthPalette.danger,
+                const Text("Veuillez remplir tous les champs de cette étape"),
+            backgroundColor: c.danger,
           ),
         );
         break;

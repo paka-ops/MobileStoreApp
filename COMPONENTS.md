@@ -144,20 +144,19 @@ Convention actions : `Row` avec `Expanded` + `SizedBox(width: 10)`.
 
 ## Écrans d'entrée — `shared/widgets/layout/auth_hero_shell.dart`
 
-Socle des trois écrans d'entrée, en identité **sombre professionnelle**
-(cf. `AUTH_HERO_UI.md`) : fond graphite, emblème 3D « store icon », un seul
-accent bleu, rayons 12/16, aucun verre ni halo.
+Coque des trois écrans d'entrée. **Aucun style propre** : elle compose les
+primitives du design system (`AppBackground`, `AppCard`, `AppButton`,
+`AppTextField`, `AppTextStyles`, `DashColors`, `Spacing`, `AppRadius`) comme le
+fait `store_detail_screen.dart`. Détail : `AUTH_HERO_UI.md`.
 
 | Widget | Usage |
 |---|---|
 | `AuthHeroShell(title, subtitle, child?, actions, legalText?, emblem?)` | coque complète de l'écran |
-| `AuthHeroBackdrop` | fond graphite |
-| `AuthHeroBrandMark(caption?)` | carré logo + « BouTiKa » |
-| `AuthHeroBackButton` / `AuthHeroIconButton` | pastilles carrées bordées |
-| `AuthPrimaryButton` / `AuthSecondaryButton` | CTA accent / CTA bordé |
-| `AuthPanel(child)` | panneau graphite des formulaires |
-| `authInputDecoration(label, icon?, suffix?)` | style unique des champs |
+| `AuthHeroBrandMark(caption?)` | pastille logo + « BouTiKa » |
+| `AuthHeroBackButton` / `AuthHeroIconButton` | `AppIconButton` (retour) |
+| `AuthHeroThemeToggle` | bascule `appDarkMode` |
+| `AuthPrimaryButton` / `AuthSecondaryButton` | `AppButton.primary` / `.secondary` |
+| `AuthPanel(child)` | `AppCard` du design system |
 | `AuthLegalText(text)` | mention légale |
-| `AuthStoreEmblem(size)` | emblème 3D détouré |
-| `AuthProgressBar` / `AuthInfoBar` | progression / bandeau d'informations |
-| `AuthPalette` | tokens de la palette graphite (hors `DashColors`) |
+| `AuthStoreEmblem(size)` | emblème 3D sur pastille |
+| `AuthProgressBar` / `AuthInfoBar` | progression / pastilles d'informations |
