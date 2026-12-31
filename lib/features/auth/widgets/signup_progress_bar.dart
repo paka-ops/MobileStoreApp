@@ -7,7 +7,8 @@ import 'package:mobile_store_app/core/theme/app_colors.dart';
 ///
 /// Trois segments de 4 px de haut, rayon 2, marge horizontale 4, dont la
 /// couleur passe du violet (étapes atteintes) à la bordure (étapes à venir).
-/// Padding extérieur 40 × 20 : valeurs identiques à l'origine.
+/// Marge intérieure 0 × 16 : la coque `AuthHeroShell` applique déjà sa marge
+/// horizontale (20), les segments restent donc alignés sur les champs.
 /// ============================================================================
 class SignupProgressBar extends StatelessWidget {
   /// Étape courante (0 → 2).
@@ -27,7 +28,7 @@ class SignupProgressBar extends StatelessWidget {
     final DashColors colors = DashColors(context);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
+      padding: const EdgeInsets.symmetric(vertical: 16),
       child: Row(
         children: List.generate(stepCount, (index) {
           return Expanded(

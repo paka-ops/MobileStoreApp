@@ -141,3 +141,20 @@ Convention actions : `Row` avec `Expanded` + `SizedBox(width: 10)`.
 - `AppSizes.buttonHeight(52) inputHeight(56) appBarHeight(64) bottomNavHeight(68) touchTarget(48)…`
 - `AppDurations.instant/fast/normal/medium/slow/page(350ms)/shimmer`
 - `AppCurves.standard/entrance/exit/emphasized/press`
+
+## Écrans d'entrée — `shared/widgets/layout/auth_hero_shell.dart`
+
+Socle commun de l'accueil, de la connexion et de l'inscription (cf.
+`AUTH_HERO_UI.md`) : illustration plein cadre voilée aux couleurs du thème,
+titre centré, CTA pilule encre, second CTA en verre, mention légale.
+
+| Widget | Usage |
+|---|---|
+| `AuthHeroShell(title, subtitle, child?, actions, legalText?)` | coque complète de l'écran |
+| `AuthHeroBackdrop` | fond seul (illustration + voiles) |
+| `AuthHeroBrandMark(caption?)` | pastille logo + « BouTiKa » |
+| `AuthHeroBackButton` / `AuthHeroThemeToggle` | pastilles verre (retour, thème) |
+| `AuthPillButton(label, icon?, onPressed, isLoading?)` | CTA principal |
+| `AuthGlassButton(label, icon?, onPressed)` | CTA secondaire en verre |
+| `AuthGlassPanel(child)` | panneau de verre dépoli (formulaires) |
+| `AuthLegalText(text)` | mention légale, fragments en gras |

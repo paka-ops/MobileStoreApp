@@ -1,3 +1,25 @@
+# 🖼️ Passe 4 — Écrans d'entrée « héro immersif » (palette boutique)
+
+- **Nouveau socle** `lib/shared/widgets/layout/auth_hero_shell.dart` :
+  `AuthHeroShell`, `AuthHeroBackdrop`, `AuthHeroBrandMark`,
+  `AuthHeroIconButton` / `AuthHeroBackButton` / `AuthHeroThemeToggle`,
+  `AuthPillButton`, `AuthGlassButton`, `AuthGlassPanel`, `AuthLegalText`.
+- **Accueil, connexion et inscription** recomposés sur la maquette de référence
+  (illustration plein cadre, titre centré, CTA pilule, second CTA en verre,
+  mention légale) avec la **palette de la page boutique** (lavande / violet /
+  encre) — le vert de la maquette est remplacé par les jetons `DashColors`.
+- **Nouvelle illustration** `assets/images/auth_hero.jpg` (1080 × 1620, 171 Ko),
+  déclarée dans `pubspec.yaml`.
+- **CTA « Créer un compte »** ajouté sous le bouton de connexion (second bouton
+  de la maquette) : même parcours que depuis l'accueil.
+- **Suppressions** : `features/welcome/widgets/welcome_hero.dart`,
+  `features/auth/widgets/login_header.dart`,
+  `features/auth/widgets/signup_header.dart` (contenu repris par le socle).
+- Aucun changement de logique (contrôleurs, messages, navigation identiques).
+- Détail : `AUTH_HERO_UI.md`.
+
+---
+
 # 🎨 Passe 3 — Palette « Calm Premium » + correctifs pixel overflow
 
 ## 🏗️ Migration d'architecture (novembre 2026) — `core / shared / features`

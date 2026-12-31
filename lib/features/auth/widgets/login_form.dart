@@ -4,16 +4,18 @@ import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/widgets/inputs/app_text_field.dart';
 import 'package:mobile_store_app/features/auth/controllers/login_controller.dart';
+import 'package:mobile_store_app/features/auth/signup_screen.dart';
 import 'package:mobile_store_app/features/stores/stores_screen.dart';
+import 'package:mobile_store_app/shared/widgets/layout/auth_hero_shell.dart';
 import 'package:mobile_store_app/utils/message.dart';
-import 'package:mobile_store_app/shared/widgets/buttons/primary_button.dart';
 
 /// ============================================================================
 /// LOGIN FORM — formulaire de connexion (identifiant + mot de passe).
 ///
-/// Composition et géométrie identiques à l'écran d'origine :
+/// Composition (formulaire posé dans le panneau de verre de `LoginScreen`) :
 ///   AppTextField (identifiant) · gap 14 · AppTextField (mot de passe, œil)
-///   · gap 28 · PrimaryButton « Se connecter » (hauteur pilule 52)
+///   · gap 24 · CTA pilule encre « Se connecter »
+///   · gap 12 · CTA verre dépoli « Créer un compte »
 ///
 /// Comportements conservés :
 ///   • champs et bouton désactivés pendant l'appel (`isLoading`)
@@ -101,12 +103,23 @@ class _LoginFormState extends State<LoginForm> {
                   onPressed: SoundService.press(_controller.toggleObscured),
                 ),
               ),
-              const SizedBox(height: 28),
-              PrimaryButton(
+              const SizedBox(height: 24),
+              AuthPillButton(
                 label: "Se connecter",
                 icon: Icons.login_rounded,
                 isLoading: _controller.isLoading,
                 onPressed: _handleLogin,
+              ),
+              const SizedBox(height: 12),
+              AuthGlassButton(
+                label: "Créer un compte",
+                icon: Icons.person_add_alt_1_rounded,
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const EmployerFormPage(),
+                  ),
+                ),
               ),
             ],
           ),

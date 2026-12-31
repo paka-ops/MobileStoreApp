@@ -66,6 +66,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
+    - assets/images/auth_hero.jpg
     - assets/images/boutika.png
     - assets/sounds/payement.mp3
     - assets/sounds/press.mp3

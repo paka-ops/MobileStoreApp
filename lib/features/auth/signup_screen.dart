@@ -2,21 +2,23 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/features/auth/controllers/signup_controller.dart';
-import 'package:mobile_store_app/features/auth/widgets/signup_header.dart';
 import 'package:mobile_store_app/features/auth/widgets/signup_progress_bar.dart';
 import 'package:mobile_store_app/features/auth/widgets/signup_step_controls.dart';
 import 'package:mobile_store_app/features/auth/widgets/signup_steps.dart';
+import 'package:mobile_store_app/shared/widgets/layout/auth_hero_shell.dart';
 import 'package:mobile_store_app/utils/message.dart';
 
 /// ============================================================================
 /// EMPLOYER FORM PAGE — création de compte employeur (parcours en 3 étapes).
 ///
-/// Structure identique à l'écran d'origine :
-///   Scaffold → AppBar (retour) → SafeArea → Form
-///   → Column[badge & titres, barre de progression, Stepper horizontal]
+/// Mise en page « héro immersif » (maquette de référence) avec la palette de la
+/// page boutique :
+///   AuthHeroShell (illustration voilée lavande / violet)
+///   → barre haute : retour + bascule de thème
+///   → « Créer votre compte » + consigne
+///   → barre de progression + `Stepper` horizontal (3 étapes)
 ///
 /// Le `Theme` local ne modifie que la `primaryColor` du `colorScheme`, pour que
 /// le `Stepper` adopte le violet de la marque (identique à l'origine).
@@ -51,58 +53,51 @@ class _EmployerFormPageState extends State<EmployerFormPage> {
       builder: (context, _) {
         final DashColors colors = DashColors(context);
 
-        return Scaffold(
-          appBar: AppBar(
-            elevation: 0,
-            leading: IconButton(
-                enableFeedback: false,
+        return AuthHeroShell(
+          topLeading: const AuthHeroBackButton(),
+          topTrailing: const AuthHeroThemeToggle(),
+          // Le `Stepper` horizontal contient un `Expanded` + `ListView` : il
+          // exige une hauteur bornée. Le contenu occupe donc toute la hauteur
+          // restante et gère son propre défilement (aucun scroll externe).
+          expandContent: true,
+          heroSpaceFactor: 0.0,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+          title: "Créer votre compte",
+          subtitle: "Complétez les étapes pour commencer.",
+          child: Form(
+            key: _controller.formKey,
+            child: Column(
+              children: [
+                SignupProgressBar(currentStep: _controller.currentStep),
 
-              icon: Icon(
-                Icons.arrow_back_ios,
-                color: colors.textPrimary,
-                size: 20,
-              ),
-              onPressed: SoundService.press(() => Navigator.pop(context)),
-            ),
-          ),
-          body: SafeArea(
-            child: Form(
-              key: _controller.formKey,
-              child: Column(
-                children: [
-                  const SignupHeader(),
-                  SignupProgressBar(currentStep: _controller.currentStep),
-
-                  // Stepper avec contrôles personnalisés
-                  Expanded(
-                    child: Theme(
-                      data: Theme.of(context).copyWith(
-                        colorScheme: Theme.of(context).colorScheme.copyWith(
-                              primary: colors.primary,
-                            ),
-                      ),
-                      child: Stepper(
-                        type: StepperType.horizontal,
-                        elevation: 0,
+                // Stepper avec contrôles personnalisés
+                Expanded(
+                  child: Theme(
+                    data: Theme.of(context).copyWith(
+                      colorScheme: Theme.of(context).colorScheme.copyWith(
+                            primary: colors.primary,
+                          ),
+                    ),
+                    child: Stepper(
+                      type: StepperType.horizontal,
+                      elevation: 0,
+                      currentStep: _controller.currentStep,
+                      onStepContinue: _handleNext,
+                      onStepCancel: _controller.back,
+                      controlsBuilder: (context, details) => SignupStepControls(
                         currentStep: _controller.currentStep,
-                        onStepContinue: _handleNext,
-                        onStepCancel: _controller.back,
-                        controlsBuilder: (context, details) =>
-                            SignupStepControls(
-                          currentStep: _controller.currentStep,
-                          isLoading: _controller.isLoading,
-                          onContinue: details.onStepContinue,
-                          onCancel: details.onStepCancel,
-                        ),
-                        steps: buildSignupSteps(
-                          controller: _controller,
-                          colors: colors,
-                        ),
+                        isLoading: _controller.isLoading,
+                        onContinue: details.onStepContinue,
+                        onCancel: details.onStepCancel,
+                      ),
+                      steps: buildSignupSteps(
+                        controller: _controller,
+                        colors: colors,
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         );
