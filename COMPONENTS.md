@@ -144,17 +144,20 @@ Convention actions : `Row` avec `Expanded` + `SizedBox(width: 10)`.
 
 ## Écrans d'entrée — `shared/widgets/layout/auth_hero_shell.dart`
 
-Socle commun de l'accueil, de la connexion et de l'inscription (cf.
-`AUTH_HERO_UI.md`) : illustration plein cadre voilée aux couleurs du thème,
-titre centré, CTA pilule encre, second CTA en verre, mention légale.
+Socle des trois écrans d'entrée, en identité **sombre professionnelle**
+(cf. `AUTH_HERO_UI.md`) : fond graphite, emblème 3D « store icon », un seul
+accent bleu, rayons 12/16, aucun verre ni halo.
 
 | Widget | Usage |
 |---|---|
-| `AuthHeroShell(title, subtitle, child?, actions, legalText?)` | coque complète de l'écran |
-| `AuthHeroBackdrop` | fond seul (illustration + voiles) |
-| `AuthHeroBrandMark(caption?)` | pastille logo + « BouTiKa » |
-| `AuthHeroBackButton` / `AuthHeroThemeToggle` | pastilles verre (retour, thème) |
-| `AuthPillButton(label, icon?, onPressed, isLoading?)` | CTA principal |
-| `AuthGlassButton(label, icon?, onPressed)` | CTA secondaire en verre |
-| `AuthGlassPanel(child)` | panneau de verre dépoli (formulaires) |
-| `AuthLegalText(text)` | mention légale, fragments en gras |
+| `AuthHeroShell(title, subtitle, child?, actions, legalText?, emblem?)` | coque complète de l'écran |
+| `AuthHeroBackdrop` | fond graphite |
+| `AuthHeroBrandMark(caption?)` | carré logo + « BouTiKa » |
+| `AuthHeroBackButton` / `AuthHeroIconButton` | pastilles carrées bordées |
+| `AuthPrimaryButton` / `AuthSecondaryButton` | CTA accent / CTA bordé |
+| `AuthPanel(child)` | panneau graphite des formulaires |
+| `authInputDecoration(label, icon?, suffix?)` | style unique des champs |
+| `AuthLegalText(text)` | mention légale |
+| `AuthStoreEmblem(size)` | emblème 3D détouré |
+| `AuthProgressBar` / `AuthInfoBar` | progression / bandeau d'informations |
+| `AuthPalette` | tokens de la palette graphite (hors `DashColors`) |

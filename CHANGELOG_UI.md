@@ -1,3 +1,32 @@
+# 🖤 Passe 5 — Écrans d'entrée « sombre professionnel »
+
+- **Nouvelle palette dédiée** `AuthPalette` (hors `DashColors`) : fond graphite
+  `#0F1115` → `#16181D`, surfaces `#15181E`, bordures `#262B33`, textes
+  `#F4F6F9` / `#9AA1AC` / `#6B7280`, **un seul accent bleu** `#3B82F6`.
+- **Fin des codes « grand public »** : plus de pilules (rayon 100), plus de
+  verre dépoli (`BackdropFilter`), plus de halos ni de dégradés pastel. Rayons
+  12 (boutons) / 16 (panneaux) / 10 (pastilles).
+- **Emblème 3D conservé**, désormais posé à nu sur le graphite (sans halo) :
+  132 px accueil, 96 connexion, 76 inscription.
+- **CTA revus** : `AuthPrimaryButton` (aplat accent, texte blanc) et
+  `AuthSecondaryButton` (surface + bordure 1 px) remplacent les pilules
+  encre/verre.
+- **Champs unifiés** : `authInputDecoration` (surface `#101317`, bordure 1 px,
+  focus accent) remplace `AppTextField` et `_inputStyle` sur ces trois écrans ;
+  le socle `AppTextField` n'est pas modifié.
+- **Sous-arbre forcé en thème sombre** (`buildAppTheme(true)`) pour que champs,
+  `Stepper` et snackbars restent lisibles sur le graphite.
+- **Bascule de thème retirée** des écrans d'entrée (le graphite est
+  indépendant du thème) ; elle reste disponible sur le tableau de bord (`appDarkMode`).
+- Widgets ajoutés au socle : `AuthPanel`, `AuthPrimaryButton`,
+  `AuthSecondaryButton`, `authInputDecoration`, `AuthProgressBar`,
+  `AuthInfoBar`, `AuthPalette`. Retirés : `AuthGlassPanel`, `AuthGlassButton`,
+  `AuthPillButton`, `AuthHeroThemeToggle`, `SignupProgressBar`,
+  `WelcomeHighlightsBar`.
+- Détail : `AUTH_HERO_UI.md`.
+
+---
+
 # 🖼️ Passe 4 — Écrans d'entrée « héro immersif » (palette boutique)
 
 - **Nouveau socle** `lib/shared/widgets/layout/auth_hero_shell.dart` :

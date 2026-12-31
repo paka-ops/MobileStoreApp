@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:mobile_store_app/core/services/sound_service.dart';
-import 'package:mobile_store_app/core/theme/app_colors.dart';
-import 'package:mobile_store_app/core/widgets/inputs/app_text_field.dart';
 import 'package:mobile_store_app/features/auth/controllers/login_controller.dart';
 import 'package:mobile_store_app/features/auth/signup_screen.dart';
 import 'package:mobile_store_app/features/stores/stores_screen.dart';
@@ -12,10 +10,13 @@ import 'package:mobile_store_app/utils/message.dart';
 /// ============================================================================
 /// LOGIN FORM — formulaire de connexion (identifiant + mot de passe).
 ///
-/// Composition (formulaire posé dans le panneau de verre de `LoginScreen`) :
-///   AppTextField (identifiant) · gap 14 · AppTextField (mot de passe, œil)
-///   · gap 24 · CTA pilule encre « Se connecter »
-///   · gap 12 · CTA verre dépoli « Créer un compte »
+/// Composition (posée dans le `AuthPanel` de `LoginScreen`) :
+///   champ « Nom d'utilisateur » · 14 px · champ « Mot de passe » (œil)
+///   · 24 px · CTA accent « Se connecter »
+///   · 12 px · CTA secondaire bordé « Créer un compte »
+///
+/// Style des champs : `authInputDecoration` (surface graphite, bordure 1 px,
+/// focus bleu accent) — identique aux champs du parcours d'inscription.
 ///
 /// Comportements conservés :
 ///   • champs et bouton désactivés pendant l'appel (`isLoading`)
@@ -69,58 +70,59 @@ class _LoginFormState extends State<LoginForm> {
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {
-        final DashColors colors = DashColors(context);
-
-        // Champs « verre » : translucides pour laisser voir l'illustration
-        // derrière le panneau (`AuthGlassPanel`).
-        final Color fieldFill =
-            Colors.white.withValues(alpha: colors.isDark ? 0.08 : 0.55);
-
         return Form(
           key: _controller.formKey,
           child: Column(
             children: [
-              AppTextField(
+              TextFormField(
                 controller: _controller.usernameController,
                 enabled: !_controller.isLoading,
-                label: "Nom d'utilisateur",
-                hint: "Ex: jean.dupont",
-                icon: Icons.person_outline,
-                fillColor: fieldFill,
                 textInputAction: TextInputAction.next,
+                style: const TextStyle(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w500,
+                  color: AuthPalette.textPrimary,
+                ),
+                decoration: authInputDecoration(
+                  label: "Nom d'utilisateur",
+                  icon: Icons.person_outline_rounded,
+                ),
               ),
-              const SizedBox(height: 14),
-              AppTextField(
+              const SizedBox(height: kAuthFieldGap),
+              TextFormField(
                 controller: _controller.passwordController,
                 enabled: !_controller.isLoading,
-                obscure: _controller.isObscured,
-                label: "Mot de passe",
-                icon: Icons.lock_outline,
-                fillColor: fieldFill,
-                suffix: IconButton(
-                enableFeedback: false,
-
-                  icon: Icon(
-                    _controller.isObscured
-                        ? Icons.visibility_off
-                        : Icons.visibility,
-                    color: colors.textSecondary,
-                    size: 20,
+                obscureText: _controller.isObscured,
+                style: const TextStyle(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w500,
+                  color: AuthPalette.textPrimary,
+                ),
+                decoration: authInputDecoration(
+                  label: "Mot de passe",
+                  icon: Icons.lock_outline_rounded,
+                  suffix: IconButton(
+                    enableFeedback: false,
+                    icon: Icon(
+                      _controller.isObscured
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                      color: AuthPalette.textTertiary,
+                      size: 19,
+                    ),
+                    onPressed: SoundService.press(_controller.toggleObscured),
                   ),
-                  onPressed: SoundService.press(_controller.toggleObscured),
                 ),
               ),
               const SizedBox(height: 24),
-              AuthPillButton(
+              AuthPrimaryButton(
                 label: "Se connecter",
-                icon: Icons.login_rounded,
                 isLoading: _controller.isLoading,
                 onPressed: _handleLogin,
               ),
               const SizedBox(height: 12),
-              AuthGlassButton(
+              AuthSecondaryButton(
                 label: "Créer un compte",
-                icon: Icons.person_add_alt_1_rounded,
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(

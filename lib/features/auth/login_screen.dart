@@ -6,12 +6,11 @@ import 'package:mobile_store_app/shared/widgets/layout/auth_hero_shell.dart';
 /// ============================================================================
 /// LOGIN SCREEN — écran de connexion (route « /login »).
 ///
-/// Mise en page « héro immersif » (maquette de référence) avec la palette de la
-/// page boutique :
-///   AuthHeroShell (illustration voilée lavande/violet)
-///   → barre haute : retour + bascule de thème
+/// Identité « sombre professionnelle » (cf. `AuthPalette`) :
+///   AuthHeroShell (fond graphite, emblème 3D « store icon »)
+///   → barre haute : retour + signature
 ///   → « Connexion » + consigne
-///   → panneau de verre dépoli contenant [LoginForm]
+///   → panneau graphite contenant [LoginForm]
 ///   → mention légale
 ///
 /// La logique vit dans [LoginController] (via `LoginForm`), la navigation et
@@ -25,15 +24,14 @@ class LoginScreen extends StatelessWidget {
     final bool canPop = ModalRoute.of(context)?.canPop ?? false;
 
     return AuthHeroShell(
-      emblem: const AuthStoreEmblem(size: 104),
+      emblem: const AuthStoreEmblem(size: 96),
       topLeading:
           canPop ? const AuthHeroBackButton() : const AuthHeroBrandMark(),
-      topTrailing: const AuthHeroThemeToggle(),
-      heroSpaceFactor: 0.12,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+      heroSpaceFactor: 0.10,
+      contentPadding: kAuthScreenPadding,
       title: "Connexion",
       subtitle: "Entrez vos identifiants pour accéder à votre boutique.",
-      child: const AuthGlassPanel(child: LoginForm()),
+      child: const AuthPanel(child: LoginForm()),
       legalText: AuthLegalText.defaultText,
     );
   }

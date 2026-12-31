@@ -1,142 +1,129 @@
-# 🖼️ Écrans d'entrée — « héro immersif » (palette boutique)
+# 🔐 Écrans d'entrée — identité « sombre professionnelle »
 
-Refonte des **trois écrans d'entrée** dans l'esprit de la maquette de référence
-(gros titre centré, CTA pilule pleine largeur, second CTA en verre dépoli,
-mention légale discrète) — mais avec **la palette de la page `store_detail`**
-(lavande / violet de marque / rose d'accent / encre), aucune trace du vert de la
-maquette. **Aucune image de fond** : le décor est un dégradé de marque, avec un
-**emblème 3D « store icon »** (icône détourée) en haut de l'écran.
+Accueil pré-login, connexion et inscription partagent une identité **graphite
+neutre**, pensée pour une application de gestion : aucun dégradé pastel, aucun
+halo coloré, aucun effet de verre. Un **seul accent** (bleu) porte l'action.
 
 | Écran | Fichier | Rôle |
 |---|---|---|
-| Accueil pré-login (`/`) | `lib/features/welcome/welcome_pre_login_screen.dart` | « Bienvenue » + bandeau d'avantages + 2 CTA + mentions légales |
-| Connexion (`/login`) | `lib/features/auth/login_screen.dart` | « Connexion » + panneau de verre contenant `LoginForm` |
+| Accueil pré-login (`/`) | `lib/features/welcome/welcome_pre_login_screen.dart` | « Bienvenue » + informations clés + 2 CTA + mentions légales |
+| Connexion (`/login`) | `lib/features/auth/login_screen.dart` | « Connexion » + panneau contenant `LoginForm` |
 | Inscription | `lib/features/auth/signup_screen.dart` | « Créer votre compte » + progression + `Stepper` 3 étapes |
 
-Le socle visuel commun est **`AuthHeroShell`**
+Socle commun : **`AuthHeroShell`**
 (`lib/shared/widgets/layout/auth_hero_shell.dart`).
 
 ---
 
-## 1. Composition (`AuthHeroShell`)
+## 1. Palette — `AuthPalette`
+
+Ces tokens sont **volontairement hors `DashColors`** : les écrans d'entrée sont
+toujours en graphite, même quand l'application est en thème clair.
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `backgroundTop` → `backgroundBottom` | `#0F1115` → `#12151A` → `#16181D` | fond (dégradé vertical très doux) |
+| `surface` | `#15181E` | panneaux, bouton secondaire, pastilles d'icône |
+| `field` | `#101317` | fond des champs de saisie |
+| `border` / `borderStrong` | `#262B33` / `#333A44` | bordures 1 px, séparateurs |
+| `textPrimary` | `#F4F6F9` | titres, textes saisis, libellés de CTA |
+| `textSecondary` | `#9AA1AC` | promesses, libellés de champs |
+| `textTertiary` | `#6B7280` | mentions légales, icônes de champ |
+| `accent` / `accentStrong` | `#3B82F6` / `#2563EB` | CTA principal, focus, progression, étape active |
+| `danger` / `success` | `#EF4444` / `#22C55E` | erreurs (snackbar) / validations |
+
+**Rayons & géométrie** : boutons 12 · panneaux 16 · pastilles 10 · champs 12 ·
+hauteur de contrôle 52 · marge d'écran 20 · entre-deux champs 14.
+
+> Plus aucune pilule (rayon 100), plus de flou `BackdropFilter`, plus de halo :
+> ce sont précisément les éléments qui donnaient un rendu « grand public ».
+
+## 2. Composition (`AuthHeroShell`)
 
 ```
 ┌──────────────────────────────────────────┐
-│   fond dégradé de marque + halos diffus   │
-│  [ marque / retour ]        [ thème ]     │  ← AuthHeroTopBar
+│   fond graphite (aucune image)            │
+│  [ marque / retour ]        [ action ]    │  ← AuthHeroTopBar
 │                                           │
-│            (respiration / halo violet)    │  ← heroSpaceFactor
+│            emblème 3D (size)              │  ← AuthStoreEmblem
 │                                           │
-│                Titre (30 w700)            │
-│           promesse (14, 2 lignes)         │
-│              child (formulaire…)          │
-│        ▐ CTA pilule encre pleine ▐        │  ← AuthPillButton
-│        ▐ CTA verre dépoli bordé  ▐        │  ← AuthGlassButton
+│            Titre (28 w700)                │
+│          promesse (14, 1.5)               │
+│            child (panneau / bandeau)      │
+│        ▐ CTA accent pleine largeur ▐      │  ← AuthPrimaryButton
+│        ▐ CTA secondaire bordée     ▐      │  ← AuthSecondaryButton
 │   mention légale (11.5, centrée)          │  ← AuthLegalText
 └──────────────────────────────────────────┘
 ```
 
-Trois réglages de mise en page :
+Réglages de mise en page :
 
 | Réglage | Effet |
 |---|---|
-| `anchorBottom: true` (défaut) | le bloc de contenu est **plaqué en bas** (`MainAxisAlignment.spaceBetween`), comme la maquette. Aucun `Spacer` ni `IntrinsicHeight` → aucun conflit avec les champs de formulaire. |
-| `anchorBottom: false` | le contenu suit le fil et défile naturellement. |
-| `expandContent: true` | `child` reçoit une **hauteur bornée** (toute la hauteur restante, pas de scroll externe). Obligatoire pour le `Stepper` horizontal de l'inscription : il contient un `Expanded` + `ListView` et lève une exception sans hauteur finie. |
-| `heroSpaceFactor` | respiration minimale en haut (0.12 accueil et connexion, 0.0 inscription). |
-| `emblem` | emblème affiché dans la zone haute, au-dessus du titre (`AuthStoreEmblem`) : 156 accueil, 104 connexion, 84 inscription. |
+| `anchorBottom: true` (défaut) | bloc de contenu plaqué en bas (`spaceBetween`) : aucun `Spacer`, donc aucun conflit avec les champs. |
+| `anchorBottom: false` | le contenu suit le fil. |
+| `expandContent: true` | `child` reçoit une **hauteur bornée** (obligatoire pour le `Stepper` horizontal, qui contient un `Expanded` + `ListView`). |
+| `heroSpaceFactor` | respiration haute (0.14 accueil, 0.10 connexion, 0.0 inscription). |
+| `emblem` | emblème de la zone haute (`AuthStoreEmblem`) : 132 accueil, 96 connexion, 76 inscription. |
 
-## 2. Emblème 3D (`AuthStoreEmblem`)
+Le sous-arbre est forcé en **thème sombre** (`buildAppTheme(true)`) pour que les
+composants Material hérités (champs, `Stepper`, snackbars) restent lisibles sur
+le graphite.
 
-Le seul visuel des écrans d'entrée est un **store icon 3D** détouré :
+## 3. Visuel — emblème 3D « store icon »
 
 | Élément | Détail |
 |---|---|
-| Asset embarqué | `assets/images/store_icon_3d.png` — 1 024 × 1 024, **fond transparent**, 484 Ko |
-| Livrable 4K | `assets/images/store_icon_3d_4k.png` — **4 096 × 4 096**, transparent, 3,4 Mo (hors bundle : remplacer l'asset embarqué par ce fichier suffit) |
-| Rendu | icône posée sur un halo violet radial (`primary` 15 % clair / 24 % sombre), taille passée par `size` |
-| Mémoire | `cacheWidth = size × devicePixelRatio` : même en 4K, le bitmap décodé reste minuscule |
+| Asset embarqué | `assets/images/store_icon_3d.png` — 1 024 × 1 024, fond transparent, 484 Ko |
+| Livrable 4K | `assets/images/store_icon_3d_4k.png` — 4 096 × 4 096, transparent, 3,4 Mo (hors bundle) |
+| Rendu | icône posée **à nu** sur le graphite : aucun halo, aucune image plein cadre |
+| Mémoire | `cacheWidth = size × devicePixelRatio` : la version 4K peut remplacer l'asset sans coût |
 
-Le fond reste un dégradé : aucune image plein cadre n'est chargée.
+## 4. Composants exposés
 
-## 3. Fond (`AuthHeroBackdrop`) — sans image
-
-Plus aucune photo ni illustration : le décor est **uniquement** un dégradé de
-marque rehaussé de deux halos radiaux très diffus. Rien n'est chargé depuis les
-assets (aucun bitmap en mémoire, aucun `pubspec` à modifier).
-
-| Couche | Clair | Sombre |
-|---|---|---|
-| Dégradé vertical `0 → 0.45 → 1` | `#E8E4F3` → `#F0EDF7` → `#F5F5F7` | `#1B1826` → `#181528` → `#121214` |
-| Halo violet (haut, centre `(0, -0.55)`, rayon 1.1) | violet 14 % | violet 22 % |
-| Halo rose (bas-gauche, centre `(-0.9, 0.9)`, rayon 0.9) | rose 10 % | rose 14 % |
-
-## 4. Surfaces en verre (UI transparente)
-
-Aucune surface n'est opaque : le dégradé de fond reste visible derrière l'UI.
-
-| Surface | Mise en œuvre |
-|---|---|
-| Panneau des formulaires | `AuthGlassPanel` : `ClipRRect` + `BackdropFilter(σ = 22)` + blanc 42 % / 10 % + bordure blanche |
-| Bandeau d'avantages | `WelcomeHighlightsBar` : flou σ = 18 + blanc 42 % / 10 % |
-| CTA secondaire | `AuthGlassButton` : blanc 42 % / 10 % bordé de blanc |
-| Pastilles d'icônes | `AuthHeroIconButton` : blanc 40 % / 10 % bordé de blanc |
-| Champs | fond translucide (`AppTextField.fillColor`) au lieu du `fill` opaque du thème |
-| Stepper de l'inscription | `canvasColor: Colors.transparent` → le `Material` du bandeau ne peint plus d'aplat |
-| CTA principal | **seul élément opaque** (pilule encre / claire) : il porte l'action principale |
-
-> `AppTextField` gagne un paramètre optionnel `fillColor` (défaut `c.fill`) :
-> aucun écran existant n'est modifié.
-
-## 5. Couleurs (aucune couleur nouvelle)
-
-| Élément | Clair | Sombre |
-|---|---|---|
-| Fond | `primaryGradientStart #E8E4F3` → `primaryGradientEnd #F5F5F7` | `darkBackgroundWash #1B1826` → `darkBackground #121214` |
-| Titre | `textPrimary #1A1A1A` | `darkTextPrimary #F2F2F7` |
-| Promesse / légale | `textSecondary #8E8E93` | `darkTextSecondary #9A9AA1` |
-| CTA principal | pilule **encre** `#1A1A1A`, texte blanc | pilule **claire** `#F2F2F7`, texte encre (le « bouton blanc » de la maquette) |
-| CTA secondaire | verre blanc 42 %, bordure blanche 80 % | verre blanc 10 %, bordure blanche 20 % |
-| Panneau de formulaire | verre blanc 42 % + flou 22 + bordure blanche 75 % | verre blanc 10 % + flou 22 + bordure blanche 18 % |
-| Champs de formulaire | verre blanc 55 % (`AppTextField.fillColor`) | verre blanc 8 % |
-| Pastilles (retour, thème, logo) | verre blanc 40 % | verre blanc 10 % |
-| Champs de l'inscription | verre blanc 55 % (`_inputStyle`) + `canvasColor` transparent sur le `Stepper` | verre blanc 10 % |
-| Focus des champs | violet `#9C27B0` (via le thème) | `#CE93D8` |
-
-### Asset livré
-
-| Fichier | Format | Usage |
-|---|---|---|
-Aucun asset d'image n'est nécessaire : les écrans n'embarquent que des
-dégradés (coût mémoire nul, rendu identique sur tous les écrans).
-
-## 6. Composants exposés
-
-| Widget | Usage |
+| Widget | Rôle |
 |---|---|
 | `AuthHeroShell` | coque complète (fond, emblème, barre haute, titres, CTA, légale) |
-| `AuthStoreEmblem` | emblème 3D « store icon » (icône détourée + halo violet) |
-| `AuthHeroBackdrop` | fond seul (illustration + voiles) |
-| `AuthHeroTopBar` | barre haute (leading / trailing) |
-| `AuthHeroBrandMark` | pastille logo `boutika.png` + « BouTiKa » + sous-titre |
-| `AuthHeroIconButton` / `AuthHeroBackButton` / `AuthHeroThemeToggle` | pastilles verre (retour, thème) |
-| `AuthPillButton` | CTA principal (pilule encre / claire) |
-| `AuthGlassButton` | CTA secondaire en verre dépoli |
-| `AuthGlassPanel` | panneau de verre dépoli (formulaires) |
-| `AuthLegalText` | mention légale avec fragments en gras |
+| `AuthHeroBackdrop` | fond graphite |
+| `AuthHeroTopBar` / `AuthHeroBrandMark` | barre haute, signature BouTiKa (carré blanc 32 px) |
+| `AuthHeroIconButton` / `AuthHeroBackButton` | pastilles carrées bordées (retour) |
+| `AuthPrimaryButton` / `AuthSecondaryButton` | CTA accent / CTA bordé |
+| `AuthPanel` | panneau graphite des formulaires |
+| `authInputDecoration(label, icon?, suffix?)` | style unique des champs (surface, bordure, focus accent) |
+| `AuthLegalText` | mention légale, fragments en `textSecondary` |
+| `AuthStoreEmblem` | emblème 3D |
+| `AuthProgressBar` / `AuthInfoBar` | progression d'inscription / bandeau d'informations |
 
-## 7. Comportements conservés
+## 5. Champs de saisie
+
+`authInputDecoration` remplace les trois styles qui coexistaient
+(`AppTextField`, `_inputStyle` de l'inscription) sur ces trois écrans :
+fond `#101317`, bordure 1 px `#262B33`, focus accent 1.4 px, erreur `#EF4444`,
+rayon 12, libellé 13.5 `textSecondary`, icône de préfixe `textTertiary`.
+
+`AppTextField` du socle n'est **pas modifié** (il conserve son style du design
+system pour les autres écrans).
+
+## 6. Comportements conservés
 
 - Connexion : `LoginController`, `Navigator.pushReplacement` vers
   `WelcomeScreen(stores, userType)`, message « Identifiants incorrects ».
-- Inscription : `SignupController`, stepper 3 étapes, messages et délais
-  identiques (`Compte creer avec success`, retour `/login` après 3 s).
-- Bascule thème clair / sombre : `appDarkMode`, présente sur les trois écrans.
-- Un CTA « Créer un compte » a été ajouté sous le bouton de connexion
-  (même parcours que depuis l'accueil) : c'est le second bouton de la maquette.
+- Inscription : `SignupController`, stepper 3 étapes, mêmes validateurs et
+  messages, `Compte creer avec success`, retour `/login` après 3 s.
+- Routes `/`, `/login`, push vers `EmployerFormPage` inchangés.
+- Un CTA « Créer un compte » reste disponible sous « Se connecter ».
+
+## 7. Changements d'ergonomie assumés
+
+- La **bascule clair / sombre n'est plus proposée** sur les écrans d'entrée (le
+  graphite ne dépend pas du thème) : elle reste accessible après connexion, sur le
+  tableau de bord (`appDarkMode`).
+- Les rayons passent de la pilule (100) à 12 / 16 et le verre dépoli est
+  supprimé : rendu « logiciel de gestion » plutôt que « app grand public ».
 
 ## 8. Fichiers retirés
 
-`welcome_hero.dart`, `login_header.dart`, `signup_header.dart` : leur contenu
-est repris par `AuthHeroShell` (titres, marque, pastilles). Le bandeau
-`WelcomeHighlightsBar` est conservé et réutilisé dans le héro.
+`welcome_hero.dart`, `login_header.dart`, `signup_header.dart`,
+`welcome_highlights_bar.dart`, `signup_progress_bar.dart` — remplacés par les
+widgets du socle (`AuthStoreEmblem`, `AuthHeroBrandMark`, `AuthInfoBar`,
+`AuthProgressBar`, `AuthLegalText`).

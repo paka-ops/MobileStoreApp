@@ -34,10 +34,6 @@ class AppTextField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final String? initialValue;
 
-  /// Fond du champ ; par défaut `c.fill` (zone remplie neutre du thème).
-  /// Permet un rendu « verre » translucide sur les fonds illustrés.
-  final Color? fillColor;
-
   const AppTextField({
     super.key,
     this.controller,
@@ -53,7 +49,6 @@ class AppTextField extends StatelessWidget {
     this.onChanged,
     this.textInputAction,
     this.initialValue,
-    this.fillColor,
   });
 
   @override
@@ -86,7 +81,7 @@ class AppTextField extends StatelessWidget {
         hintStyle: AppTextStyles.bodySecondary
             .copyWith(color: c.textSecondary, fontSize: 13.5),
         filled: true,
-        fillColor: fillColor ?? c.fill,
+        fillColor: c.fill,
         prefixIcon: icon != null
             ? Padding(
                 padding: const EdgeInsets.all(13),
