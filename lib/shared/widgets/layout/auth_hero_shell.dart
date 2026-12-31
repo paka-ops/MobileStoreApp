@@ -26,10 +26,11 @@ import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
 ///   | CTA principal      | pilule encre (texte blanc)    | pilule claire (texte encre) |
 ///   | CTA secondaire     | verre clair, bordure blanche  | verre blanc 12 %    |
 ///
-/// L'illustration (`assets/images/auth_hero.jpg`, emblème 3D « boutique » en
-/// 2160 × 3840) est produite dans les teintes de la marque puis voilée par
-/// dégradés : elle se fond dans le fond de page en bas, ce qui garantit la
-/// lisibilité des textes et des CTA.
+/// L'illustration (`assets/images/auth_hero.jpg`) est une **photo documentaire
+/// neutre** de vitrine de boutique (2160 × 3240), volontairement sans produit
+/// identifiable ni enseigne. Elle est voilée par dégradés aux couleurs de la
+/// marque : elle se fond dans le fond de page en bas (lisibilité des textes et
+/// des CTA) et prend la teinte lavande du thème.
 ///
 /// Contenu : [title], [subtitle], [child] (formulaire, bandeau…), [actions]
 /// (CTA), [legalText]. Les écrans ne fournissent que le contenu et les
@@ -277,9 +278,9 @@ class AuthHeroBackdrop extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        // 1. Illustration de marque : emblème 3D « boutique ».
-        //    Le fichier est en 4K (2160 × 3840) ; on le décode à la largeur
-        //    réelle de l'écran pour éviter ~33 Mo de bitmap en mémoire.
+        // 1. Illustration de marque : photo documentaire neutre (2160 × 3240).
+        //    On la décode à la largeur réelle de l'écran pour éviter un bitmap
+        //    de plus de 25 Mo en mémoire.
         Image.asset(
           kAuthHeroAsset,
           fit: BoxFit.cover,
@@ -296,7 +297,7 @@ class AuthHeroBackdrop extends StatelessWidget {
           decoration: BoxDecoration(
             color: isDark
                 ? darkTop.withValues(alpha: 0.58)
-                : lightTop.withValues(alpha: 0.16),
+                : lightTop.withValues(alpha: 0.26),
           ),
         ),
 
@@ -315,9 +316,9 @@ class AuthHeroBackdrop extends StatelessWidget {
                       darkBottom.withValues(alpha: 0.97),
                     ]
                   : [
-                      lightTop.withValues(alpha: 0.52),
-                      lightTop.withValues(alpha: 0.06),
-                      lightTop.withValues(alpha: 0.56),
+                      lightTop.withValues(alpha: 0.50),
+                      lightTop.withValues(alpha: 0.20),
+                      lightTop.withValues(alpha: 0.58),
                       lightBottom.withValues(alpha: 0.95),
                     ],
             ),

@@ -8,12 +8,11 @@
   (illustration plein cadre, titre centré, CTA pilule, second CTA en verre,
   mention légale) avec la **palette de la page boutique** (lavande / violet /
   encre) — le vert de la maquette est remplacé par les jetons `DashColors`.
-- **Nouvelle illustration** `assets/images/auth_hero.jpg` : **emblème 3D
-  « boutique » en 2160 × 3840 (4K portrait)** — vitrine stylisée lavande/violet
-  à arêtes dorées, intérieur flou, aucune enseigne. Déclarée dans `pubspec.yaml`
-  et décodée à la résolution de l'écran (`cacheWidth`).
-- **Logo 3D seul livré en 4K carré** : `assets/images/boutique_logo_3d_4096.jpg`
-  (4096 × 4096, hors bundle) pour réutilisation.
+- **Nouvelle illustration** `assets/images/auth_hero.jpg` : **photographie
+  documentaire neutre** de vitrine de boutique (2160 × 3240) — béton gris,
+  châssis aluminium, intérieur sobre sans produit identifiable, aucune enseigne,
+  aucun rendu 3D ni couleur pastel. Voile lavande 26 % en clair pour la teinter
+  à la marque ; décodage à la résolution de l'écran (`cacheWidth`).
 - **UI transparente** : panneaux, bandeaux, CTA secondaires, pastilles et
   champs passent en verre translucide (`BackdropFilter` σ = 22, blanc 42 % en
   clair / 10 % en sombre) ; seul le CTA principal reste opaque.
