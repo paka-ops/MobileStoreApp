@@ -95,7 +95,7 @@ class AppCard extends StatelessWidget {
         ? GlassContainer(
             radius: radius,
             padding: padding,
-            tint: color ?? c.glassTint,
+            tint: color ?? c.cardElevated,
             borderColor: borderColor ?? c.glassBorder,
             shadow: effectiveShadow,
             child: child,

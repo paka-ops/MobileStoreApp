@@ -1,3 +1,28 @@
+# 🔎 Passe 11 — Opacité du verre corrigée partout
+
+- **Cause** : le verre travaillait à 0.18 (flouté) / 0.62 (statique) avec une
+  bordure à 12 % → sur le dégradé lavande, toutes les cartes, barres et panneaux
+  paraissaient **invisibles**, particulièrement en mode sombre.
+- **`GlassConfig`** : `cardOpacity` et `staticOpacity` = **0.94**,
+  `strongOpacity` = **0.96** ; la borne haute d'opacité passe à 1.0.
+- **`GlassContainer`** : teinte par défaut `c.cardElevated` (blanc en clair,
+  `#2C2C2E` en sombre) et bordure par défaut `c.glassBorder` (85 %, nette) ;
+  liseré interne adouci (0.10 / 0.04).
+- **`DashColors`** : `glassFill` et `glassFillSolid` à **0.94**,
+  `glassBorder` à **85 %**, `glassField` à 90 % (85 % en sombre).
+- **`AppCard`** : teinte `c.cardElevated` par défaut ; `AuthPanel` ne force plus
+  `c.card`.
+- **Concerne donc** : toutes les `AppCard`, panneaux d'entrée, dialog, bottom
+  sheet, barre de navigation flottante, barre d'onglets, en-tête de marque,
+  boutons secondaires, boutons d'icône, `OrderCard`, cartes de section de la
+  page boutique, et les ~40 écrans passés en `c.glassFillSolid`.
+- **Ajustés aussi** : barres de filtres (historique, dépenses, stock, retraits)
+  passées de `card` 72 % à `glassFillSolid` ; `history_nav_bar` aligné ;
+  feuille et pastilles de l'accueil (mode sombre) remontées à 0.42 / 0.22.
+- `GLASSMORPHISM.md` mis à jour (valeurs + justification).
+
+---
+
 # 💸 Passe 10 — Mode emprunt : encaisser une commande CREDIT depuis l'historique
 
 - **`OrderCard`** (`order_story/widgets/order_card.dart`) : nouveau callback

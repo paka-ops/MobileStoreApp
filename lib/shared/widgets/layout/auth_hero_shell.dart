@@ -613,8 +613,9 @@ class AuthPanel extends StatelessWidget {
     return AppCard(
       padding: padding,
       radius: AppRadius.lg,
-      color: c.card,
-      borderColor: Colors.transparent,
+      // `color` non forcé : `AppCard` utilise `c.cardElevated` (blanc /
+      // #2C2C2E), sinon le panneau se confondait avec le fond en mode sombre.
+      borderColor: c.border,
       shadow: c.softShadow,
       child: child,
     );
@@ -649,8 +650,8 @@ class AuthStoreEmblem extends StatelessWidget {
 
     final Color fill = glass
         ? (c.isDark
-            ? Colors.white.withValues(alpha: 0.08)
-            : Colors.white.withValues(alpha: 0.55))
+            ? Colors.white.withValues(alpha: 0.22)
+            : Colors.white.withValues(alpha: 0.70))
         : c.fill;
     final Color? stroke = glass
         ? (c.isDark
@@ -763,8 +764,8 @@ class AuthInfoBar extends StatelessWidget {
     }
 
     final Color fill = c.isDark
-        ? Colors.white.withValues(alpha: 0.08)
-        : Colors.white.withValues(alpha: 0.60);
+        ? Colors.white.withValues(alpha: 0.22)
+        : Colors.white.withValues(alpha: 0.72);
     final Color stroke = c.isDark
         ? Colors.white.withValues(alpha: 0.14)
         : Colors.white.withValues(alpha: 0.95);
@@ -858,10 +859,10 @@ class _AuthGlassSheet extends StatelessWidget {
     );
 
     final Color fill = c.isDark
-        ? Colors.white.withValues(alpha: 0.06)
-        : Colors.white.withValues(alpha: 0.55);
+        ? Colors.white.withValues(alpha: 0.42)
+        : Colors.white.withValues(alpha: 0.74);
     final Color stroke = c.isDark
-        ? Colors.white.withValues(alpha: 0.12)
+        ? Colors.white.withValues(alpha: 0.22)
         : Colors.white.withValues(alpha: 0.90);
 
     return Container(

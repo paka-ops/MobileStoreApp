@@ -48,7 +48,7 @@ class WithdrawalFilterSection extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
               decoration: BoxDecoration(
-                color: colors.card.withValues(alpha: 0.72),
+                color: colors.glassFillSolid,
                 borderRadius: BorderRadius.circular(AppRadius.pill),
                 border: Border.all(
                   color: colors.border.withValues(alpha: 0.85),

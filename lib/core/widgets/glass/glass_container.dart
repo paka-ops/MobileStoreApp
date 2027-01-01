@@ -20,8 +20,13 @@ import '../../theme/app_colors.dart';
 ///
 /// Règles du design system :
 ///   • flou           `ImageFilter.blur` sigma 15 (voir [GlassConfig.sigma])
-///   • opacité        0.10 → 0.25 (verre flouté) — 0.45 → 0.65 (verre statique)
-///   • bordure        1 px, teinte claire du thème à 12 % (`c.glassBorder`)
+///   • opacité        **0.94** par défaut ([GlassConfig.cardOpacity]) : le verre
+///                    reste perceptiblement translucide mais les cartes sont
+///                    franchement visibles (0.10–0.25 les rendait invisibles
+///                    sur le dégradé). Une valeur plus basse reste possible
+///                    via `tintOpacity` pour une surface purement décorative.
+///   • teinte         `c.cardElevated` (blanc / #2C2C2E) par défaut
+///   • bordure        1 px `c.glassBorder` (visible en clair et en sombre)
 ///   • ombres         aucune par défaut (les ombres lourdes sont supprimées)
 ///
 /// PERFORMANCE — règle stricte : `BackdropFilter` est coûteux. À utiliser sur
@@ -37,19 +42,23 @@ class GlassConfig {
   /// Flou par défaut (px). `BackdropFilter` coûte cher : rester ≤ 20.
   static const double sigma = 15;
 
-  /// Bornes d'opacité du verre **flouté**.
-  static const double minOpacity = 0.10;
-  static const double maxOpacity = 0.25;
+  /// Opacité par défaut d'une surface en verre (cartes, panneaux, barres).
+  ///
+  /// ⚠️ Réglage crucial : à 0.10–0.25 le verre devenait **invisible** sur le
+  /// dégradé (constat en conditions réelles). On travaille désormais à 0.94 :
+  /// la surface se lit immédiatement, tout en gardant une légère translucidité.
+  static const double cardOpacity = 0.94;
 
   /// Opacité d'un verre **statique** (aucun `BackdropFilter`).
-  static const double staticOpacity = 0.55;
+  static const double staticOpacity = 0.94;
 
-  /// Opacité d'un verre **renforcé** : surface franchement lisible sur le
-  /// dégradé (blocs denses : sections de la page boutique, listes de cartes).
-  /// 0.94 = la carte reste très légèrement translucide mais se lit comme une
-  /// vraie surface, y compris en mode sombre (où 0.68 se confondait avec le
-  /// fond).
-  static const double strongOpacity = 0.94;
+  /// Bornes basses conservées pour les surfaces purement décoratives.
+  static const double minOpacity = 0.10;
+  static const double maxOpacity = 1.0;
+
+  /// Opacité d'un verre **renforcé** : blocs denses qui doivent être
+  /// parfaitement lisibles (sections de la page boutique, listes de cartes).
+  static const double strongOpacity = 0.96;
 
   /// Rayons du verre.
   static const double cardRadius = 20; // cartes
@@ -154,20 +163,19 @@ class GlassContainer extends StatelessWidget {
     final DashColors c = DashColors(context);
 
     final double opacity = (tintOpacity ??
-            (blurred ? 0.18 : GlassConfig.staticOpacity))
-        .clamp(
-      blurred ? GlassConfig.minOpacity : 0.0,
-      blurred ? GlassConfig.maxOpacity : 1.0,
-    );
+            (blurred ? GlassConfig.cardOpacity : GlassConfig.staticOpacity))
+        .clamp(0.0, 1.0);
 
     final BorderRadiusGeometry shape =
         borderRadius ?? BorderRadius.circular(radius);
 
     final bool useBlur = blurred && sigma > 0 && GlassConfig.blurEnabled;
 
-    final Color fill = (tint ?? c.glassTint).withValues(alpha: opacity);
-    final Color stroke =
-        borderColor ?? c.glassBorder.withValues(alpha: borderOpacity);
+    // `cardElevated` : blanc en clair, #2C2C2E en sombre — la carte se détache
+    // du fond dans les deux thèmes (avec `card` seul, elle se confondait en
+    // mode sombre).
+    final Color fill = (tint ?? c.cardElevated).withValues(alpha: opacity);
+    final Color stroke = borderColor ?? c.glassBorder;
 
     Widget surface = Container(
       padding: padding,
@@ -182,7 +190,7 @@ class GlassContainer extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: [
                   Colors.white
-                      .withValues(alpha: c.isDark ? 0.05 : 0.16),
+                      .withValues(alpha: c.isDark ? 0.04 : 0.10),
                   Colors.white.withValues(alpha: 0),
                 ],
               )

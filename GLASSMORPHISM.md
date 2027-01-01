@@ -24,7 +24,7 @@ GlassContainer(
 |---|---|
 | `sigma` | rayon du `ImageFilter.blur` (15 par défaut) |
 | `radius` / `borderRadius` | 20 cartes, 999 pilules, coins mixtes via `BorderRadius` |
-| `tint` / `tintOpacity` | teinte du thème + opacité (bornée 0.10–0.25) |
+| `tint` / `tintOpacity` | teinte du thème + opacité (défaut **0.94**) |
 | `borderColor` / `borderOpacity` | bordure 1 px, 12 % par défaut |
 | `blurred` | `false` = verre statique (0.55 d'opacité, **zéro** coût GPU) |
 | `shadow` | aucune par défaut (ombres lourdes supprimées) |
@@ -38,7 +38,7 @@ translucide :
 
 | Paramètre | Valeur |
 |---|---|
-| opacité du voile | `GlassConfig.strongOpacity` = **0.94** |
+| opacité du voile | `GlassConfig.strongOpacity` = **0.96** |
 | flou | aucun (`sigma: 0`, pas de `BackdropFilter` → gratuit) |
 | teinte | `c.cardElevated` — blanc en clair, `#2C2C2E` en sombre |
 | bordure | `borderColor: c.border`, 1 px (contraste net) |
@@ -60,10 +60,17 @@ appareil lent, tests widget).
 | Token | Valeur | Usage |
 |---|---|---|
 | `c.glassTint` | `card` du thème | couleur d'origine du verre |
-| `c.glassFill` | `card` à 18 % (sombre 22 %) | verre flouté |
-| `c.glassFillSolid` | `card` à 62 % (sombre 55 %) | verre statique, listes longues |
-| `c.glassBorder` | bordure du thème / blanc à 12 % | liseré 1 px |
-| `c.glassField` | `fill` à 55 % (sombre 45 %) | champs de saisie |
+| `c.glassFill` | `cardElevated` à **94 %** | verre flouté |
+| `c.glassFillSolid` | `cardElevated` à **94 %** | verre statique, listes longues |
+| `c.glassBorder` | bordure du thème / blanc à **85 %** | liseré 1 px, net |
+| `c.glassField` | `fill` à 90 % (sombre 85 %) | champs de saisie |
+
+> ⚠️ **Réglage corrigé (passe 11)** : les opacités d'origine (0.18 / 0.62 / 12 %)
+> rendaient les surfaces **transparentes au point d'être invisibles** sur le
+> dégradé — surtout en mode sombre. Tout le verre de l'application travaille
+> maintenant à **0.94** avec la teinte `cardElevated` (blanc / `#2C2C2E`) et une
+> bordure visible. La transparence reste perceptible (6 %), la lisibilité passe
+> d'abord.
 
 ## 3. Halos d'arrière-plan
 

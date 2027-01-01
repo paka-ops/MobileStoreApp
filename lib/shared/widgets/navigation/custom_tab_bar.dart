@@ -167,7 +167,6 @@ class CustomTabBar extends StatelessWidget {
           child: GlassContainer.pill(
             padding: const EdgeInsets.all(4),
             tint: c.pillBackground,
-            tintOpacity: 0.22,
             child: SizedBox(
               height: 44,
               child: scrollable

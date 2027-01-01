@@ -700,7 +700,7 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
               decoration: BoxDecoration(
-                color: c.card.withValues(alpha: 0.72),
+                color: c.glassFillSolid,
                 borderRadius: BorderRadius.circular(AppRadius.pill),
                 border: Border.all(color: c.border.withValues(alpha: 0.85)),
               ),
