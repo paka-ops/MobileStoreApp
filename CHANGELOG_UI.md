@@ -4,8 +4,10 @@
   `store_detail_screen.dart`) passaient par un verre flouté à 0.18 → carte
   quasi invisible sur le dégradé + les halos.
 - **Nouvelle variante `GlassContainer.strong`** : voile à
-  `GlassConfig.strongOpacity` (0.68), **sans** `BackdropFilter` (coût nul) et
-  bordure 1 px `c.border` → surface clairement détachée, toujours translucide.
+  `GlassConfig.strongOpacity` (**0.94**), **sans** `BackdropFilter` (coût nul),
+  teinte `c.cardElevated` (blanc en clair, `#2C2C2E` en sombre), bordure 1 px
+  `c.border` et ombre douce → surface immédiatement lisible dans les deux
+  thèmes, tout en restant légèrement translucide.
 - `_sectionCard` utilise désormais cette variante : la section « Équipe de
   vente » (avatars, bouton « Ajouter », état vide) est nettement visible.
 - État vide de la section : icône à 75 % d'opacité (au lieu de 50 %).

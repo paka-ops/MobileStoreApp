@@ -411,13 +411,18 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
     EdgeInsetsGeometry? margin,
   }) {
     // Carte de section en verre RENFORCÉ : sur le dégradé + les halos, un verre
-    // à 0.18 devenait quasi invisible (section « Équipe de vente » illisible).
-    // Le verre renforcé (0.68, sans flou) garde la transparence tout en
-    // détachant nettement chaque section.
+    // à 0.18 devenait quasi invisible (section « Équipe de vente » illisible),
+    // et 0.68 restait trop discret — surtout en mode sombre (carte #1C1C1E sur
+    // fond #121214). On monte à 0.94, avec bordure pleine et ombre douce : la
+    // section se lit immédiatement, tout en gardant la teinte translucide.
     return GlassContainer.strong(
       margin: margin ?? const EdgeInsets.fromLTRB(16, 0, 16, 16),
       radius: AppRadius.xl,
+      // `cardElevated` : blanc en clair, #2C2C2E en sombre — sans cette teinte,
+      // la carte (#1C1C1E sur fond #121214) restait indiscernable de nuit.
+      tint: colors.cardElevated,
       borderColor: colors.border,
+      shadow: colors.softShadow,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

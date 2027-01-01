@@ -38,9 +38,15 @@ translucide :
 
 | Paramètre | Valeur |
 |---|---|
-| opacité du voile | `GlassConfig.strongOpacity` = **0.68** |
+| opacité du voile | `GlassConfig.strongOpacity` = **0.94** |
 | flou | aucun (`sigma: 0`, pas de `BackdropFilter` → gratuit) |
+| teinte | `c.cardElevated` — blanc en clair, `#2C2C2E` en sombre |
 | bordure | `borderColor: c.border`, 1 px (contraste net) |
+| ombre | `c.softShadow` quand une séparation supplémentaire est utile |
+
+> Historique : 0.18 (invisible sur le dégradé) → 0.68 (encore trop discret,
+> surtout en mode sombre où `#1C1C1E` sur `#121214` se confond) → **0.94 +
+> `cardElevated`**, la carte se lit immédiatement dans les deux thèmes.
 
 Usage : blocs denses qui doivent rester clairement identifiables (sections de la
 page boutique, cartes empilées, listes de cartes).
@@ -78,7 +84,7 @@ voit pas : ces halos sont ce que le flou « travaille ».
 | Barre de marque (en-tête) | `shared/widgets/layout/app_brand_header.dart` | verre pilule |
 | Dialog | `core/widgets/dialogs/app_dialog.dart` | `GlassContainer` (rayon 20) |
 | Bottom sheet (`AppSheet`) | `app_dialog.dart` | `GlassContainer` coins haut 26 |
-| Cartes de section boutique | `features/store_detail/store_detail_screen.dart` | **verre renforcé** (`GlassContainer.strong`, 0.68 + bordure `c.border`) — les sections restent franchement visibles |
+| Cartes de section boutique | `features/store_detail/store_detail_screen.dart` | **verre renforcé** (`GlassContainer.strong`, 0.94 + `cardElevated` + bordure `c.border` + ombre douce) — sections franchement visibles, clair et sombre |
 | Carte boutique du tableau de bord | `features/dashboard/widgets/store_card.dart` | verre + en-tête `primarySoft` translucide |
 | Champs de saisie | `core/widgets/inputs/app_text_field.dart` | fond `c.glassField`, rayon 20 (pas de flou par champ) |
 | Boutons secondaires | `core/widgets/buttons/app_button.dart` | voile `c.glassFill` + bordure 1 px |

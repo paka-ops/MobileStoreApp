@@ -44,9 +44,12 @@ class GlassConfig {
   /// Opacité d'un verre **statique** (aucun `BackdropFilter`).
   static const double staticOpacity = 0.55;
 
-  /// Opacité d'un verre **renforcé** : surface nettement lisible sur le
+  /// Opacité d'un verre **renforcé** : surface franchement lisible sur le
   /// dégradé (blocs denses : sections de la page boutique, listes de cartes).
-  static const double strongOpacity = 0.68;
+  /// 0.94 = la carte reste très légèrement translucide mais se lit comme une
+  /// vraie surface, y compris en mode sombre (où 0.68 se confondait avec le
+  /// fond).
+  static const double strongOpacity = 0.94;
 
   /// Rayons du verre.
   static const double cardRadius = 20; // cartes
@@ -110,9 +113,9 @@ class GlassContainer extends StatelessWidget {
     this.shadow,
   });
 
-  /// Variante « verre renforcé » : plus opaque (0.68) et **sans flou**, pour
-  /// les blocs qui doivent rester franchement visibles sur le dégradé
-  /// (sections denses, cartes empilées). Le rendu reste translucide.
+  /// Variante « verre renforcé » : voile à 0.94 et **sans flou**, pour les
+  /// blocs qui doivent rester franchement visibles sur le dégradé (sections
+  /// denses, cartes empilées). Transparence conservée mais sans ambiguïté.
   const GlassContainer.strong({
     super.key,
     required this.child,
