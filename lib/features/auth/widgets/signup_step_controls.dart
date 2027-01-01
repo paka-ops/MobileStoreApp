@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 
-import 'package:mobile_store_app/core/widgets/buttons/app_button.dart';
+import 'package:mobile_store_app/core/constants/app_spacing.dart';
+import 'package:mobile_store_app/shared/widgets/layout/auth_hero_shell.dart';
 
 /// ============================================================================
 /// SIGNUP STEP CONTROLS — boutons du parcours d'inscription.
 ///
-///   • « Retour » (secondaire, 48 px) à partir de la deuxième étape
-///   • « Suivant » / « Terminer l'inscription » (primaire, 48 px, flex 2)
-///   • Espacement 15 px entre les deux, 30 px au-dessus du bloc
+///   • « Retour » (`AppButton.secondary`) à partir de la deuxième étape
+///   • « Suivant » / « Terminer l'inscription » (`AppButton.primary`, flex 2)
+///   • `Spacing.xl` au-dessus du bloc, `Spacing.smd` entre les deux boutons
 ///
-/// Pendant l'envoi, le bouton primaire affiche son loader et est désactivé :
-/// c'est exactement le comportement d'origine.
+/// Pendant l'envoi, le bouton primaire affiche le loader de `AppButton` et est
+/// désactivé : c'est exactement le comportement d'origine.
 /// ============================================================================
 class SignupStepControls extends StatelessWidget {
   /// Étape courante (0 → 2).
@@ -38,23 +39,22 @@ class SignupStepControls extends StatelessWidget {
     final bool isLastStep = currentStep == 2;
 
     return Padding(
-      padding: const EdgeInsets.only(top: 30),
+      padding: const EdgeInsets.only(top: Spacing.xl),
       child: Row(
         children: [
           if (currentStep > 0)
             Expanded(
-              child: AppButton.secondary(
+              flex: 1,
+              child: AuthSecondaryButton(
                 label: "Retour",
-                height: 48,
                 onPressed: onCancel,
               ),
             ),
-          if (currentStep > 0) const SizedBox(width: 15),
+          if (currentStep > 0) const SizedBox(width: Spacing.smd),
           Expanded(
             flex: 2,
-            child: AppButton.primary(
+            child: AuthPrimaryButton(
               label: isLastStep ? "Terminer l'inscription" : "Suivant",
-              height: 48,
               isLoading: isLoading,
               onPressed: isLoading ? null : onContinue,
             ),

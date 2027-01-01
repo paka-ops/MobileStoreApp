@@ -1,3 +1,202 @@
+# 🔎 Passe 11 — Opacité du verre corrigée partout
+
+- **Cause** : le verre travaillait à 0.18 (flouté) / 0.62 (statique) avec une
+  bordure à 12 % → sur le dégradé lavande, toutes les cartes, barres et panneaux
+  paraissaient **invisibles**, particulièrement en mode sombre.
+- **`GlassConfig`** : `cardOpacity` et `staticOpacity` = **0.94**,
+  `strongOpacity` = **0.96** ; la borne haute d'opacité passe à 1.0.
+- **`GlassContainer`** : teinte par défaut `c.cardElevated` (blanc en clair,
+  `#2C2C2E` en sombre) et bordure par défaut `c.glassBorder` (85 %, nette) ;
+  liseré interne adouci (0.10 / 0.04).
+- **`DashColors`** : `glassFill` et `glassFillSolid` à **0.94**,
+  `glassBorder` à **85 %**, `glassField` à 90 % (85 % en sombre).
+- **`AppCard`** : teinte `c.cardElevated` par défaut ; `AuthPanel` ne force plus
+  `c.card`.
+- **Concerne donc** : toutes les `AppCard`, panneaux d'entrée, dialog, bottom
+  sheet, barre de navigation flottante, barre d'onglets, en-tête de marque,
+  boutons secondaires, boutons d'icône, `OrderCard`, cartes de section de la
+  page boutique, et les ~40 écrans passés en `c.glassFillSolid`.
+- **Ajustés aussi** : barres de filtres (historique, dépenses, stock, retraits)
+  passées de `card` 72 % à `glassFillSolid` ; `history_nav_bar` aligné ;
+  feuille et pastilles de l'accueil (mode sombre) remontées à 0.42 / 0.22.
+- `GLASSMORPHISM.md` mis à jour (valeurs + justification).
+
+---
+
+# 💸 Passe 10 — Mode emprunt : encaisser une commande CREDIT depuis l'historique
+
+- **`OrderCard`** (`order_story/widgets/order_card.dart`) : nouveau callback
+  `onValidateCredit`. Une commande au statut **`CREDIT`** (achat sous prêt)
+  affiche, dans son panneau déplié, l'action **« Encaisser le paiement »**
+  (`AppButton.soft`, teinte `success`) + une ligne d'explication
+  « Commande sous prêt : le passage en « Validé » solde l'impayé ».
+- **`OrderStoryScreen`** : `_confirmValidateCredit(order)` — dialogue de
+  confirmation (icône `price_check`, montant de la commande) qui appelle
+  `OrderService.changeOrderStatus(OrderStatus.VALIDATED.name, orderId, context)`.
+- Après succès : `order.status = updated.status` sur l'instance locale (produits
+  et contenus déjà chargés conservés), `_runFilterLogic()` réapplique le filtre,
+  message « Paiement encaissé — commande validée ». En cas de refus :
+  « Opération refusée ».
+- Droits : l'action est proposée au **propriétaire** de la boutique et au
+  **vendeur** qui a enregistré la commande (même règle que les autres actions
+  de la carte).
+- Les impayés (rapport général, écran « Impayés ») se mettent à jour
+  naturellement puisque la commande n'est plus au statut `CREDIT`.
+
+---
+
+# 👁️ Passe 9 — Sections de la page boutique lisibles en verre
+
+- **Problème** : `_buildEmployeeSection` (et toutes les `_sectionCard` de
+  `store_detail_screen.dart`) passaient par un verre flouté à 0.18 → carte
+  quasi invisible sur le dégradé + les halos.
+- **Nouvelle variante `GlassContainer.strong`** : voile à
+  `GlassConfig.strongOpacity` (**0.94**), **sans** `BackdropFilter` (coût nul),
+  teinte `c.cardElevated` (blanc en clair, `#2C2C2E` en sombre), bordure 1 px
+  `c.border` et ombre douce → surface immédiatement lisible dans les deux
+  thèmes, tout en restant légèrement translucide.
+- `_sectionCard` utilise désormais cette variante : la section « Équipe de
+  vente » (avatars, bouton « Ajouter », état vide) est nettement visible.
+- État vide de la section : icône à 75 % d'opacité (au lieu de 50 %).
+- `GLASSMORPHISM.md` documente la variante et son usage.
+
+---
+
+# 🧊 Passe 8 — Glassmorphism sur toute l'interface
+
+- **Nouveau socle** `GlassContainer` (+ `GlassConfig`, `GlassHaloBackground`)
+  dans `lib/core/widgets/glass/glass_container.dart` : flou `ImageFilter.blur`
+  sigma 15, voile translucide de la couleur du thème (0.10–0.25), bordure 1 px à
+  12 %, rayons 20 / 999, **aucune ombre portée**.
+- **Palette intacte** : ajout de tokens dérivés dans `DashColors`
+  (`glassTint`, `glassFill`, `glassFillSolid`, `glassBorder`, `glassField`) —
+  uniquement des versions translucides des couleurs existantes.
+- **Halos d'arrière-plan** branchés une fois dans `AppBackground` (violet / rose
+  à 10–20 %) : sans eux, le flou serait invisible sur un fond uni.
+- **Surfaces converties** : `AppCard` (rayon 20, sans ombre), barre de navigation
+  flottante, barre d'onglets, en-tête de marque, dialogs et bottom sheets, cartes
+  de section de la page boutique, carte boutique du tableau de bord, champs de
+  saisie (`c.glassField`, rayon 20), boutons secondaires.
+- **~40 écrans** : les cartes maison passent en verre statique
+  (`color: c.card` → `c.glassFillSolid`) et les ombres lourdes sont supprimées.
+- **Ancrages opaques conservés** : CTA primaires, bouton flottant, badges,
+  icônes actives.
+- **Performance** : `BackdropFilter` réservé aux parents / barres fixes /
+  éléments clés ; `GlassContainer(blurred: false)` pour les listes ;
+  interrupteur global `GlassConfig.blurEnabled`.
+- Détail et recettes de migration : `GLASSMORPHISM.md`.
+
+---
+
+# 🔴 Passe 7 — Icône rouge/blanche + accueil en verre dépoli
+
+- **Nouvelle icône 3D** : toiture **rouge vif** `#E8272C`, **murs blancs**, porte
+  rouge, vitrine gris froid. Fond détouré (`floodfill` fin 1,2 % pour ne pas
+  manger les murs blancs clairs), export 1 024 px (bundle) + 4 096 px.
+- **Pastille de l'emblème** : `c.fill` au lieu de `c.card` — les murs blancs se
+  détachent de la surface.
+- **Accueil : effet de transparence** (`AuthHeroShell(frosted: true)`) — feuille
+  de verre dépoli (`ClipRRect` + `BackdropFilter` flou 22 px + voile
+  `Colors.white` 55 % / 6 % en sombre + liseré clair + ombre de feuille), coins
+  supérieurs `AppRadius.xxl`.
+- **Deux halos** violet / rose placés derrière la feuille pour rendre le flou
+  lisible.
+- **Pastilles d'informations en verre** : `AuthInfoBar(glass: true)`.
+- **Emblème en verre** sur l'accueil : `AuthStoreEmblem(glass: true)`.
+- Connexion et inscription inchangées (panneau `AppCard` opaque).
+- Aperçu clair + sombre mis à jour, détail dans `AUTH_HERO_UI.md`.
+
+---
+
+# 🎨 Passe 6 — Écrans d'entrée réellement alignés sur la page boutique
+
+- **Plus aucune palette parallèle** : `AuthPalette`, `authInputDecoration`,
+  `AuthHeroBackdrop`, `kAuthFieldGap` et `kAuthScreenPadding` sont supprimés.
+  Les trois écrans d'entrée utilisent les primitives de `store_detail_screen.dart`.
+- **Fond** : `AppBackground` (dégradé lavande `#E8E4F3 → #F5F5F7 → #FAFAFA`,
+  sombre `#1B1826 → #121214`) via `Scaffold` transparent.
+- **Cartes** : `AppCard` (rayon 16, `c.softShadow`, bordure transparente) pour
+  le panneau de connexion et le `Stepper` d'inscription.
+- **CTA** : `AppButton.primary` (pilule encre `c.buttonPrimary`) et
+  `AppButton.secondary` (bordure `c.border` 1.4 px) — fin des boutons bleus.
+- **Champs** : `AppTextField` du socle (fond `c.fill`, rayon 16, focus violet).
+- **Typographie** : `AppTextStyles.h1 / subtitle / caption / chip / brand`.
+- **Couleurs** : `DashColors(context)` → **la bascule clair / sombre est de
+  nouveau proposée** sur les trois écrans (`AuthHeroThemeToggle` sur
+  `appDarkMode`) et fonctionne comme sur la page boutique.
+- **Emblème 3D** conservé, désormais posé sur une pastille `c.card` (aucun halo).
+- **Infos clés** : `SoftChip` (pastille `c.primarySoft` + bordure `c.primary`
+  18 %) au lieu des chips maison.
+- **Barre haute** : `AppIconButton` circulaire du design system.
+- Détail : `AUTH_HERO_UI.md`.
+
+---
+
+# 🖤 Passe 5 — Écrans d'entrée « sombre professionnel »
+
+- **Nouvelle palette dédiée** `AuthPalette` (hors `DashColors`) : fond graphite
+  `#0F1115` → `#16181D`, surfaces `#15181E`, bordures `#262B33`, textes
+  `#F4F6F9` / `#9AA1AC` / `#6B7280`, **un seul accent bleu** `#3B82F6`.
+- **Fin des codes « grand public »** : plus de pilules (rayon 100), plus de
+  verre dépoli (`BackdropFilter`), plus de halos ni de dégradés pastel. Rayons
+  12 (boutons) / 16 (panneaux) / 10 (pastilles).
+- **Emblème 3D conservé**, désormais posé à nu sur le graphite (sans halo) :
+  132 px accueil, 96 connexion, 76 inscription.
+- **CTA revus** : `AuthPrimaryButton` (aplat accent, texte blanc) et
+  `AuthSecondaryButton` (surface + bordure 1 px) remplacent les pilules
+  encre/verre.
+- **Champs unifiés** : `authInputDecoration` (surface `#101317`, bordure 1 px,
+  focus accent) remplace `AppTextField` et `_inputStyle` sur ces trois écrans ;
+  le socle `AppTextField` n'est pas modifié.
+- **Sous-arbre forcé en thème sombre** (`buildAppTheme(true)`) pour que champs,
+  `Stepper` et snackbars restent lisibles sur le graphite.
+- **Bascule de thème retirée** des écrans d'entrée (le graphite est
+  indépendant du thème) ; elle reste disponible sur le tableau de bord (`appDarkMode`).
+- Widgets ajoutés au socle : `AuthPanel`, `AuthPrimaryButton`,
+  `AuthSecondaryButton`, `authInputDecoration`, `AuthProgressBar`,
+  `AuthInfoBar`, `AuthPalette`. Retirés : `AuthGlassPanel`, `AuthGlassButton`,
+  `AuthPillButton`, `AuthHeroThemeToggle`, `SignupProgressBar`,
+  `WelcomeHighlightsBar`.
+- Détail : `AUTH_HERO_UI.md`.
+
+---
+
+# 🖼️ Passe 4 — Écrans d'entrée « héro immersif » (palette boutique)
+
+- **Nouveau socle** `lib/shared/widgets/layout/auth_hero_shell.dart` :
+  `AuthHeroShell`, `AuthHeroBackdrop`, `AuthHeroBrandMark`,
+  `AuthHeroIconButton` / `AuthHeroBackButton` / `AuthHeroThemeToggle`,
+  `AuthPillButton`, `AuthGlassButton`, `AuthGlassPanel`, `AuthLegalText`.
+- **Accueil, connexion et inscription** recomposés sur la maquette de référence
+  (illustration plein cadre, titre centré, CTA pilule, second CTA en verre,
+  mention légale) avec la **palette de la page boutique** (lavande / violet /
+  encre) — le vert de la maquette est remplacé par les jetons `DashColors`.
+- **Aucune image de fond** : l'illustration a été retirée. Le décor des trois
+  écrans est désormais un **dégradé de marque** (lavande `#E8E4F3` → `#F5F5F7`
+  en clair, `#1B1826` → `#121214` en sombre) avec deux halos radiaux diffus
+  (violet en haut, rose en bas à gauche).
+- **Emblème 3D « store icon »** : `AuthStoreEmblem` affiche une icône 3D de
+  boutique **détourée** (`assets/images/store_icon_3d.png`, 1 024², alpha) sur un
+  halo violet — 156 px accueil, 104 connexion, 84 inscription. Version **4K
+  carré** fournie à part : `assets/images/store_icon_3d_4k.png` (4 096²,
+  transparent), décodage à la taille affichée (`cacheWidth`).
+- `assets/images/auth_hero.jpg` supprimé, retiré de `pubspec.yaml` :
+  plus aucun bitmap chargé (`kAuthHeroAsset` et le `cacheWidth` disparaissent).
+- **UI transparente** : panneaux, bandeaux, CTA secondaires, pastilles et
+  champs passent en verre translucide (`BackdropFilter` σ = 22, blanc 42 % en
+  clair / 10 % en sombre) ; seul le CTA principal reste opaque.
+  `AppTextField` gagne un paramètre optionnel `fillColor` (aucun autre écran
+  impacté) et le `Material` du `Stepper` d'inscription devient transparent.
+- **CTA « Créer un compte »** ajouté sous le bouton de connexion (second bouton
+  de la maquette) : même parcours que depuis l'accueil.
+- **Suppressions** : `features/welcome/widgets/welcome_hero.dart`,
+  `features/auth/widgets/login_header.dart`,
+  `features/auth/widgets/signup_header.dart` (contenu repris par le socle).
+- Aucun changement de logique (contrôleurs, messages, navigation identiques).
+- Détail : `AUTH_HERO_UI.md`.
+
+---
+
 # 🎨 Passe 3 — Palette « Calm Premium » + correctifs pixel overflow
 
 ## 🏗️ Migration d'architecture (novembre 2026) — `core / shared / features`

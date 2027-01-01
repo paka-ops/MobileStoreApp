@@ -101,6 +101,7 @@ class ChatFab extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: g,
             borderRadius: BorderRadius.circular(AppRadius.button),
+            // Seul élément flottant conservé avec une ombre : point d'ancrage.
             boxShadow: c.floatingShadow,
           ),
           child: Row(

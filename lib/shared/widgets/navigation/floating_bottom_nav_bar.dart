@@ -6,14 +6,16 @@ import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
 import 'package:mobile_store_app/core/utils/formatters.dart';
+import 'package:mobile_store_app/core/widgets/glass/glass_container.dart';
 
 /// ============================================================================
 /// FLOATING BOTTOM NAV BAR — barre de navigation flottante du design system.
 ///
-///   • Container flottant, rayon `AppRadius.navPill`, surface claire
+///   • Barre flottante **en verre** (`GlassContainer.pill`) : flou 15 px sur le
+///     contenu qui défile derrière, voile `c.glassFill`, bordure 1 px à 12 %
 ///   • Marges : 24 px horizontal, 16 px bas
-///   • Icônes grises ; l'active passe en encre sur une pilule gris clair
-///   • Ombre très diffuse (blur 28, y 12)
+///   • Icônes grises ; l'active passe en encre sur une pilule `c.navPill`
+///   • Aucune ombre lourde (le verre se détache par sa bordure)
 ///   • Badges circulaires rouges avec liseré de la surface
 ///
 ///   FloatingBottomNavBar(
@@ -83,21 +85,12 @@ class FloatingBottomNavBar extends StatelessWidget {
       top: false,
       child: Padding(
         padding: margin,
-        child: Container(
-          height: height,
+        child: GlassContainer.pill(
           padding: const EdgeInsets.symmetric(horizontal: 10),
-          decoration: BoxDecoration(
-            color: background ?? c.navSurface,
-            borderRadius: BorderRadius.circular(AppRadius.navPill),
-            boxShadow: [
-              BoxShadow(
-                color: c.navShadowColor,
-                blurRadius: 28,
-                offset: const Offset(0, 12),
-              ),
-            ],
-          ),
-          child: Row(
+          tint: background ?? c.glassTint,
+          child: SizedBox(
+            height: height,
+            child: Row(
             children: List.generate(items.length, (index) {
               final bool selected = currentIndex == index;
               final FloatingNavItem item = items[index];
@@ -198,7 +191,8 @@ class FloatingBottomNavBar extends StatelessWidget {
                   ),
                 ),
               );
-            }),
+              }),
+            ),
           ),
         ),
       ),

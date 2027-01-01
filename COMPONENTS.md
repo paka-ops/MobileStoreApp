@@ -141,3 +141,33 @@ Convention actions : `Row` avec `Expanded` + `SizedBox(width: 10)`.
 - `AppSizes.buttonHeight(52) inputHeight(56) appBarHeight(64) bottomNavHeight(68) touchTarget(48)…`
 - `AppDurations.instant/fast/normal/medium/slow/page(350ms)/shimmer`
 - `AppCurves.standard/entrance/exit/emphasized/press`
+
+## Écrans d'entrée — `shared/widgets/layout/auth_hero_shell.dart`
+
+Coque des trois écrans d'entrée. **Aucun style propre** : elle compose les
+primitives du design system (`AppBackground`, `AppCard`, `AppButton`,
+`AppTextField`, `AppTextStyles`, `DashColors`, `Spacing`, `AppRadius`) comme le
+fait `store_detail_screen.dart`. Détail : `AUTH_HERO_UI.md`.
+
+| Widget | Usage |
+|---|---|
+| `AuthHeroShell(title, subtitle, child?, actions, legalText?, emblem?)` | coque complète de l'écran |
+| `AuthHeroBrandMark(caption?)` | pastille logo + « BouTiKa » |
+| `AuthHeroBackButton` / `AuthHeroIconButton` | `AppIconButton` (retour) |
+| `AuthHeroThemeToggle` | bascule `appDarkMode` |
+| `AuthPrimaryButton` / `AuthSecondaryButton` | `AppButton.primary` / `.secondary` |
+| `AuthPanel(child)` | `AppCard` du design system |
+| `AuthLegalText(text)` | mention légale |
+| `AuthStoreEmblem(size)` | emblème 3D sur pastille |
+| `AuthProgressBar` / `AuthInfoBar` | progression / pastilles d'informations |
+
+## Verre dépoli — `core/widgets/glass/glass_container.dart`
+
+| Élément | Usage |
+|---|---|
+| `GlassContainer(child, radius, tint, tintOpacity, sigma, blurred)` | toute surface en verre (cartes, panneaux, barres) |
+| `GlassContainer.pill(...)` | pilules : navigation flottante, onglets, en-tête, boutons |
+| `GlassConfig.sigma / blurEnabled` | réglages globaux du flou |
+| `GlassHaloBackground()` | halos doux derrière le contenu (branchés dans `AppBackground`) |
+
+Détail et recettes de migration : `GLASSMORPHISM.md`.

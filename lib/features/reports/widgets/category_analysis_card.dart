@@ -39,10 +39,9 @@ class CategoryAnalysisCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: colors.card,
+        color: colors.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: colors.border),
-        boxShadow: colors.cardShadow,
       ),
       child: Column(
         children: [

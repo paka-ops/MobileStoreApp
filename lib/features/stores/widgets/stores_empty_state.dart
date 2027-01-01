@@ -44,7 +44,6 @@ class StoresEmptyState extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: colors.primarySoft,
-                boxShadow: colors.cardShadow,
               ),
               child: Icon(
                 Icons.storefront_rounded,

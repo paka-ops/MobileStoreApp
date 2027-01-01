@@ -67,6 +67,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/boutika.png
+    - assets/images/store_icon_3d.png
     - assets/sounds/payement.mp3
     - assets/sounds/press.mp3
     - assets/sounds/press.wav

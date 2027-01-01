@@ -62,7 +62,6 @@ class AppBottomNav extends StatelessWidget {
           decoration: BoxDecoration(
             color: c.navSurface,
             borderRadius: BorderRadius.circular(AppRadius.navPill),
-            boxShadow: c.floatingShadow,
           ),
           child: Row(
             children: List.generate(items.length, (index) {

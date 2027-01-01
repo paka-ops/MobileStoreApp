@@ -151,11 +151,12 @@ class _AppButtonState extends State<AppButton> {
         fg = widget.foreground ?? c.buttonOnPrimary;
         break;
       case _AppButtonVariant.secondary:
-        bg = widget.background ?? Colors.transparent;
+        // Verre : voile translucide de la surface, bordure 1 px à 12 %.
+        bg = widget.background ?? c.glassFill;
         fg = widget.foreground ?? c.textPrimary;
         border = Border.all(
-          color: widget.borderColor ?? c.border,
-          width: 1.4,
+          color: widget.borderColor ?? c.glassBorder,
+          width: 1,
         );
         break;
       case _AppButtonVariant.soft:
@@ -172,15 +173,13 @@ class _AppButtonState extends State<AppButton> {
         break;
     }
 
-    final bool transparentVariant =
-        widget.variant == _AppButtonVariant.ghost ||
-            widget.variant == _AppButtonVariant.secondary;
+    final bool transparentVariant = widget.variant == _AppButtonVariant.ghost;
 
     final Color disabledBg =
         transparentVariant ? Colors.transparent : bg.withValues(alpha: 0.45);
-    final Color disabledFg = transparentVariant
-        ? fg.withValues(alpha: 0.45)
-        : c.onPrimary.withValues(alpha: 0.8);
+    final Color disabledFg = widget.variant == _AppButtonVariant.primary
+        ? c.onPrimary.withValues(alpha: 0.8)
+        : fg.withValues(alpha: 0.55);
 
     final TextStyle textStyle = AppTextStyles.button.copyWith(
       color: enabled ? fg : disabledFg,
@@ -289,9 +288,8 @@ class AppIconButton extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: background ?? c.card,
+          color: background ?? c.glassFillSolid,
           shape: BoxShape.circle,
-          boxShadow: c.cardShadow,
         ),
         child: Icon(
           icon,
@@ -343,9 +341,8 @@ class AppBackButton extends StatelessWidget {
         width: AppSizes.iconButtonSize,
         height: AppSizes.iconButtonSize,
         decoration: BoxDecoration(
-          color: c.card,
+          color: c.glassFillSolid,
           shape: BoxShape.circle,
-          boxShadow: c.cardShadow,
         ),
         child: Icon(
           Icons.arrow_back_ios_new_rounded,

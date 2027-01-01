@@ -20,6 +20,7 @@ import 'package:mobile_store_app/core/widgets/cards/app_card.dart';
 import 'package:mobile_store_app/core/widgets/common/primitives.dart';
 import 'package:mobile_store_app/core/widgets/dialogs/app_dialog.dart';
 import 'package:mobile_store_app/core/widgets/inputs/app_text_field.dart';
+import 'package:mobile_store_app/core/widgets/glass/glass_container.dart';
 import 'package:mobile_store_app/shared/widgets/loading/boutika_loader.dart';
 import 'package:mobile_store_app/shared/widgets/ui_kit.dart';
 import 'package:mobile_store_app/features/categories/category_detail_screen.dart';
@@ -330,7 +331,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                 leading: Container(
                   padding: const EdgeInsets.all(Spacing.sm),
                   decoration: BoxDecoration(
-                    color: colors.card,
+                    color: colors.glassFillSolid,
                     borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                   child: Icon(Icons.storefront_outlined,
@@ -409,13 +410,19 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
     required Widget child,
     EdgeInsetsGeometry? margin,
   }) {
-    return Container(
+    // Carte de section en verre RENFORCÉ : sur le dégradé + les halos, un verre
+    // à 0.18 devenait quasi invisible (section « Équipe de vente » illisible),
+    // et 0.68 restait trop discret — surtout en mode sombre (carte #1C1C1E sur
+    // fond #121214). On monte à 0.94, avec bordure pleine et ombre douce : la
+    // section se lit immédiatement, tout en gardant la teinte translucide.
+    return GlassContainer.strong(
       margin: margin ?? const EdgeInsets.fromLTRB(16, 0, 16, 16),
-      decoration: BoxDecoration(
-        color: colors.card,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        boxShadow: colors.softShadow,
-      ),
+      radius: AppRadius.xl,
+      // `cardElevated` : blanc en clair, #2C2C2E en sombre — sans cette teinte,
+      // la carte (#1C1C1E sur fond #121214) restait indiscernable de nuit.
+      tint: colors.cardElevated,
+      borderColor: colors.border,
+      shadow: colors.softShadow,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -876,7 +883,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                   children: [
                     Icon(Icons.person_add_alt_1_outlined,
                         color: colors.textSecondary
-                            .withValues(alpha: 0.5),
+                            .withValues(alpha: 0.75),
                         size: 32),
                     const SizedBox(height: 8),
                     Text(
@@ -906,7 +913,6 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                           // Bouton circulaire d'action : encre + icône claire.
                           color: colors.ink,
                           shape: BoxShape.circle,
-                          boxShadow: colors.softShadow,
                         ),
                         child: Icon(Icons.add_rounded,
                             color: colors.onInk, size: 21),
@@ -993,7 +999,6 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                 // Bouton d'action « + » : pilule encre, icône et texte clairs.
                 color: colors.ink,
                 borderRadius: BorderRadius.circular(AppRadius.pill),
-                boxShadow: colors.softShadow,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

@@ -6,6 +6,7 @@ import '../../theme/app_text_styles.dart';
 import '../../theme/app_decorations.dart';
 import '../../services/sound_service.dart';
 import '../common/primitives.dart';
+import '../glass/glass_container.dart';
 
 /// ============================================================================
 /// APP CARD — conteneur premium (surface, bordure fine, ombre douce).
@@ -14,6 +15,12 @@ import '../common/primitives.dart';
 ///   AppCard(onTap: ..., child: ...)        // cliquable + micro-interaction
 ///   AppCard.outlined(child: ...)           // variante bordure visible
 ///   AppCard.filled(child: ...)             // variante fond légèrement teinté
+///
+/// Depuis la passe glassmorphism, une carte est une **surface en verre**
+/// (`GlassContainer`) : flou 15 px sur le fond, voile `c.glassFill` (0.18),
+/// bordure 1 px `c.glassBorder`, rayon 20 et **aucune ombre portée**.
+/// Dans une longue liste, passer `glass: false` (verre statique, sans
+/// `BackdropFilter`) pour préserver les performances.
 /// ============================================================================
 class AppCard extends StatelessWidget {
   final Widget child;
@@ -23,6 +30,10 @@ class AppCard extends StatelessWidget {
   final double radius;
   final Color? color;
   final Color? borderColor;
+
+  /// `true` (défaut) : surface en verre floutée. `false` : verre statique
+  /// (translucide mais sans `BackdropFilter`) — recommandé dans les listes.
+  final bool glass;
 
   /// null → ombre standard du thème ; liste vide → pas d'ombre.
   final List<BoxShadow>? shadow;
@@ -34,11 +45,12 @@ class AppCard extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     this.padding = const EdgeInsets.all(20),
-    this.radius = AppRadius.lg,
+    this.radius = AppRadius.xl,
     this.color,
     this.borderColor,
     this.shadow,
     this.borderWidth = 1,
+    this.glass = true,
   });
 
   /// Variante « outline » : bordure visible, pas d'ombre.
@@ -48,11 +60,12 @@ class AppCard extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     this.padding = const EdgeInsets.all(20),
-    this.radius = AppRadius.lg,
+    this.radius = AppRadius.xl,
     this.color,
     this.borderColor,
   })  : shadow = const [],
-        borderWidth = 1.3;
+        borderWidth = 1.3,
+        glass = true;
 
   /// Variante « filled » : fond légèrement différent, ni ombre ni bordure.
   const AppCard.filled({
@@ -61,36 +74,48 @@ class AppCard extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     this.padding = const EdgeInsets.all(20),
-    this.radius = AppRadius.lg,
+    this.radius = AppRadius.xl,
     this.color,
   })  : shadow = const [],
         borderColor = Colors.transparent,
-        borderWidth = 0;
+        borderWidth = 0,
+        glass = true;
 
   @override
   Widget build(BuildContext context) {
     final c = DashColors(context);
 
     final List<BoxShadow>? effectiveShadow =
-        (shadow != null && shadow!.isEmpty) ? null : (shadow ?? c.cardShadow);
-
-    final Decoration decoration = BoxDecoration(
-      color: color ?? c.card,
-      borderRadius: BorderRadius.circular(radius),
-      border: borderWidth > 0
-          ? Border.all(
-              color: borderColor ?? c.border,
-              width: borderWidth,
-            )
-          : null,
-      boxShadow: effectiveShadow,
-    );
+        (shadow != null && shadow!.isEmpty) ? null : shadow;
 
     final Widget content = Padding(padding: padding, child: child);
 
-    if (onTap == null && onLongPress == null) {
-      return DecoratedBox(decoration: decoration, child: content);
-    }
+    // Verre : voile translucide + bordure 1 px + flou (aucune ombre par défaut).
+    final Widget surface = glass
+        ? GlassContainer(
+            radius: radius,
+            padding: padding,
+            tint: color ?? c.cardElevated,
+            borderColor: borderColor ?? c.glassBorder,
+            shadow: effectiveShadow,
+            child: child,
+          )
+        : DecoratedBox(
+            decoration: BoxDecoration(
+              color: color ?? c.card,
+              borderRadius: BorderRadius.circular(radius),
+              border: borderWidth > 0
+                  ? Border.all(
+                      color: borderColor ?? c.border,
+                      width: borderWidth,
+                    )
+                  : null,
+              boxShadow: effectiveShadow,
+            ),
+            child: content,
+          );
+
+    if (onTap == null && onLongPress == null) return surface;
 
     return PressableScale(
       onTap: onTap,
@@ -98,15 +123,11 @@ class AppCard extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-                enableFeedback: false,
-
+          enableFeedback: false,
           borderRadius: BorderRadius.circular(radius),
           onTap: SoundService.press(onTap),
           onLongPress: onLongPress,
-          child: Ink(
-            decoration: decoration,
-            child: content,
-          ),
+          child: surface,
         ),
       ),
     );
@@ -298,7 +319,7 @@ class InfoTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: c.border),
       ),

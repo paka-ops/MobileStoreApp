@@ -260,7 +260,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: c.card,
+            color: c.glassFillSolid,
             borderRadius: BorderRadius.circular(AppRadius.sm),
             border: Border.all(color: c.border),
           ),
@@ -298,7 +298,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: c.card,
+          color: c.glassFillSolid,
           borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(color: c.border),
         ),
@@ -421,7 +421,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: c.border),
       ),
@@ -527,7 +527,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: c.border),
       ),

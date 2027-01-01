@@ -11,6 +11,10 @@ import '../../theme/app_colors.dart';
 /// Design uniquement : la validation et les contrôleurs restent la propriété
 /// des écrans (aucune logique ici).
 ///
+/// Glassmorphism : fond translucide (`c.glassField`), rayon 20 et bordure de
+/// focus 1.4 px `c.primary`. Pas de `BackdropFilter` par champ (perf) : un
+/// formulaire peut contenir 10 champs, le flou vient de la surface parente.
+///
 ///   AppTextField(
 ///     controller: nameController,
 ///     label: 'Nom du produit',
@@ -81,7 +85,7 @@ class AppTextField extends StatelessWidget {
         hintStyle: AppTextStyles.bodySecondary
             .copyWith(color: c.textSecondary, fontSize: 13.5),
         filled: true,
-        fillColor: c.fill,
+        fillColor: c.glassField,
         prefixIcon: icon != null
             ? Padding(
                 padding: const EdgeInsets.all(13),
@@ -92,27 +96,27 @@ class AppTextField extends StatelessWidget {
         contentPadding:
             const EdgeInsets.symmetric(vertical: 17, horizontal: 16),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           borderSide: const BorderSide(color: Colors.transparent),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           borderSide: const BorderSide(color: Colors.transparent),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           borderSide: BorderSide(color: c.primary, width: 1.4),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           borderSide: BorderSide(color: c.danger, width: 1.3),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           borderSide: BorderSide(color: c.danger, width: 1.5),
         ),
         disabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           borderSide: const BorderSide(color: Colors.transparent),
         ),
       ),
@@ -234,7 +238,7 @@ class FilterDateChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 13),
         decoration: BoxDecoration(
           color: c.fill,
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
         ),
         child: Row(
           children: [

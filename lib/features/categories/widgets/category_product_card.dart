@@ -60,7 +60,7 @@ class _CategoryProductCardState extends State<CategoryProductCard> {
       duration: const Duration(milliseconds: 220),
       curve: Curves.easeOut,
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(
           color: _expanded
@@ -68,7 +68,6 @@ class _CategoryProductCardState extends State<CategoryProductCard> {
               : c.border,
           width: _expanded ? 1.3 : 1,
         ),
-        boxShadow: c.cardShadow,
       ),
       child: Column(
         children: [

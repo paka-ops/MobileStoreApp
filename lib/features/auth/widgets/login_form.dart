@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
 
+import 'package:mobile_store_app/core/constants/app_spacing.dart';
 import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/widgets/inputs/app_text_field.dart';
 import 'package:mobile_store_app/features/auth/controllers/login_controller.dart';
+import 'package:mobile_store_app/features/auth/signup_screen.dart';
 import 'package:mobile_store_app/features/stores/stores_screen.dart';
+import 'package:mobile_store_app/shared/widgets/layout/auth_hero_shell.dart';
 import 'package:mobile_store_app/utils/message.dart';
-import 'package:mobile_store_app/shared/widgets/buttons/primary_button.dart';
 
 /// ============================================================================
 /// LOGIN FORM — formulaire de connexion (identifiant + mot de passe).
 ///
-/// Composition et géométrie identiques à l'écran d'origine :
-///   AppTextField (identifiant) · gap 14 · AppTextField (mot de passe, œil)
-///   · gap 28 · PrimaryButton « Se connecter » (hauteur pilule 52)
+/// Posé dans le `AuthPanel` de `LoginScreen`, il n'utilise que les primitives
+/// du design system :
+///   `AppTextField` (champ « Nom d'utilisateur »)
+///   · `Spacing.smd` · `AppTextField` (mot de passe, œil, focus violet)
+///   · `Spacing.xl` · `AuthPrimaryButton` (= `AppButton.primary`)
+///   · `Spacing.smd` · `AuthSecondaryButton` (= `AppButton.secondary`)
 ///
 /// Comportements conservés :
 ///   • champs et bouton désactivés pendant l'appel (`isLoading`)
@@ -64,49 +69,56 @@ class _LoginFormState extends State<LoginForm> {
 
   @override
   Widget build(BuildContext context) {
+    final DashColors c = DashColors(context);
+
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {
-        final DashColors colors = DashColors(context);
-
         return Form(
           key: _controller.formKey,
           child: Column(
             children: [
               AppTextField(
                 controller: _controller.usernameController,
-                enabled: !_controller.isLoading,
                 label: "Nom d'utilisateur",
-                hint: "Ex: jean.dupont",
-                icon: Icons.person_outline,
+                icon: Icons.person_outline_rounded,
+                enabled: !_controller.isLoading,
                 textInputAction: TextInputAction.next,
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: Spacing.smd),
               AppTextField(
                 controller: _controller.passwordController,
-                enabled: !_controller.isLoading,
-                obscure: _controller.isObscured,
                 label: "Mot de passe",
-                icon: Icons.lock_outline,
+                icon: Icons.lock_outline_rounded,
+                obscure: _controller.isObscured,
+                enabled: !_controller.isLoading,
                 suffix: IconButton(
-                enableFeedback: false,
-
+                  enableFeedback: false,
                   icon: Icon(
                     _controller.isObscured
-                        ? Icons.visibility_off
-                        : Icons.visibility,
-                    color: colors.textSecondary,
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
+                    color: c.textSecondary,
                     size: 20,
                   ),
                   onPressed: SoundService.press(_controller.toggleObscured),
                 ),
               ),
-              const SizedBox(height: 28),
-              PrimaryButton(
+              const SizedBox(height: Spacing.xl),
+              AuthPrimaryButton(
                 label: "Se connecter",
-                icon: Icons.login_rounded,
                 isLoading: _controller.isLoading,
                 onPressed: _handleLogin,
+              ),
+              const SizedBox(height: Spacing.smd),
+              AuthSecondaryButton(
+                label: "Créer un compte",
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const EmployerFormPage(),
+                  ),
+                ),
               ),
             ],
           ),

@@ -94,7 +94,6 @@ class FloatingRatingCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: background ?? c.card,
             borderRadius: BorderRadius.circular(AppRadius.lg),
-            boxShadow: c.floatingShadow,
           ),
           child: compact ? _buildCompact(c) : _buildFull(c),
         ),

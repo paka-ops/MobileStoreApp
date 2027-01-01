@@ -3,6 +3,10 @@
 ///
 /// Reprise à l'identique de la classe privée `_OrderCard` de l'écran
 /// d'origine : mêmes champs, mêmes animations, mêmes actions.
+///
+/// Ajout (mode emprunt) : une commande au statut `CREDIT` (achat sous prêt,
+/// non payée) expose l'action **« Encaisser le paiement »** qui la fait passer
+/// au statut `VALIDATED` via `OrderService.changeOrderStatus`.
 /// ============================================================================
 import 'package:flutter/material.dart';
 import 'package:mobile_store_app/core/constants/app_spacing.dart';
@@ -24,6 +28,11 @@ class OrderCard extends StatefulWidget {
   final DashColors c;
   final String userType;
   final VoidCallback onDelete;
+
+  /// Mode emprunt : appelé pour encaisser une commande au statut `CREDIT`
+  /// (passage en `VALIDATED`). `null` → l'action n'est pas proposée.
+  final VoidCallback? onValidateCredit;
+
   final double Function(Order) calculateTotal;
   final String Function(OrderStatus) getStatusLabel;
   final Color Function(OrderStatus) statusColor;
@@ -35,6 +44,7 @@ class OrderCard extends StatefulWidget {
     required this.c,
     required this.userType,
     required this.onDelete,
+    this.onValidateCredit,
     required this.calculateTotal,
     required this.getStatusLabel,
     required this.statusColor,
@@ -60,11 +70,17 @@ class _OrderCardState extends State<OrderCard> {
         (widget.userType == 'employer' &&
             order.status == OrderStatus.DELETION_PENDING);
 
+    // Mode emprunt : une commande CREDIT peut être encaissée (→ VALIDATED) par
+    // le propriétaire de la boutique ou par le vendeur qui l'a enregistrée.
+    final bool canValidateCredit = order.status == OrderStatus.CREDIT &&
+        widget.onValidateCredit != null &&
+        (widget.userType == 'employer' || username == order.maker['username']);
+
     return AnimatedContainer(
       duration: const Duration(milliseconds: 220),
       curve: Curves.easeOut,
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(
           color: _expanded
@@ -72,7 +88,6 @@ class _OrderCardState extends State<OrderCard> {
               : c.border,
           width: _expanded ? 1.3 : 1,
         ),
-        boxShadow: c.cardShadow,
       ),
       child: Column(
         children: [
@@ -336,6 +351,30 @@ class _OrderCardState extends State<OrderCard> {
                       ],
                     ),
                   ),
+
+                  // Action « mode emprunt » : encaisser une commande CREDIT.
+                  if (canValidateCredit) ...[
+                    const SizedBox(height: 12),
+                    Container(height: 1, color: c.border),
+                    const SizedBox(height: 12),
+                    AppButton.soft(
+                      label: "Encaisser le paiement",
+                      icon: Icons.price_check_rounded,
+                      color: c.success,
+                      softColor: c.successSoft,
+                      height: 46,
+                      onPressed: widget.onValidateCredit,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      "Commande sous prêt : le passage en « Validé » solde l'impayé.",
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.tileSubtitle.copyWith(
+                        color: c.textTertiary,
+                        fontSize: 11.5,
+                      ),
+                    ),
+                  ],
 
                   // Actions
                   if (canAct) ...[

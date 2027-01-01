@@ -39,7 +39,6 @@ class HistoryNavBar extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.xl),
-          boxShadow: c.softShadow,
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(AppRadius.xl),
@@ -49,7 +48,7 @@ class HistoryNavBar extends StatelessWidget {
               height: 48,
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: c.card.withValues(alpha: c.isDark ? 0.65 : 0.72),
+                color: c.glassFillSolid,
                 borderRadius: BorderRadius.circular(AppRadius.xl),
                 border: Border.all(
                   color: c.isDark

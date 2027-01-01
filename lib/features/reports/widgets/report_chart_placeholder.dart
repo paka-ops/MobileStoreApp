@@ -24,7 +24,7 @@ class ReportChartPlaceholder extends StatelessWidget {
     return Container(
       height: 200,
       decoration: BoxDecoration(
-        color: colors.card,
+        color: colors.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: colors.border),
       ),

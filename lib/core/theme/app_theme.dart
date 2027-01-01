@@ -289,7 +289,9 @@ ThemeData buildAppTheme(bool dark) {
         borderRadius: BorderRadius.circular(AppRadius.xl),
         side: BorderSide(color: border),
       ),
-      elevation: isDark ? 14 : 12,
+      // Glassmorphism : aucune ombre lourde, la surface se détache par sa
+      // bordure 1 px (cf. `GlassContainer`).
+      elevation: 0,
       titleTextStyle: AppTextStyles.h3.copyWith(
         fontSize: 17.5,
         color: textPrimary,
@@ -304,7 +306,8 @@ ThemeData buildAppTheme(bool dark) {
       modalBarrierColor: Colors.black.withValues(alpha: isDark ? 0.6 : 0.45),
       shape: RoundedRectangleBorder(borderRadius: AppRadius.rSheet),
       showDragHandle: false,
-      elevation: isDark ? 12 : 8,
+      // Glassmorphism : pas d'ombre portée sur les feuilles.
+      elevation: 0,
     ),
 
     bottomNavigationBarTheme: BottomNavigationBarThemeData(

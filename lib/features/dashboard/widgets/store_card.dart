@@ -10,6 +10,7 @@ import 'package:mobile_store_app/core/constants/app_spacing.dart';
 import 'package:mobile_store_app/core/services/sound_service.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_text_styles.dart';
+import 'package:mobile_store_app/core/widgets/glass/glass_container.dart';
 import 'package:mobile_store_app/features/dashboard/models/store_dash_data.dart';
 
 class StoreCard extends StatelessWidget {
@@ -49,13 +50,8 @@ class StoreCard extends StatelessWidget {
 
         borderRadius: BorderRadius.circular(22),
         onTap: SoundService.press(onTap),
-        child: Container(
-          decoration: BoxDecoration(
-            color: c.card,
-            borderRadius: BorderRadius.circular(AppRadius.xl),
-            border: Border.all(color: c.border, width: 1),
-            boxShadow: c.cardShadow,
-          ),
+        child: GlassContainer(
+          radius: AppRadius.xl,
           child: Column(
             children: [
               _buildHeader(c),
@@ -74,7 +70,8 @@ class StoreCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: c.primarySoft,
+        // Teinte de marque translucide : le verre de la carte reste visible.
+        color: c.primarySoft.withValues(alpha: c.isDark ? 0.45 : 0.55),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
       ),
       child: Row(
@@ -83,7 +80,7 @@ class StoreCard extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: c.card,
+              color: c.glassFillSolid,
               borderRadius: BorderRadius.circular(11),
               border: Border.all(color: c.border),
             ),
@@ -210,7 +207,7 @@ class StoreCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: c.card,
+              color: c.glassFillSolid,
               borderRadius: BorderRadius.circular(AppRadius.sm),
               border: Border.all(color: color.withValues(alpha: 0.2)),
             ),

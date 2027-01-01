@@ -50,13 +50,12 @@ class _RestockCardState extends State<RestockCard> {
       duration: const Duration(milliseconds: 220),
       curve: Curves.easeOut,
       decoration: BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(
           color: _expanded ? c.primary.withValues(alpha: 0.35) : c.border,
           width: _expanded ? 1.3 : 1,
         ),
-        boxShadow: c.cardShadow,
       ),
       child: Column(
         children: [

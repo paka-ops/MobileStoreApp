@@ -16,18 +16,16 @@ class AppDecorations {
   /// Carte du design system : surface + ombre douce, sans bordure visible.
   static BoxDecoration card(DashColors c, {double radius = AppRadius.lg}) =>
       BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(radius),
-        boxShadow: c.cardShadow,
       );
 
   /// Carte « flat » du design system : surface + ombre, zéro bordure.
   /// À privilégier pour les nouvelles cartes (CategoryCard, AppointmentCard…).
   static BoxDecoration softCard(DashColors c, {double radius = AppRadius.lg}) =>
       BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(radius),
-        boxShadow: c.cardShadow,
       );
 
   /// Carte flottante (au-dessus du contenu : rating card, price tag…).
@@ -36,14 +34,13 @@ class AppDecorations {
       BoxDecoration(
         color: color ?? c.card,
         borderRadius: BorderRadius.circular(radius),
-        boxShadow: c.floatingShadow,
       );
 
   /// Carte « outline » : bordure visible, pas d'ombre.
   static BoxDecoration cardOutlined(DashColors c,
       {double radius = AppRadius.lg, Color? borderColor}) =>
       BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: BorderRadius.circular(radius),
         border: Border.all(color: borderColor ?? c.border, width: 1.2),
       );
@@ -81,7 +78,7 @@ class AppDecorations {
 
   /// Sheet / modal arrondi en haut.
   static BoxDecoration sheet(DashColors c) => BoxDecoration(
-        color: c.card,
+        color: c.glassFillSolid,
         borderRadius: AppRadius.rSheet,
       );
 
@@ -95,7 +92,6 @@ class AppDecorations {
   static BoxDecoration floatingNav(DashColors c) => BoxDecoration(
         color: c.navSurface,
         borderRadius: BorderRadius.circular(AppRadius.navPill),
-        boxShadow: c.floatingShadow,
       );
 
   /// Carte « wash » : dégradé très pâle (teinte → blanc), texte encre.
@@ -104,7 +100,6 @@ class AppDecorations {
       BoxDecoration(
         gradient: c.wash(tint: tint),
         borderRadius: BorderRadius.circular(radius),
-        boxShadow: c.cardShadow,
       );
 
   /// Carte encre (surface forte, texte blanc) — usage rare et volontaire.
@@ -112,7 +107,6 @@ class AppDecorations {
       BoxDecoration(
         gradient: c.inkWash,
         borderRadius: BorderRadius.circular(radius),
-        boxShadow: c.floatingShadow,
       );
 }
 
