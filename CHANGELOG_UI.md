@@ -1,3 +1,25 @@
+# 💸 Passe 10 — Mode emprunt : encaisser une commande CREDIT depuis l'historique
+
+- **`OrderCard`** (`order_story/widgets/order_card.dart`) : nouveau callback
+  `onValidateCredit`. Une commande au statut **`CREDIT`** (achat sous prêt)
+  affiche, dans son panneau déplié, l'action **« Encaisser le paiement »**
+  (`AppButton.soft`, teinte `success`) + une ligne d'explication
+  « Commande sous prêt : le passage en « Validé » solde l'impayé ».
+- **`OrderStoryScreen`** : `_confirmValidateCredit(order)` — dialogue de
+  confirmation (icône `price_check`, montant de la commande) qui appelle
+  `OrderService.changeOrderStatus(OrderStatus.VALIDATED.name, orderId, context)`.
+- Après succès : `order.status = updated.status` sur l'instance locale (produits
+  et contenus déjà chargés conservés), `_runFilterLogic()` réapplique le filtre,
+  message « Paiement encaissé — commande validée ». En cas de refus :
+  « Opération refusée ».
+- Droits : l'action est proposée au **propriétaire** de la boutique et au
+  **vendeur** qui a enregistré la commande (même règle que les autres actions
+  de la carte).
+- Les impayés (rapport général, écran « Impayés ») se mettent à jour
+  naturellement puisque la commande n'est plus au statut `CREDIT`.
+
+---
+
 # 👁️ Passe 9 — Sections de la page boutique lisibles en verre
 
 - **Problème** : `_buildEmployeeSection` (et toutes les `_sectionCard` de

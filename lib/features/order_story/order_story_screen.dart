@@ -6,6 +6,11 @@
 ///   • `features/order_story/widgets/order_card.dart` (`OrderCard`)
 ///   • `features/order_story/widgets/order_verification_dialog.dart`
 ///     (`OrderVerificationDialog`, `OrderVerificationResult`)
+///
+/// Mode emprunt : une commande au statut `CREDIT` peut être encaissée depuis
+/// l'historique (`_confirmValidateCredit`) — `OrderService.changeOrderStatus`
+/// la fait passer en `VALIDATED`, donc elle sort des impayés. Le total, les
+/// produits et les contenus déjà chargés sont conservés.
 /// ============================================================================
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -779,6 +784,8 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
               c: c,
               userType: widget.userType,
               onDelete: () => _confirmDelete(filteredOrders[index]),
+              onValidateCredit: () =>
+                  _confirmValidateCredit(filteredOrders[index]),
               calculateTotal: _calculateTotal,
               getStatusLabel: _getStatusLabel,
               statusColor: (s) => _statusColor(c, s),
@@ -1227,6 +1234,128 @@ class _OrderStoryScreenState extends State<OrderStoryScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  // =====================================================================
+  // DIALOG — MODE EMPRUNT : encaisser une commande CREDIT
+  //
+  // Passe la commande de `CREDIT` (achat sous prêt, non payé) à `VALIDATED`
+  // via `OrderService.changeOrderStatus`, puis met à jour la liste locale.
+  // =====================================================================
+  void _confirmValidateCredit(Order order) {
+    final c = DashColors(context);
+    final double montant = _calculateTotal(order);
+
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        bool isSaving = false;
+
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) {
+            return AlertDialog(
+              backgroundColor: c.card,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.xl),
+                side: BorderSide(color: c.border),
+              ),
+              contentPadding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+              actionsPadding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: c.successSoft,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.price_check_rounded,
+                        color: c.success, size: 30),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(
+                    "Encaisser le paiement",
+                    style: AppTextStyles.heading
+                        .copyWith(fontSize: 17, color: c.textPrimary),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    "La commande N°${order.orderId.substring(0, 8)} "
+                    "(${formatOrderMontant(montant)}) passera du statut "
+                    "« Impayé » à « Validé ». Elle ne comptera plus dans les "
+                    "impayés.",
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.bodySecondary.copyWith(
+                      color: c.textSecondary,
+                      fontSize: 13.5,
+                      height: 1.5,
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: AppButton.secondary(
+                        label: "Annuler",
+                        height: 48,
+                        onPressed: isSaving
+                            ? null
+                            : () => Navigator.pop(dialogContext),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      flex: 2,
+                      child: AppButton.primary(
+                        label: "Valider le paiement",
+                        height: 48,
+                        fontSize: 13,
+                        isLoading: isSaving,
+                        onPressed: isSaving
+                            ? null
+                            : () async {
+                                setDialogState(() => isSaving = true);
+
+                                final Order? updated = await OrderService()
+                                    .changeOrderStatus(
+                                  OrderStatus.VALIDATED.name,
+                                  order.orderId,
+                                  context,
+                                );
+
+                                if (!mounted) return;
+
+                                if (updated != null) {
+                                  // On conserve l'instance locale (produits et
+                                  // contenus déjà chargés) et on ne synchronise
+                                  // que le statut renvoyé par l'API.
+                                  order.status = updated.status;
+                                  _runFilterLogic();
+                                  showSuccessMessage(
+                                      "Paiement encaissé — commande validée",
+                                      context);
+                                } else {
+                                  setDialogState(() => isSaving = false);
+                                  showErrorMessage(
+                                      "Opération refusée", context);
+                                  return;
+                                }
+
+                                Navigator.pop(dialogContext);
+                              },
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 
