@@ -28,8 +28,14 @@ class AppConfig {
   // RÉSEAU
   // ---------------------------------------------------------------------------
 
-  /// Base des endpoints REST — valeur historique de `UserService.baseUrl`.
-  static const String apiBaseUrl = 'http://127.0.0.1:8080/api';
+  /// Base des endpoints REST — **source unique de vérité**.
+  ///
+  /// Lot L0 : la valeur est alignée sur celle réellement utilisée par les
+  /// services (`UserService.baseUrl`, backend Render). L'ancienne constante
+  /// pointait vers `http://127.0.0.1:8080/api`, adresse appelée nulle part :
+  /// deux sources de vérité divergentes cohabitaient (risque n°12 de l'audit).
+  /// `UserService.baseUrl` référence désormais cette constante.
+  static const String apiBaseUrl = 'https://mobilestore-2bd0.onrender.com/api';
 
   /// En-tête d'authentification standard de l'API.
   static const String authorizationHeader = 'Authorization';

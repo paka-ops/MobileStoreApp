@@ -2,13 +2,14 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
+import 'package:mobile_store_app/core/config/app_config.dart';
 import 'package:mobile_store_app/shared/models/Store.dart';
 import 'package:mobile_store_app/shared/models/person.dart';
 import 'package:http/http.dart' as http;
 import 'package:mobile_store_app/utils/message.dart';
 
 class UserService {
-  static String baseUrl = "https://mobilestore-2bd0.onrender.com/api";
+  static String baseUrl = AppConfig.apiBaseUrl;
   static String? token;
   static String? userType;
   static String? username;
