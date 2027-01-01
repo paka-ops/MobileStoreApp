@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:mobile_store_app/core/di/app_dependencies.dart';
 import 'package:mobile_store_app/core/router/app_router.dart';
 import 'package:mobile_store_app/core/theme/app_colors.dart';
 import 'package:mobile_store_app/core/theme/app_theme.dart';
@@ -11,10 +12,21 @@ import 'core/services/sound_service.dart';
 final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey =
     GlobalKey<ScaffoldMessengerState>();
 
-main() async{
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SoundService.init();
-  runApp(const MyApp());
+
+  // Socle offline-first : base locale (paresseuse), transport HTTP et session
+  // persistée. `create()` ne fait aucune I/O, il ne peut donc pas retarder le
+  // premier écran ni échouer au lancement.
+  final AppDependencies dependencies = AppDependencies.create();
+
+  runApp(
+    AppScope(
+      dependencies: dependencies,
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatefulWidget {

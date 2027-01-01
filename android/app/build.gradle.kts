@@ -25,6 +25,9 @@ android {
         applicationId = "com.example.mobile_store_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
+        // `flutter_secure_storage` (jeton de session, lot L0) exige un Keystore
+        // Android moderne : si le build échoue sur un minSdk insuffisant,
+        // remplacer par `minSdk = 23`.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

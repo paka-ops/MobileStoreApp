@@ -41,12 +41,37 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  dio: ^5.9.2
   audioplayers: ^6.8.1
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # SOCLE OFFLINE-FIRST (lot L0)
+  # ───────────────────────────────────────────────────────────────────────────
+
+  # Base locale relationnelle = Single Source of Truth de l'interface.
+  # Drift (SQLite) est retenu pour ses requêtes typées, ses streams réactifs
+  # (`watch()`) et surtout ses transactions multi-tables : une écriture locale
+  # et sa mise en file de synchronisation doivent être atomiques.
+  drift: ^2.18.0
+  sqlite3_flutter_libs: ^0.5.20
+  path_provider: ^2.1.0
+
+  # Session persistée hors de la mémoire (l'audit a montré que le jeton était
+  # un `static String?` volatil).
+  flutter_secure_storage: ^9.0.0
+
+  # Signal d'opportunité réseau uniquement — jamais source de vérité.
+  connectivity_plus: ^6.0.0
+
+  # Identifiants générés côté client (`localId`) et clés d'idempotence.
+  uuid: ^4.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+  # Codegen Drift (`app_database.g.dart`).
+  build_runner: ^2.4.0
+  drift_dev: ^2.18.0
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
