@@ -29,6 +29,22 @@ GlassContainer(
 | `blurred` | `false` = verre statique (0.55 d'opacité, **zéro** coût GPU) |
 | `shadow` | aucune par défaut (ombres lourdes supprimées) |
 
+### Variante `GlassContainer.strong`
+
+Sur le dégradé + les halos, un verre flouté à 0.18 peut devenir **quasi
+invisible** (constaté sur la section « Équipe de vente » de la page boutique).
+`GlassContainer.strong` fournit une surface **nettement lisible** tout en restant
+translucide :
+
+| Paramètre | Valeur |
+|---|---|
+| opacité du voile | `GlassConfig.strongOpacity` = **0.68** |
+| flou | aucun (`sigma: 0`, pas de `BackdropFilter` → gratuit) |
+| bordure | `borderColor: c.border`, 1 px (contraste net) |
+
+Usage : blocs denses qui doivent rester clairement identifiables (sections de la
+page boutique, cartes empilées, listes de cartes).
+
 `GlassConfig` (même fichier) centralise les réglages : `sigma`, bornes d'opacité,
 et `GlassConfig.blurEnabled` qui **coupe le flou partout** (batterie faible,
 appareil lent, tests widget).
@@ -62,7 +78,7 @@ voit pas : ces halos sont ce que le flou « travaille ».
 | Barre de marque (en-tête) | `shared/widgets/layout/app_brand_header.dart` | verre pilule |
 | Dialog | `core/widgets/dialogs/app_dialog.dart` | `GlassContainer` (rayon 20) |
 | Bottom sheet (`AppSheet`) | `app_dialog.dart` | `GlassContainer` coins haut 26 |
-| Cartes de section boutique | `features/store_detail/store_detail_screen.dart` | verre flouté (une par bloc) |
+| Cartes de section boutique | `features/store_detail/store_detail_screen.dart` | **verre renforcé** (`GlassContainer.strong`, 0.68 + bordure `c.border`) — les sections restent franchement visibles |
 | Carte boutique du tableau de bord | `features/dashboard/widgets/store_card.dart` | verre + en-tête `primarySoft` translucide |
 | Champs de saisie | `core/widgets/inputs/app_text_field.dart` | fond `c.glassField`, rayon 20 (pas de flou par champ) |
 | Boutons secondaires | `core/widgets/buttons/app_button.dart` | voile `c.glassFill` + bordure 1 px |

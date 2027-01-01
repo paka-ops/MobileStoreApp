@@ -44,6 +44,10 @@ class GlassConfig {
   /// Opacité d'un verre **statique** (aucun `BackdropFilter`).
   static const double staticOpacity = 0.55;
 
+  /// Opacité d'un verre **renforcé** : surface nettement lisible sur le
+  /// dégradé (blocs denses : sections de la page boutique, listes de cartes).
+  static const double strongOpacity = 0.68;
+
   /// Rayons du verre.
   static const double cardRadius = 20; // cartes
   static const double pillRadius = 999; // barres, boutons, champs
@@ -105,6 +109,25 @@ class GlassContainer extends StatelessWidget {
     this.highlight = true,
     this.shadow,
   });
+
+  /// Variante « verre renforcé » : plus opaque (0.68) et **sans flou**, pour
+  /// les blocs qui doivent rester franchement visibles sur le dégradé
+  /// (sections denses, cartes empilées). Le rendu reste translucide.
+  const GlassContainer.strong({
+    super.key,
+    required this.child,
+    this.radius = GlassConfig.cardRadius,
+    this.borderRadius,
+    this.tint,
+    this.borderColor,
+    this.borderOpacity = 0.85,
+    this.padding,
+    this.margin,
+    this.highlight = true,
+    this.shadow,
+  })  : sigma = 0,
+        tintOpacity = GlassConfig.strongOpacity,
+        blurred = false;
 
   /// Variante pilule (`BorderRadius.circular(999)`).
   const GlassContainer.pill({

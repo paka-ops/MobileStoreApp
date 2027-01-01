@@ -1,3 +1,18 @@
+# 👁️ Passe 9 — Sections de la page boutique lisibles en verre
+
+- **Problème** : `_buildEmployeeSection` (et toutes les `_sectionCard` de
+  `store_detail_screen.dart`) passaient par un verre flouté à 0.18 → carte
+  quasi invisible sur le dégradé + les halos.
+- **Nouvelle variante `GlassContainer.strong`** : voile à
+  `GlassConfig.strongOpacity` (0.68), **sans** `BackdropFilter` (coût nul) et
+  bordure 1 px `c.border` → surface clairement détachée, toujours translucide.
+- `_sectionCard` utilise désormais cette variante : la section « Équipe de
+  vente » (avatars, bouton « Ajouter », état vide) est nettement visible.
+- État vide de la section : icône à 75 % d'opacité (au lieu de 50 %).
+- `GLASSMORPHISM.md` documente la variante et son usage.
+
+---
+
 # 🧊 Passe 8 — Glassmorphism sur toute l'interface
 
 - **Nouveau socle** `GlassContainer` (+ `GlassConfig`, `GlassHaloBackground`)

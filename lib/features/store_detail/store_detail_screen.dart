@@ -410,10 +410,14 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
     required Widget child,
     EdgeInsetsGeometry? margin,
   }) {
-    // Carte de section en verre (une par bloc : coût de flou maîtrisé).
-    return GlassContainer(
+    // Carte de section en verre RENFORCÉ : sur le dégradé + les halos, un verre
+    // à 0.18 devenait quasi invisible (section « Équipe de vente » illisible).
+    // Le verre renforcé (0.68, sans flou) garde la transparence tout en
+    // détachant nettement chaque section.
+    return GlassContainer.strong(
       margin: margin ?? const EdgeInsets.fromLTRB(16, 0, 16, 16),
       radius: AppRadius.xl,
+      borderColor: colors.border,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -874,7 +878,7 @@ class _StoreDetailScreen extends State<StoreDetailScreen> {
                   children: [
                     Icon(Icons.person_add_alt_1_outlined,
                         color: colors.textSecondary
-                            .withValues(alpha: 0.5),
+                            .withValues(alpha: 0.75),
                         size: 32),
                     const SizedBox(height: 8),
                     Text(
